@@ -46,12 +46,18 @@ BRCA all includes every available primary-tumor and solid-tissue-normal barcode.
 
 ## Census metadata audit for slides 14–16
 
-From `slides_reproduction` with the existing virtual environment active:
+From `slides_reproduction` on macOS, install Python 3.12 with Homebrew if
+needed, then run the Census launcher:
 
 ```bash
-python -m pip install -r requirements-census.txt
-python audit_census.py --version stable
+brew install python@3.12
+sh run_census.sh --version stable
 ```
+
+The launcher uses a dedicated `.venv-census` with Python 3.12. Pip requires a
+prebuilt TileDB-SOMA wheel. A Python 3.14 bulk environment on Apple Silicon
+attempted to build TileDB-SOMA 2.3.0 from source and failed before querying
+Census. You can run the launcher while your bulk environment is active.
 
 This reads cell metadata without downloading expression matrices. Each build
 writes `deck_counts.tsv`, `dataset_counts.tsv`, `strata.tsv`, and

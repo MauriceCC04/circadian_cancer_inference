@@ -108,7 +108,7 @@ def main():
     except ModuleNotFoundError as error:
         if error.name != "cellxgene_census":
             raise
-        parser.exit(2, "Install the Census client with: python -m pip install -r requirements-census.txt\n")
+        parser.exit(2, "Run the Census audit from this directory with: sh run_census.sh\n")
 
     for requested in args.version or ["stable"]:
         audit_release(
