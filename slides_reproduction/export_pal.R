@@ -5,7 +5,7 @@ help <- paste(
   "Usage:",
   "  Rscript export_pal.R inspect OBJECT.rds",
   "  Rscript export_pal.R export OBJECT.rds OUTPUT.tsv.gz DONOR_COL|- SAMPLE_COL CELLTYPE_COL normal|malignant",
-  "    [--donor-map verified_sample_to_donor.tsv] [--keep-col COLUMN --keep-value VALUE] [--type-label LABEL]",
+  "    [--donor-map verified_sample_to_donor.tsv] [--keep-col COLUMN --keep-value VALUE] [--type-label LABEL] [--genes PANEL.txt]",
   sep = "\n")
 if (length(args) < 2L || !args[1] %in% c("inspect", "export")) stop(help)
 if (!requireNamespace("Seurat", quietly = TRUE) || !requireNamespace("Matrix", quietly = TRUE)) {
@@ -48,7 +48,8 @@ extra <- args[-seq_len(7L)]
 if (length(extra) %% 2L != 0L) stop(help)
 options <- if (length(extra)) stats::setNames(extra[seq(2L, length(extra), by = 2L)],
                                                extra[seq(1L, length(extra), by = 2L)]) else character()
-if (!all(names(options) %in% c("--keep-col", "--keep-value", "--type-label", "--donor-map"))) stop(help)
+if (anyDuplicated(names(options)) ||
+    !all(names(options) %in% c("--keep-col", "--keep-value", "--type-label", "--donor-map", "--genes"))) stop(help)
 if (xor("--keep-col" %in% names(options), "--keep-value" %in% names(options))) stop("Provide both --keep-col and --keep-value.")
 if ("--keep-col" %in% names(options)) {
   if (!options[["--keep-col"]] %in% names(metadata)) stop("Filter column not found.")
@@ -69,10 +70,13 @@ if (donor_col == "-") {
   stop("Use either a donor metadata column or --donor-map, not both.")
 }
 if (!"RNA" %in% names(obj@assays)) stop("No RNA assay; verify counts provenance.")
-counts <- Seurat::GetAssayData(obj, assay = "RNA", slot = "counts")
+counts <- SeuratObject::LayerData(obj, assay = "RNA", layer = "counts")
 script_flag <- grep("^--file=", commandArgs(), value = TRUE)
 script_dir <- if (length(script_flag)) dirname(normalizePath(sub("^--file=", "", script_flag[1]))) else "."
-genes <- scan(file.path(script_dir, "slide_clock_genes.txt"), what = "", quiet = TRUE)
+genes_path <- if ("--genes" %in% names(options)) options[["--genes"]] else
+  file.path(script_dir, "slide_clock_genes.txt")
+genes <- scan(genes_path, what = "", quiet = TRUE)
+if (length(genes) < 3L || anyDuplicated(genes)) stop("Invalid gene panel: ", genes_path)
 if (!all(genes %in% rownames(counts)) || anyDuplicated(rownames(counts)[match(genes, rownames(counts))])) {
   stop("Some panel genes are not measured; inspect feature names before exporting: ",
        paste(setdiff(genes, rownames(counts)), collapse = ", "))

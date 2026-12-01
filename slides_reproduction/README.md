@@ -71,6 +71,32 @@ Rscript export_pal.R inspect data/pal/SeuratObject_TNBCTum.rds
 
 The inspection/export script updates legacy Seurat objects in memory for
 compatibility with current Seurat; it never replaces the downloaded RDS files.
-Check donor/sample identities, epithelial cluster labels and clock-gene
-coverage before exporting or fitting the PCA-angle baseline. This public
-pilot does not establish that the same cohort was used in the original slides.
+The inspected objects have 11 normal and 8 TNBC sample labels. The normal
+cluster 0 has a luminal-progenitor-like marker pattern (KIT and TNFRSF11A),
+cluster 1 has a mature-luminal-like pattern (ESR1/PGR/FOXA1), and cluster 2
+has a basal-like pattern (KRT5/ACTA2). Cluster 3 is very small and mixed.
+RORB is absent from the normal RNA assay; `pal_clock_genes.txt` explicitly
+omits it in **both** groups rather than treating an unmeasured gene as zero.
+Clock-gene detection remains sparse (for example DBP is detected in less than
+1% of the normal cells). Sample labels are used as donor IDs for these
+particular objects because the authors' source code lists one sample per
+patient; verify this before applying the exporter to another dataset.
+
+Start with the luminal-progenitor-like normal cells and all author-selected
+TNBC tumor epithelial cells. Keep the two exports separate so that each
+sample and donor ID is retained:
+
+```bash
+Rscript export_pal.R export data/pal/SeuratObject_NormEpiSub.rds data/pal/normal_lp.tsv.gz group group seurat_clusters normal --keep-col seurat_clusters --keep-value 0 --type-label normal_LP --genes pal_clock_genes.txt
+Rscript export_pal.R export data/pal/SeuratObject_TNBCTum.rds data/pal/malignant_tnbc.tsv.gz group group seurat_clusters malignant --type-label malignant_TNBC --genes pal_clock_genes.txt
+python analyze_single_cell.py --input data/pal/normal_lp.tsv.gz data/pal/malignant_tnbc.tsv.gz --normal-type normal_LP --tumor-type malignant_TNBC --genes pal_clock_genes.txt --out results/pal_lp_tnbc_k0 --k 0
+```
+
+The initial PCA-angle baseline disables KNN smoothing. Check
+`results/pal_lp_tnbc_k0/cells_by_sample.tsv` and `clock_gene_detection.tsv`
+before interpreting the plot: two tumor samples have only 54 and 177 cells
+before zero-panel filtering, and K=50 would nearly average an entire sample.
+Repeat with basal-like and mature-luminal-like normals as separate controls,
+and only then evaluate KNN smoothing with adequate cells per sample.
+This public pilot does not establish that the same cohort was used in the
+original slides, or that its PCA angles measure circadian time.
