@@ -6,6 +6,7 @@ biological phase claims require independent known-time or held-out validation.
 """
 
 import argparse
+import hashlib
 import importlib.metadata
 import json
 import sys
@@ -52,10 +53,13 @@ def load_inputs(paths, genes):
 
 
 def cap_by_sample(df, cap, seed):
-    rng = np.random.default_rng(seed)
     selected = []
-    for _, block in df.groupby("sample_id", sort=True):
-        indices = block.index.to_numpy()
+    for sample_id, block in df.groupby("sample_id", sort=True):
+        # A separate stable RNG for each sample prevents a change to the
+        # normal reference from also changing the selected tumor cells.
+        digest = hashlib.sha256(f"{seed}\0{sample_id}".encode("utf-8")).digest()
+        rng = np.random.default_rng(int.from_bytes(digest[:8], "big"))
+        indices = block.sort_values("cell_id").index.to_numpy()
         selected.extend(rng.choice(indices, size=min(cap, len(indices)), replace=False))
     return df.loc[sorted(selected)].reset_index(drop=True)
 
@@ -109,7 +113,7 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=321)
     args = parser.parse_args()
-    if args.k < 0 or args.max_per_sample < 2 or args.bootstrap < 10: parser.error("Invalid k, cap or bootstrap count.")
+    if args.k < 0 or args.max_per_sample < 2 or args.bootstrap < 10 or args.seed < 0: parser.error("Invalid k, cap, bootstrap count or seed.")
     args.out.mkdir(parents=True, exist_ok=True)
     genes = [s.strip() for s in args.genes.read_text().splitlines() if s.strip()]
     if len(genes) < 3 or len(set(genes)) != len(genes): parser.error("Invalid gene list.")
@@ -160,6 +164,8 @@ def main():
     donor_rows = []
     for (group, donor), frame in samples.groupby(["group", "donor_id"], sort=True):
         phase, within_donor_sample_R = circular(frame.sample_phase_rad.to_numpy())
+        if len(frame) == 1:
+            within_donor_sample_R = None  # One sample cannot assess replicate agreement.
         donor_rows.append(dict(group=group, donor_id=donor, n_samples=len(frame),
                                donor_phase_rad=phase, within_donor_sample_R=within_donor_sample_R,
                                mean_within_sample_coherence=float(frame.within_sample_coherence.mean())))
@@ -216,6 +222,7 @@ def main():
                  input_cells=int(len(raw)), selected_cells_before_zero_filter=int(keep.sum()),
                  excluded_zero_clock_panel_by_group={k:int(v) for k,v in zero_rates.items()},
                  max_cells_per_sample=args.max_per_sample, requested_knn_k=args.k,
+                 sample_cap_rule="independent SHA256(seed, sample_id) RNG; candidates sorted by cell_id",
                  effective_knn_k_by_sample=effective_k, knn_scope="within sample only",
                  normalization="log1p(10000*raw_gene_UMI/full_cell_library_UMI)",
                  reference="one PCA fitted only on normal cells; 2D angle is NOT calibrated circadian time",

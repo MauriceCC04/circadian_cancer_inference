@@ -101,6 +101,11 @@ The initial PCA-angle baseline disables KNN smoothing. Check
 `results/pal_lp_tnbc_k0/cells_by_sample.tsv` and `clock_gene_detection.tsv`
 before interpreting the plot: two tumor samples have only 54 and 177 cells
 before zero-panel filtering, and K=50 would nearly average an entire sample.
+Cell capping now uses a separate seed per sample, so comparisons that reuse the
+same tumor export analyze the same tumor-cell subset. Rerun prior comparisons
+after pulling this fix: earlier runs drew different tumor cells when the
+normal reference changed. In `donor_phases.tsv`, within-donor replicate
+agreement is blank for donors with only one sample.
 Repeat with basal-like and mature-luminal-like normals as separate controls,
 and only then evaluate KNN smoothing with adequate cells per sample.
 This public pilot does not establish that the same cohort was used in the
