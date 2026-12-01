@@ -1,0 +1,1 @@
+cellxgene-census>=1.15,<2

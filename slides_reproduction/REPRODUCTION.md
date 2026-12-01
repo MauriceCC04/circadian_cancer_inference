@@ -43,3 +43,37 @@ python audit_bulk.py coexpression data/coad.tsv data/read.tsv --out results/crc_
 ```
 
 BRCA all includes every available primary-tumor and solid-tissue-normal barcode. The colorectal paired variant selects the first sorted barcode per patient and type, then keeps only patients represented in both groups. The all variant keeps both groups without pairing. Compare sample counts and displayed correlations before treating any cohort as the deck cohort. Clustering uses average linkage on 1 minus Spearman correlation. This distance is an explicit assumption because the slide labels the correlation and linkage, but does not state the clustering distance.
+
+## Census metadata audit for slides 14–16
+
+From `slides_reproduction` with the existing virtual environment active:
+
+```bash
+python -m pip install -r requirements-census.txt
+python audit_census.py --version stable
+```
+
+This reads cell metadata without downloading expression matrices. Each build
+writes `deck_counts.tsv`, `dataset_counts.tsv`, `strata.tsv`, and
+`run_info.json` under `results/census_audit/<release_build>/`. Start with the
+dataset counts for the 134,563 malignant cell target, then check whether the
+same datasets plausibly account for the normal epithelial counts. Matching
+counts alone cannot establish that the slide used the same cells.
+
+Repeat `--version` to compare releases, or reuse the build date recorded in
+`run_info.json` to rerun an audit. The default query uses exact cell labels and
+Census tissue labels `breast` and `mammary gland` and keeps primary
+representations. Override the tissue labels with repeated `--tissue` flags.
+No disease or assay label is used for inclusion at this stage. The strata
+table records those labels for review, including the distinction between an
+epithelial annotation and a clinically normal specimen. Dataset-scoped donor
+counts cannot identify donors shared across datasets. Missing donor labels
+are counted separately. Run alternate queries with a separate `--out`
+directory to retain the first results.
+
+Slide 21 digitization gave peak densities of approximately 0.57 for malignant
+and 0.25 for luminal epithelial, versus 0.58 and 0.23 on slide 22. The
+direction agrees. Slide 23's exact Kuiper statistics require unbinned angles.
+Once the metadata audit identifies a defensible cohort, recover the source
+sample annotations and compare a documented KNN/CYCLOPS reconstruction
+across uniformity weights before interpreting the malignant ranking.
