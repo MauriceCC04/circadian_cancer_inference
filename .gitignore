@@ -183,3 +183,4 @@ cython_debug/
 /.idea
 *.pdf
 slides_reproduction/notes.txt
+*.rds
