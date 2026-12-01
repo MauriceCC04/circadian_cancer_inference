@@ -92,6 +92,11 @@ Rscript export_pal.R export data/pal/SeuratObject_TNBCTum.rds data/pal/malignant
 python analyze_single_cell.py --input data/pal/normal_lp.tsv.gz data/pal/malignant_tnbc.tsv.gz --normal-type normal_LP --tumor-type malignant_TNBC --genes pal_clock_genes.txt --out results/pal_lp_tnbc_k0 --k 0
 ```
 
+After updating the exporter, rerun both R commands if you already created
+these files: earlier exports could lack the gzip end marker. The exporter now
+closes each gzip stream and atomically replaces the old file before reporting
+success.
+
 The initial PCA-angle baseline disables KNN smoothing. Check
 `results/pal_lp_tnbc_k0/cells_by_sample.tsv` and `clock_gene_detection.tsv`
 before interpreting the plot: two tumor samples have only 54 and 177 cells

@@ -99,8 +99,19 @@ result <- data.frame(cell_id = id, donor_id = as.character(metadata[[donor_col]]
                      t(as.matrix(counts[genes, cells, drop = FALSE])),
                      check.names = FALSE)
 dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE)
-con <- gzfile(out, "wt")
-on.exit(close(con))
-write.table(result, con, quote = FALSE, sep = "\t", row.names = FALSE)
+# A top-level on.exit() does not close a connection at the end of Rscript.
+# Finish the gzip stream before replacing the output or claiming success.
+write_gzip_table <- function(data, path) {
+  tmp <- tempfile(pattern = paste0(".", basename(path), "."),
+                  tmpdir = dirname(path), fileext = ".gz")
+  on.exit(unlink(tmp), add = TRUE)
+  con <- gzfile(tmp, "wt")
+  tryCatch(
+    utils::write.table(data, con, quote = FALSE, sep = "\t", row.names = FALSE),
+    finally = close(con)
+  )
+  if (!file.rename(tmp, path)) stop("Unable to replace output file: ", path)
+}
+write_gzip_table(result, out)
 message("Exported ", nrow(result), " selected cells, ", length(unique(result$donor_id)),
         " donors and ", length(unique(result$sample_id)), " samples to ", out)
