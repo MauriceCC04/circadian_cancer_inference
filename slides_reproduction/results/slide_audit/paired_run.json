@@ -1,0 +1,11 @@
+{
+  "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a",
+  "paired_patients": 113,
+  "normal_samples": 113,
+  "tumor_aliquot_combinations": 36,
+  "default_wilcoxon_hits_18": 12,
+  "default_wilcoxon_hits_without_TIPIN": 11,
+  "min_wilcoxon_hits_without_TIPIN": 11,
+  "max_wilcoxon_hits_without_TIPIN": 12,
+  "CSNK1E_wilcoxon_q_17_min": 0.023088890584349816
+}

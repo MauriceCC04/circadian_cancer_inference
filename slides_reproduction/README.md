@@ -55,6 +55,17 @@ The tumor and solid tissue normal columns differ in cell composition as well
 as disease state. Use timed independent data and cell-type-resolved analysis
 for those questions.
 
+## PowerPoint audit
+
+The [slide-by-slide audit](REPRODUCTION.md) records the numerical comparison
+for slides 6–9, the remaining Census figure targets, and commands for the
+full BRCA and colorectal co-expression figures. From `slides_reproduction`,
+recompute the audit using the checked-in paired TPM matrix:
+
+```bash
+python audit_bulk.py paired-brca data/tcga_brca_tpm.tsv --out results/slide_audit
+```
+
 ## Pal single-cell input checkpoint
 
 For a separate public-cohort pilot, the Pal breast atlas deposits
