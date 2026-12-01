@@ -54,3 +54,23 @@ phase, rhythmic strength, clock disruption or malignant-cell-specific effects.
 The tumor and solid tissue normal columns differ in cell composition as well
 as disease state. Use timed independent data and cell-type-resolved analysis
 for those questions.
+
+## Pal single-cell input checkpoint
+
+For a separate public-cohort pilot, the Pal breast atlas deposits
+`SeuratObject_NormEpiSub.rds` (normal epithelium) and
+`SeuratObject_TNBCTum.rds` (TNBC tumor epithelium) at
+https://doi.org/10.6084/m9.figshare.17058077. Download those two files into
+`data/pal/`; the small `df.rds` and `results.rds` in this repository are TCGA
+metadata and are not single-cell expression objects. With Seurat installed:
+
+```bash
+Rscript export_pal.R inspect data/pal/SeuratObject_NormEpiSub.rds
+Rscript export_pal.R inspect data/pal/SeuratObject_TNBCTum.rds
+```
+
+The inspection/export script updates legacy Seurat objects in memory for
+compatibility with current Seurat; it never replaces the downloaded RDS files.
+Check donor/sample identities, epithelial cluster labels and clock-gene
+coverage before exporting or fitting the PCA-angle baseline. This public
+pilot does not establish that the same cohort was used in the original slides.

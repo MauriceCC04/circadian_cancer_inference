@@ -13,6 +13,15 @@ if (!requireNamespace("Seurat", quietly = TRUE) || !requireNamespace("Matrix", q
 }
 obj <- readRDS(args[2])
 if (!inherits(obj, "Seurat")) stop("Expected one Seurat object; inspect RDS list separately.")
+# The published Pal objects were saved by Seurat 3. Current Seurat class
+# definitions include slots (such as 'images') absent from those saved RDS
+# files; even ncol(obj) fails until the object is migrated. Only the in-memory
+# copy is updated, leaving the downloaded RDS unchanged.
+obj <- tryCatch(
+  SeuratObject::UpdateSeuratObject(obj),
+  error = function(e) stop("Could not update legacy Seurat object: ",
+                           conditionMessage(e), call. = FALSE)
+)
 metadata <- obj@meta.data
 if (args[1] == "inspect") {
   cat("Cells:", ncol(obj), "\n")
