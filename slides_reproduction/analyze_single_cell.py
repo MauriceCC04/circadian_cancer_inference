@@ -78,6 +78,22 @@ def knn_within_samples(x, samples, k):
     return result, sizes
 
 
+def fit_reference_coordinates(selected, genes, k, *, svd_solver="auto"):
+    """Normalize, optionally smooth within samples, then project onto the normal reference."""
+    # Only full-transcriptome library size is used as the denominator.
+    x = np.log1p(10000.0 * selected[genes].to_numpy(dtype=float) /
+                 selected.library_size.to_numpy(dtype=float)[:,None])
+    x, effective_k = knn_within_samples(x, selected.sample_id.to_numpy(), k)
+    normal = selected.group.to_numpy() == "normal"
+    if normal.sum() < 3: raise ValueError("At least 3 reference normal cells required.")
+    scaler = StandardScaler().fit(x[normal])
+    if np.any(scaler.var_ < 1e-12):
+        raise ValueError("One or more panel genes have zero reference variance; inspect detection rates.")
+    pca = PCA(n_components=2, svd_solver=svd_solver).fit(scaler.transform(x[normal]))
+    coord = pca.transform(scaler.transform(x))
+    return coord, pca, effective_k, normal
+
+
 def circular(angles):
     v = np.mean(np.exp(1j * angles))
     return float(np.angle(v) % (2*np.pi)), float(abs(v))
@@ -130,17 +146,7 @@ def main():
     after = selected.groupby(["group", "donor_id", "sample_id"], observed=True).size().rename("analyzed_cells")
     counts = pd.concat([before, after], axis=1).fillna(0).astype(int).reset_index()
     counts.to_csv(args.out / "cells_by_sample.tsv", sep="\t", index=False)
-    # Only full-transcriptome library size is used as the denominator.
-    x = np.log1p(10000.0 * selected[genes].to_numpy(dtype=float) /
-                 selected.library_size.to_numpy(dtype=float)[:,None])
-    x, effective_k = knn_within_samples(x, selected.sample_id.to_numpy(), args.k)
-    normal = selected.group.to_numpy() == "normal"
-    if normal.sum() < 3: raise ValueError("At least 3 reference normal cells required.")
-    scaler = StandardScaler().fit(x[normal])
-    if np.any(scaler.var_ < 1e-12):
-        raise ValueError("One or more panel genes have zero reference variance; inspect detection rates.")
-    pca = PCA(n_components=2).fit(scaler.transform(x[normal]))
-    coord = pca.transform(scaler.transform(x))
+    coord, pca, effective_k, normal = fit_reference_coordinates(selected, genes, args.k)
     radius = np.linalg.norm(coord, axis=1)
     threshold = 0.1 * np.median(radius[normal])
     unstable = radius < threshold

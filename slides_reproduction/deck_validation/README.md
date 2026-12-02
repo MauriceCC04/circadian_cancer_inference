@@ -38,3 +38,20 @@ The optional check reads the original embedded slide 21 charts from the PDF with
 The immediate target is the malignant–luminal difference on slide 23. The printed difference in V is 0.0355. If the original phase export is available, first reproduce N, V and R for both groups. Then weight each donor equally within each group and resample donors for an interval on the difference in V. Keep linked samples from a donor together. For overlapping minibulks, retain the donor IDs of the constituent cells and restrict new neighborhoods to a single sample. Report within-sample coherence separately from differences across donors. If the original export is unavailable, run the contrast in a named independent breast cohort and label the result as an independent test. Document which normal lineage, cell-count cap, model fit and gene panel were used.
 
 An exact regeneration of slides 21–23 would need the original phase vectors and figure settings. The repository's `analyze_single_cell.py` fits an angle from a normal-reference PCA. It provides a sensitivity analysis for the biological comparison. The deck describes a modified CYCLOPS fit with KNN minibulks.
+
+## Donor-weighted check in the Pal cohort
+
+From the repository root with the project's Python environment active, run `python3 slides_reproduction/pal_phase_contrast.py`. The script reads normal_lp.tsv.gz, normal_basal.tsv.gz and malignant_tnbc.tsv.gz from `slides_reproduction/data/pal/`. Results go to `slides_reproduction/results/slide23_pal/donor_weighted_V_R.tsv`.
+
+Each comparison uses triple-negative breast cancer cells and a separate normal-reference PCA fit. The normal groups are luminal progenitors and basal cells. Slide 23 lists luminal progenitors and luminal epithelial cells separately, so the 0.0355 malignant–luminal epithelial gap is not a numerical target for the progenitor comparison. The check uses the previous 17-gene Pal panel (the repository list excluding RORB), cells with any detected panel gene, a cap of 500 cells per sample and seed 321. It compares unsmoothed cells with cosine KNN smoothing over up to 50 cells within each sample, using a full SVD for the PCA.
+
+Each donor has equal weight in its group, shared equally among that donor's analyzed cells. V measures departure from a uniform angular distribution. R is the length of the group's weighted mean unit vector. The difference is malignant minus normal. Exploratory 95% percentile intervals use 2,000 donor resamples, keeping any shared donor identities together. They condition on the fitted axes and selected cells. Small donor counts and use of the normal donors to train the PCA limit the inference. Whether these PCA angles measure circadian time remains open.
+
+The earlier unsmoothed sample summaries retain directions and within-sample resultant lengths, sufficient to recover donor-weighted cell R. Running the same command with `--saved-only` on those outputs gives these results for 8 malignant and 11 normal donor IDs per comparison.
+
+| Normal reference | Malignant R | Normal R | Difference | Exploratory 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Luminal progenitor | 0.4773 | 0.1668 | 0.3106 | 0.2019 to 0.3903 |
+| Basal | 0.2053 | 0.1661 | 0.0392 | −0.0891 to 0.1830 |
+
+Changing the reference changes the fitted coordinates even for the same malignant cells. Recovering V requires the full angular distribution. Its values will appear in the cell-export run.
