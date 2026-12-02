@@ -18,7 +18,7 @@ from pal_heldout_peaks import TARGETS, center_by_sample
 from pal_phase_contrast import REFERENCES, ROOT, SEED
 
 
-def matched_frames(root, genes):
+def matched_frames(root, genes, shared_cap=False):
     base = root / "data" / "pal"
     frames = {}
     for tag, ref in REFERENCES.items():
@@ -27,6 +27,18 @@ def matched_frames(root, genes):
         keep = (((raw.group == "normal") & (raw.cell_type == ref))
                 | ((raw.group == "malignant") & (raw.cell_type == "malignant_TNBC")))
         frames[ref] = cap_by_sample(raw.loc[keep & (raw[genes].sum(axis=1) > 0)], 500, SEED)
+    if shared_cap:
+        # Keep the original LP-run draw from the common TNBC export. This
+        # contains every cell in the earlier intersection. Reuse the original
+        # normal draws so changing the malignant cohort is the only intervention.
+        anchor = frames[REFERENCES["lp"]]
+        malignant = anchor.loc[anchor.group == "malignant"]
+        if malignant.empty:
+            raise ValueError("No eligible malignant cells in the shared cap.")
+        for ref, df in frames.items():
+            normals = df.loc[df.group == "normal"]
+            yield ref, pd.concat([normals, malignant], ignore_index=True), len(malignant)
+        return
     common = set.intersection(*(set(df.loc[df.group == "malignant", "cell_id"])
                                 for df in frames.values()))
     if not common:
@@ -66,13 +78,13 @@ def fit_peaks(design, y, counts, weights):
     return result
 
 
-def analyze(root):
+def analyze(root, shared_cap=False):
     genes = [g for g in (ROOT / "slide_clock_genes.txt").read_text().split()
              if g not in TARGETS + ["RORB"]]
     if len(genes) != 15 or len(set(genes)) != 15:
         raise ValueError("Expected 15 distinct phase predictors.")
     pooled, individual, membership = [], [], []
-    for ref, frame, before in matched_frames(root, genes):
+    for ref, frame, before in matched_frames(root, genes, shared_cap):
         normal = frame.group.to_numpy() == "normal"
         if not normal.any():
             raise ValueError(f"No normal cells for {ref}.")
@@ -113,13 +125,27 @@ def analyze(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--shared-cap", action="store_true",
+                        help="Use the entire LP-run malignant draw under both references.")
     args = parser.parse_args()
     with threadpool_limits(limits=1):
-        pooled, donors, cells = analyze(args.root)
+        pooled, donors, cells = analyze(args.root, args.shared_cap)
     out = args.root / "results" / "slide25_pal_pooled"
+    if args.shared_cap:
+        out = out.with_name("slide25_pal_shared_cap")
     out.mkdir(parents=True, exist_ok=True)
     for name, table in [("summary.tsv", pooled), ("donors.tsv", donors), ("cells.tsv.gz", cells)]:
         table.to_csv(out / name, sep="\t", index=False)
+    if args.shared_cap:
+        keys = ["reference", "group", "donor_id", "sample_id"]
+        coverage = cells.groupby(keys).size().rename("cells").to_frame()
+        coverage["neighbors_k50"] = coverage.cells.clip(upper=50)
+        for k in (0, 50):
+            angle = cells[f"angle_k{k}_rad"]
+            components = cells.assign(cos=np.cos(angle), sin=np.sin(angle))
+            means = components.groupby(keys)[["cos", "sin"]].mean()
+            coverage[f"resultant_k{k}"] = np.hypot(means.cos, means.sin)
+        coverage.to_csv(out / "sample_coverage.tsv", sep="\t")
     print(pooled[["reference", "k", "group", "weighting", "cells", "donors", "status",
                   "separation_24", "peak_donors", "median_donor_separation_24"]].to_string(index=False))
     print(f"Wrote {out}")
