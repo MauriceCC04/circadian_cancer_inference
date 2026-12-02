@@ -72,16 +72,11 @@ def estimate(block, genes, repetitions, rng):
     return result
 
 
-def analyze(root, repetitions):
-    if repetitions < 100:
-        raise ValueError("Use at least 100 bootstrap repetitions.")
+def saved_donor_blocks(root):
     folder = root / "results/slide25_pal_shared_cap"
     keys = ["cell_id", "sample_id", "donor_id", "group"]
     cells = pd.read_csv(folder / "cells.tsv.gz", sep="\t", dtype=dict.fromkeys(keys, str))
-    expected = pd.read_csv(folder / "donors.tsv", sep="\t", dtype={"donor": str}).query("k == 0")
     genes = [g for g in (ROOT / "slide_clock_genes.txt").read_text().split() if g not in TARGETS + ["RORB"]]
-    rng = np.random.default_rng(SEED)
-    rows = []
     for tag, ref in REFERENCES.items():
         raw = load_inputs([root / f"data/pal/normal_{tag}.tsv.gz", root / "data/pal/malignant_tnbc.tsv.gz"],
                           genes + TARGETS)
@@ -90,8 +85,19 @@ def analyze(root, repetitions):
         if len(saved) != len(frame) or frame.empty or not np.isfinite(frame.angle_k0_rad).all():
             raise ValueError(f"{ref}: saved membership or angle mismatch.")
         for (group, donor), b in frame.groupby(["group", "donor_id"]):
-            rows.append(dict(reference=ref, group=group, donor=donor, k=0, repetitions=repetitions,
-                             seed=SEED, **estimate(b, genes, repetitions, rng)))
+            yield ref, group, donor, b, genes
+
+
+def analyze(root, repetitions):
+    if repetitions < 100:
+        raise ValueError("Use at least 100 bootstrap repetitions.")
+    folder = root / "results/slide25_pal_shared_cap"
+    expected = pd.read_csv(folder / "donors.tsv", sep="\t", dtype={"donor": str}).query("k == 0")
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for ref, group, donor, b, genes in saved_donor_blocks(root):
+        rows.append(dict(reference=ref, group=group, donor=donor, k=0, repetitions=repetitions,
+                         seed=SEED, **estimate(b, genes, repetitions, rng)))
     idx = ["reference", "group", "donor"]
     result = pd.DataFrame(rows).set_index(idx).sort_index()
     old = expected.set_index(idx).sort_index()
