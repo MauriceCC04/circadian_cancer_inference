@@ -5,8 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
-from analyze_single_cell import cap_by_sample, fit_reference_coordinates, load_inputs
+from analyze_single_cell import (cap_by_sample, fit_reference_coordinates, load_inputs,
+                                 normalized_panel, project_panel)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -90,10 +92,57 @@ def summarize(frame, metrics, names, reference, k, repetitions):
                  ci_low=lo[i], ci_high=hi[i]) for i, name in enumerate(names)]
 
 
+
+def shuffled_panel(x, blocks, rng):
+    """Shuffle nonzero magnitudes separately by sample and gene, retaining detections."""
+    shuffled = x.copy()
+    for col, indices in blocks:
+        shuffled[indices, col] = rng.permutation(x[indices, col])
+    return shuffled
+
+
+def shuffle_control(selected, genes, reference, repetitions):
+    x = normalized_panel(selected, genes)
+    sample_ids = selected.sample_id.to_numpy()
+    normal = selected.group.to_numpy() == "normal"
+    blocks = []
+    for sample in np.unique(sample_ids):
+        idx = np.flatnonzero(sample_ids == sample)
+        for col in range(x.shape[1]):
+            nz = idx[x[idx, col] > 0]
+            if len(nz) > 1:
+                blocks.append((col, nz))
+    rng = np.random.default_rng(SEED)
+    gaps = []
+    with threadpool_limits(limits=1):
+        for run in range(repetitions + 1):
+            panel = shuffled_panel(x, blocks, rng) if run else x
+            differences = []
+            for k in (0, 50):
+                coords, _, _, _ = project_panel(panel, sample_ids, normal, k, svd_solver="full")
+                angles = np.arctan2(coords[:, 1], coords[:, 0])
+                frame = selected[["donor_id", "group"]].assign(angle=angles)
+                values = []
+                for group in GROUPS:
+                    ids, evaluate = cell_metrics(frame.loc[frame.group == group])
+                    values.append(evaluate(np.ones(len(ids)))[0])
+                differences.append(values[0] - values[1])
+            gaps.append([*differences, differences[1] - differences[0]])
+    gaps = np.array(gaps)
+    low, middle, high = np.quantile(gaps[1:], [0.025, 0.5, 0.975], axis=0)
+    return [dict(reference=reference, contrast=name, observed=gaps[0, i],
+                 shuffle_median=middle[i], shuffle_low=low[i], shuffle_high=high[i],
+                 shuffled_ge_observed=int(np.sum(gaps[1:, i] >= gaps[0, i])),
+                 shuffles=repetitions) for i, name in enumerate(("V_k0", "V_k50", "V_gain"))]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="slides_reproduction directory")
-    parser.add_argument("--saved-only", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--shuffle-control", action="store_true",
+                      help="Refit both pipelines after 99 within-sample magnitude shuffles")
+    mode.add_argument("--saved-only", action="store_true",
                         help="Recover R from the earlier k=0 sample summaries")
     parser.add_argument("--bootstrap", type=int, default=2000)
     args = parser.parse_args()
@@ -122,6 +171,9 @@ def main():
         selected = cap_by_sample(raw.loc[keep & (raw[genes].sum(axis=1) > 0)], 500, SEED)
         if set(selected.group) != set(GROUPS):
             raise ValueError(f"Check the exported group and cell type labels for {reference}.")
+        if args.shuffle_control:
+            rows.extend(shuffle_control(selected, genes, reference, 99))
+            continue
         for k in (0, 50):
             coords, _, _, _ = fit_reference_coordinates(selected, genes, k, svd_solver="full")
             phases = selected[["group", "donor_id"]].assign(angle=np.arctan2(coords[:, 1], coords[:, 0]))
@@ -130,6 +182,8 @@ def main():
     out = root / "results" / "slide23_pal"
     out.mkdir(parents=True, exist_ok=True)
     name = "saved_sample_R.tsv" if args.saved_only else "donor_weighted_V_R.tsv"
+    if args.shuffle_control:
+        name = "within_sample_shuffle_V.tsv"
     result.to_csv(out / name, sep="\t", index=False, float_format="%.8f")
     print(result.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
     print(f"\nWrote {out / name}")

@@ -80,11 +80,18 @@ def knn_within_samples(x, samples, k):
 
 def fit_reference_coordinates(selected, genes, k, *, svd_solver="auto"):
     """Normalize, optionally smooth within samples, then project onto the normal reference."""
-    # Only full-transcriptome library size is used as the denominator.
-    x = np.log1p(10000.0 * selected[genes].to_numpy(dtype=float) /
-                 selected.library_size.to_numpy(dtype=float)[:,None])
-    x, effective_k = knn_within_samples(x, selected.sample_id.to_numpy(), k)
-    normal = selected.group.to_numpy() == "normal"
+    x = normalized_panel(selected, genes)
+    return project_panel(x, selected.sample_id.to_numpy(), selected.group.to_numpy() == "normal",
+                         k, svd_solver=svd_solver)
+
+
+def normalized_panel(selected, genes):
+    return np.log1p(10000.0 * selected[genes].to_numpy(dtype=float) /
+                    selected.library_size.to_numpy(dtype=float)[:, None])
+
+
+def project_panel(x, sample_ids, normal, k, *, svd_solver):
+    x, effective_k = knn_within_samples(x, sample_ids, k)
     if normal.sum() < 3: raise ValueError("At least 3 reference normal cells required.")
     scaler = StandardScaler().fit(x[normal])
     if np.any(scaler.var_ < 1e-12):

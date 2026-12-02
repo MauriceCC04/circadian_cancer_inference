@@ -54,4 +54,16 @@ The earlier unsmoothed sample summaries retain directions and within-sample resu
 | Luminal progenitor | 0.4773 | 0.1668 | 0.3106 | 0.2019 to 0.3903 |
 | Basal | 0.2053 | 0.1661 | 0.0392 | −0.0891 to 0.1830 |
 
-Changing the reference changes the fitted coordinates even for the same malignant cells. Recovering V requires the full angular distribution. Its values will appear in the cell-export run.
+Changing the reference changes the fitted coordinates even for the same malignant cells. Recovering V requires the full angular distribution. The cell-export run is summarized below.
+
+### Result for slide 23
+
+In the completed Pal run, the malignant-minus-normal Kuiper V differences were +0.1343 (luminal progenitor reference) and −0.0722 (basal reference) without smoothing. The basal interval includes zero. With 50-neighbor smoothing both differences were positive, +0.5876 and +0.4996. The corresponding increases in the gap were approximately 0.4533 and 0.5718. The intervals in the output apply to each group difference within a fit. They do not quantify uncertainty in the change between smoothing settings. See [the user-run output](pal_reported_phase_contrast.tsv), transcribed to four decimals from the terminal.
+
+Suggested talk wording: “In an independent breast cohort, malignant cells showed greater departure from uniform inferred phase than either normal reference after 50-neighbor smoothing. Without smoothing the contrast depended on the normal reference. The biological source of the clustering remains unresolved.”
+
+### Negative control for the smoothing result
+
+Run `python3 slides_reproduction/pal_phase_contrast.py --shuffle-control` from the repository root. The command shuffles each gene’s nonzero normalized expression values among cells detecting that gene in the same sample, using seed 321. It preserves the exact cell-by-gene detection mask and each sample’s marginal distribution for each gene. For each of 99 shuffled panels it rebuilds neighborhoods and refits the normal PCA at k=0 and k=50, using the same shuffled panel for both settings. It writes `results/slide23_pal/within_sample_shuffle_V.tsv` under slides_reproduction.
+
+Read `V_gain` as the increase in the donor-weighted V gap from k=0 to k=50. If the observed gain is common under shuffling, the retained detection patterns and sample-specific gene distributions can generate a similar increase without the observed pairing of nonzero expression magnitudes. If it exceeds the shuffled gains, that pairing merits investigation. Technical structure can also induce magnitude correlations. The shuffled range is a model-control distribution, distinct from the donor-bootstrap intervals.
