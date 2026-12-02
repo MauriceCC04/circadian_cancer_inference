@@ -1,0 +1,11 @@
+group	max_density_22	clock_status_22	n_23	kuiper_v_23	resultant_r_23	p_23
+Malignant	0.58	Arrested	10000	0.0964	0.0086	2.13e-81
+Luminal epithelial	0.23	Functional	10000	0.0609	0.0131	8.86e-33
+Lactocyte			734	0.0532	0.0024	0.0298
+Basal-myoepithelial	0.35	Partial	10000	0.0483	0.0027	9.02e-21
+Epithelial (all)			10000	0.0474	0.0086	5.19e-20
+Mammary epithelial			3515	0.0439	0.0052	2.47e-06
+Luminal progenitor			670	0.0422	0.0017	0.1779
+Luminal hormone-sensing	0.28	Functional	10000	0.0347	0.0048	6.24e-11
+Luminal secretory	0.28	Functional	10000	0.0342	0.0076	1.21e-10
+Basal cell	0.36	Partial	10000	0.0295	0.0041	5.02e-08
