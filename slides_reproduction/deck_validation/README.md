@@ -67,3 +67,15 @@ Suggested talk wording: “In an independent breast cohort, malignant cells show
 Run `python3 slides_reproduction/pal_phase_contrast.py --shuffle-control` from the repository root. The command shuffles each gene’s nonzero normalized expression values among cells detecting that gene in the same sample, using seed 321. It preserves the exact cell-by-gene detection mask and each sample’s marginal distribution for each gene. For each of 99 shuffled panels it rebuilds neighborhoods and refits the normal PCA at k=0 and k=50, using the same shuffled panel for both settings. It writes `results/slide23_pal/within_sample_shuffle_V.tsv` under slides_reproduction.
 
 Read `V_gain` as the increase in the donor-weighted V gap from k=0 to k=50. If the observed gain is common under shuffling, the retained detection patterns and sample-specific gene distributions can generate a similar increase without the observed pairing of nonzero expression magnitudes. If it exceeds the shuffled gains, that pairing merits investigation. Technical structure can also induce magnitude correlations. The shuffled range is a model-control distribution, distinct from the donor-bootstrap intervals.
+
+### Completed shuffle control and verdict for the talk
+
+The observed luminal-progenitor smoothing gain was 0.4534, close to the shuffle median of 0.4495. In 43 of 99 shuffles the gain equaled or exceeded the observed value. The final smoothed gap (0.5876) was near the upper end of its shuffle distribution (4 of 99 equaled or exceeded it). The gain itself was typical under this control.
+
+The basal gain was 0.5717, above all 99 shuffled gains (median 0.4412). Both endpoints contributed. Before smoothing, the observed gap was −0.0722 versus a shuffle median of +0.0094. After smoothing it was +0.4996 versus +0.4519. Thus the shuffled panels already produced a large positive smoothed gap, and the original basal run started unusually low. Zero exceedances in 99 draws gives limited tail resolution. These comparisons describe a fixed cohort under a specific shuffle. The control preserves cell-by-gene detections, so a signal encoded in those detections can persist. See [the six reported rows](pal_reported_shuffle_control.tsv).
+
+**Suggested slide 23 title.** “Malignant cells show the largest deviation from uniform inferred phase in the displayed analysis.”
+
+**Suggested slide 26 speaker note.** “In the Pal breast cohort, smoothing increased the malignant–normal phase-distribution difference with both normal references. The luminal-progenitor increase was typical under a within-sample shuffle, while the basal increase exceeded all 99 shuffled gains. The inferred distributions alone do not establish clock disruption.”
+
+This independent analysis uses Pal PCA angles. Its conclusions qualify the biological interpretation of the original CYCLOPS slides. The next test for slides 24–25 is to exclude the genes being evaluated from neighborhood construction and phase fitting, then evaluate their phase patterns in held-out donors. Testing a 24-hour interpretation also requires credible timing information.
