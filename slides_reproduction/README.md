@@ -1,5 +1,7 @@
 # Reproduction of the Buffa circadian-transcriptomics presentation
 
+**Current continuation:** see [CONTINUATION.md](CONTINUATION.md) for the later Mac biological execution status and [the Colab GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb). The status below is the historical initial execution snapshot; local biological outputs have not been uploaded or independently verified.
+
 **Current scientific status (2026-12-03): paired TCGA-BRCA and printed-statistic
 checks executed; the actual Census biological reproduction remains blocked by
 missing locally available Census data and this execution environment's network
@@ -13,8 +15,9 @@ Start with [REPRODUCTION_REPORT.md](REPRODUCTION_REPORT.md),
 
 ## Dedicated branch and consolidated corrections
 
-The working branch is `reproduction/census-cyclops-20261203` in the existing
-`MauriceCC04/circadian_cancer_inference` repository. It incorporates the necessary
+The authoritative working branch is `main` in the existing
+`MauriceCC04/circadian_cancer_inference` repository. The historical
+`reproduction/census-cyclops-20261203` branch remains available. It incorporates the necessary
 PR #1 corrections and retains PR #2's historical work. The previous branch heads
 and attached PDF checksum are in
 `reproduction_specification/repository_provenance.json`.
@@ -30,7 +33,8 @@ From your existing repository checkout:
 
 ```bash
 git fetch origin
-git switch --track origin/reproduction/census-cyclops-20261203
+git switch main
+git pull --ff-only origin main
 cd slides_reproduction
 brew install python@3.12
 python3.12 -m venv .venv-reproduction
@@ -38,8 +42,8 @@ source .venv-reproduction/bin/activate
 python -m pip install -r requirements-reproduction.txt
 ```
 
-If the branch already exists locally, use `git switch
-reproduction/census-cyclops-20261203`. If your existing Python 3.12 Census
+First preserve any uncommitted local changes before switching branches.
+If your existing Python 3.12 Census
 environment already has the required dependencies, it can be used instead of
 creating another environment. The Census client is pinned to 1.17.0, compatible
 with Census 2025-11-08. The numerical model needs NumPy/SciPy, not PyTorch.
@@ -96,7 +100,8 @@ python -m census_cyclops.cohort freeze \
 
 python -m census_cyclops.cohort export \
   --frozen data/census/2025-11-08/frozen \
-  --genes census_cyclops/export_genes.json
+  --genes census_cyclops/export_genes.json \
+  --feature-overrides census_cyclops/feature_overrides.json
 
 python -m census_cyclops.cohort verify \
   --frozen data/census/2025-11-08/frozen
@@ -130,6 +135,7 @@ sensitivity. It does not repair the missing original 50-gene list.
 python -m census_cyclops.cohort export \
   --frozen data/census/2025-11-08/frozen \
   --genes census_cyclops/export_genes.json \
+  --feature-overrides census_cyclops/feature_overrides.json \
   --missing-measurement drop-features \
   --out data/census/2025-11-08/frozen_feature_intersection
 

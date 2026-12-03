@@ -515,7 +515,7 @@ def resolve_features(
     for position, symbol in enumerate(genes):
         candidates = var.loc[var.feature_name.eq(symbol)]
         if symbol in overrides:
-            candidates = candidates.loc[candidates.feature_id.eq(overrides[symbol])]
+            candidates = var.loc[var.feature_id.eq(overrides[symbol])]
         if len(candidates) > 1:
             raise CohortError(
                 f"Ambiguous symbol {symbol}: {candidates.feature_id.tolist()}; "
@@ -692,8 +692,12 @@ def export_counts(
             if not frozen_versions.equals(current_versions):
                 raise CohortError("Census dataset versions differ from frozen provenance")
             experiment = census[spec["modality"]][spec["organism"]]
+            feature_filter = f"feature_name in {json.dumps(list(genes))}"
+            if feature_overrides:
+                ids = json.dumps(list(feature_overrides.values()))
+                feature_filter += f" or feature_id in {ids}"
             var = experiment.ms["RNA"].var.read(
-                value_filter=f"feature_name in {json.dumps(list(genes))}"
+                value_filter=feature_filter
             ).concat().to_pandas()
             mapping = resolve_features(var, genes, feature_overrides, missing_policy=missing_policy)
             mapped = mapping.loc[mapping.feature_soma_joinid.ge(0)]
