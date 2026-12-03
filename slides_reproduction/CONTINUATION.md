@@ -1,5 +1,7 @@
 # Continuation after the initial reproduction snapshot
 
+**Later independent check:** [EXECUTION_20261203.md](EXECUTION_20261203.md) records the new dedicated branch and executed verification. The local biological cohort and fits described below remain unverified until their actual files are supplied. The new comparison reader verifies completion-time result hashes and matching cohort provenance before admitting biological results.
+
 The authoritative consolidated source is now on `main`. The previous
 consolidation commit `e4f3c24265f51cb84bdfd27b48f0d1d9ea5eff6e` already contains
 the two earlier correction histories. Their original branches and all historical

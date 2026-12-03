@@ -1,0 +1,26 @@
+{
+  "repository": "MauriceCC04/circadian_cancer_inference",
+  "source_main_sha": "27a48b6a4be003761755a706cefd7951f5237c5d",
+  "source_main_tree_sha": "7f1a61f3b7dc4b90231aa2755863ee29cc7c12e6",
+  "working_branch": "reproduction/census-execution-20261203",
+  "PR1_head": "5469f14628ffa7b33a00691b22ca711c92351f2b",
+  "PR2_head": "665aef30c6c0ed560e6f60934ed6fb48d46d664d",
+  "PR1_and_PR2_merged_before_this_continuation": true,
+  "source_transport": "Relevant files materialized through GitHub connector at exact main SHA after direct git transports returned403; Git blob hashes checked. Remote tree commit preserves all unmaterialized historical files.",
+  "attached_slide_sha256": "d642096fad49149e92a1c67df060e01111bac3fe61b3b7046566ab56a185076c",
+  "attached_slide_sha_matches_prior_record": true,
+  "scientific_model_modules_unchanged_from_base": true,
+  "scientific_code_sha256": {
+    "model.py": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+    "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+    "cohort.py": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+    "aggregation.py": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+    "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+    "pipeline.py": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8"
+  },
+  "Census_biological_execution": false,
+  "original_Census_membership_recovered": false,
+  "original_50_gene_panel_recovered": false,
+  "local_Mac_data_and_fit_logs_are_unverified_reports": true,
+  "raw_biological_Census_data_committed": false
+}

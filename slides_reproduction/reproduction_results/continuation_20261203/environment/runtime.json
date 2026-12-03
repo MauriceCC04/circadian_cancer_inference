@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "cellxgene-census": "not_installed",
+    "tiledbsoma": "not_installed",
+    "anndata": "not_installed",
+    "pyarrow": "not_installed",
+    "torch": "not_installed"
+  }
+}

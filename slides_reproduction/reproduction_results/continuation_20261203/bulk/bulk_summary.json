@@ -1,0 +1,224 @@
+{
+  "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a",
+  "paired_patients": 113,
+  "normal_samples": 113,
+  "tumor_aliquot_combinations": 36,
+  "default_wilcoxon_hits_18": 12,
+  "default_wilcoxon_hits_without_TIPIN": 11,
+  "min_wilcoxon_hits_without_TIPIN": 11,
+  "max_wilcoxon_hits_without_TIPIN": 12,
+  "CSNK1E_wilcoxon_q_17_min": 0.023088890584349816,
+  "manifest": {
+    "completed_at_utc": "2026-12-03T13:52:11.831199+00:00",
+    "execution_kind": "real_biological_bulk_analysis",
+    "bootstrap_patients": 200,
+    "seed": 321,
+    "network_requests_performed": false,
+    "input_sha256": {
+      "/workspace/scratch/c0d0f5e272dd/circadian_cancer_inference/slides_reproduction/data/tcga_brca_tpm.tsv": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a"
+    },
+    "implementation_sha256": {
+      "execute_bulk_reproduction.py": "7087fbb0561ce4214bec2f4dc17ded51a010cbeb0ad2c9c49e4b68ceebed9fd4",
+      "analyze_tcga.py": "823449a82d549b361e2ee0d089456d699841dc09d219a3ec6b559cae0fde97ce",
+      "audit_bulk.py": "bd9c327f30b125fd96e7908726eeda9f151c73d3259006e89158e2bfb71e0a4b"
+    },
+    "target_sha256": {
+      "slide6_de_targets.tsv": "f2a79fe44f7f0cf3758f95d97daa209214ee75e03ce3f86093508d40eff1504a",
+      "slide7_top10_correlation_targets.tsv": "bbca1a954effefce4173e90092418b17e77ed7afa1fcc14547db7bc19a23bef2",
+      "slide9_pca_targets.json": "56397b32f318581015afdf60df11e5a898d5dd9659b65463cf760a1c5328750d"
+    },
+    "statuses": [
+      {
+        "analysis": "paired_BRCA",
+        "execution": "biological_completed",
+        "input": "/workspace/scratch/c0d0f5e272dd/circadian_cancer_inference/slides_reproduction/data/tcga_brca_tpm.tsv",
+        "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a"
+      },
+      {
+        "analysis": "full_BRCA",
+        "execution": "blocked_missing_input",
+        "input": null,
+        "reason": "No full-cohort BRCA matrix supplied via --brca-full. This run performs no network request; see a separate access log for acquisition evidence."
+      },
+      {
+        "analysis": "CRC",
+        "execution": "blocked_missing_input",
+        "input": null,
+        "reason": "No COAD/READ matrices supplied via --coad and --read. This run performs no network request; see a separate access log for acquisition evidence."
+      }
+    ]
+  },
+  "panels": {
+    "panel17_without_TIPIN": {
+      "wilcoxon_hits": 11,
+      "t_test_hits": 11,
+      "wilcoxon_hits_range": [
+        11,
+        12
+      ],
+      "CSNK1E": {
+        "n_paired_patients": 113.0,
+        "mean_paired_log2_difference": -0.1280833235027159,
+        "median_paired_log2_difference": -0.2524951073682135,
+        "paired_t_p": 0.0731863748040998,
+        "paired_wilcoxon_p": 0.0366264225269705,
+        "paired_t_q_BH": 0.1036806976391414,
+        "paired_wilcoxon_q_BH": 0.0518874319132082
+      },
+      "RORB": {
+        "n_paired_patients": 113.0,
+        "mean_paired_log2_difference": -0.220054074869664,
+        "median_paired_log2_difference": -0.104061992920035,
+        "paired_t_p": 0.0212087808630959,
+        "paired_wilcoxon_p": 0.0096426592444074,
+        "paired_t_q_BH": 0.0327772067884209,
+        "paired_wilcoxon_q_BH": 0.0149022915595388
+      },
+      "CSNK1E_sensitivity": {
+        "n_aliquot_combinations": 36.0,
+        "min_mean_paired_log2_difference": -0.1525633831765356,
+        "max_mean_paired_log2_difference": -0.0855599968523939,
+        "min_paired_wilcoxon_q_BH": 0.0230888905843498,
+        "max_paired_wilcoxon_q_BH": 0.1244433952777093,
+        "fraction_combinations_q_below_0_05": 0.3055555555555556
+      },
+      "RORB_sensitivity": {
+        "n_aliquot_combinations": 36.0,
+        "min_mean_paired_log2_difference": -0.220054074869664,
+        "max_mean_paired_log2_difference": -0.1838510454240877,
+        "min_paired_wilcoxon_q_BH": 0.0149022915595388,
+        "max_paired_wilcoxon_q_BH": 0.035296472132986,
+        "fraction_combinations_q_below_0_05": 1.0
+      },
+      "pca_variance": [
+        {
+          "condition": "normal",
+          "component": 1,
+          "explained_percent": 34.28553133112118,
+          "deck_percent": 34.5
+        },
+        {
+          "condition": "normal",
+          "component": 2,
+          "explained_percent": 22.105922341967798,
+          "deck_percent": 21.9
+        },
+        {
+          "condition": "tumor",
+          "component": 1,
+          "explained_percent": 33.815723153904784,
+          "deck_percent": 34.9
+        },
+        {
+          "condition": "tumor",
+          "component": 2,
+          "explained_percent": 10.81702117372032,
+          "deck_percent": 14.8
+        }
+      ],
+      "tumor_PCA_scenarios_matching_slide_both": 0
+    },
+    "panel18_listed": {
+      "wilcoxon_hits": 12,
+      "t_test_hits": 12,
+      "wilcoxon_hits_range": [
+        12,
+        13
+      ],
+      "CSNK1E": {
+        "n_paired_patients": 113.0,
+        "mean_paired_log2_difference": -0.1280833235027159,
+        "median_paired_log2_difference": -0.2524951073682135,
+        "paired_t_p": 0.0731863748040998,
+        "paired_wilcoxon_p": 0.0366264225269705,
+        "paired_t_q_BH": 0.1013349804979844,
+        "paired_wilcoxon_q_BH": 0.0507135081142668
+      },
+      "RORB": {
+        "n_paired_patients": 113.0,
+        "mean_paired_log2_difference": -0.220054074869664,
+        "median_paired_log2_difference": -0.104061992920035,
+        "paired_t_p": 0.0212087808630959,
+        "paired_wilcoxon_p": 0.0096426592444074,
+        "paired_t_q_BH": 0.0318131712946438,
+        "paired_wilcoxon_q_BH": 0.0144639888666112
+      },
+      "CSNK1E_sensitivity": {
+        "n_aliquot_combinations": 36.0,
+        "min_mean_paired_log2_difference": -0.1525633831765356,
+        "max_mean_paired_log2_difference": -0.0855599968523939,
+        "min_paired_wilcoxon_q_BH": 0.0225665174942061,
+        "max_paired_wilcoxon_q_BH": 0.1223519096427898,
+        "fraction_combinations_q_below_0_05": 0.4166666666666667
+      },
+      "RORB_sensitivity": {
+        "n_aliquot_combinations": 36.0,
+        "min_mean_paired_log2_difference": -0.220054074869664,
+        "max_mean_paired_log2_difference": -0.1838510454240877,
+        "min_paired_wilcoxon_q_BH": 0.0144639888666112,
+        "max_paired_wilcoxon_q_BH": 0.0342583405996628,
+        "fraction_combinations_q_below_0_05": 1.0
+      },
+      "pca_variance": [
+        {
+          "condition": "normal",
+          "component": 1,
+          "explained_percent": 35.968118769992344,
+          "deck_percent": 34.5
+        },
+        {
+          "condition": "normal",
+          "component": 2,
+          "explained_percent": 20.90161198263822,
+          "deck_percent": 21.9
+        },
+        {
+          "condition": "tumor",
+          "component": 1,
+          "explained_percent": 32.56054795391845,
+          "deck_percent": 34.9
+        },
+        {
+          "condition": "tumor",
+          "component": 2,
+          "explained_percent": 11.623676145002587,
+          "deck_percent": 14.8
+        }
+      ],
+      "tumor_PCA_scenarios_matching_slide_both": 0
+    }
+  },
+  "visible_slide6_effects_matching_printed_precision": {
+    "panel17_without_TIPIN": 0,
+    "panel18_listed": 0
+  },
+  "slide7_direction_agreement": {
+    "matched": 10,
+    "total": 10,
+    "scope": "113 paired patients versus slide tumor n1113; cohort mismatch"
+  },
+  "pca_loading_rank": [
+    {
+      "condition": "normal",
+      "loading_rank_spearman": 0.4632352941176471,
+      "sign_invariant_absolute_rank_spearman": 0.4632352941176471,
+      "target": "Rank from slide bar labels; numeric deck loadings unavailable"
+    },
+    {
+      "condition": "tumor",
+      "loading_rank_spearman": 0.8676470588235294,
+      "sign_invariant_absolute_rank_spearman": 0.8676470588235294,
+      "target": "Rank from slide bar labels; numeric deck loadings unavailable"
+    }
+  ],
+  "full_cohort_input_inventory": {
+    "remote_main_sha": "27a48b6a4be003761755a706cefd7951f5237c5d",
+    "GDC_cache_TCGA_BRCA_files": 232,
+    "GDC_cache_other_projects": 0,
+    "compact_expression_matrices": [
+      "data/tcga_brca_tpm.tsv"
+    ],
+    "full_BRCA_or_CRC_matrices_found": false,
+    "historical_branch_search": "Additional targeted connector retrieval stalled and was aborted without a result; current main inventory established; no claim about all past Git objects."
+  }
+}

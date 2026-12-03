@@ -1,0 +1,9 @@
+test_all_500_malignant_cells_survive_reference_change (test_legacy_sampling.StableSampleCapTests.test_all_500_malignant_cells_survive_reference_change) ... ok
+test_input_order_and_dataframe_index_do_not_change_selection (test_legacy_sampling.StableSampleCapTests.test_input_order_and_dataframe_index_do_not_change_selection) ... ok
+test_rejects_duplicate_identity (test_legacy_sampling.StableSampleCapTests.test_rejects_duplicate_identity) ... ok
+test_small_sample_is_retained_and_unrelated_sample_is_inert (test_legacy_sampling.StableSampleCapTests.test_small_sample_is_retained_and_unrelated_sample_is_inert) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.040s
+
+OK

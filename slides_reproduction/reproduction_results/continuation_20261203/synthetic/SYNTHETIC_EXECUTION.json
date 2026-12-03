@@ -1,0 +1,11 @@
+{
+  "evidence_kind": "synthetic",
+  "purpose": "computational verification only",
+  "pipeline_status": "synthetic_pipeline_executed",
+  "pipeline_completed_fits": 9,
+  "pipeline_failures": [],
+  "robustness_completed": [],
+  "robustness_blocked": [],
+  "presentation_Census_cells_used": 0,
+  "presentation_biological_results_reproduced": false
+}

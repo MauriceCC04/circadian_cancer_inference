@@ -1,0 +1,50 @@
+{
+  "source_file": "CronoConfMilanoBuffa(2).pdf",
+  "source_sha256": "d642096fad49149e92a1c67df060e01111bac3fe61b3b7046566ab56a185076c",
+  "pdf_page_number": 21,
+  "pdf_page_count": 28,
+  "evidence_kind": "graphical_digitization_of_supplied_slide_not_biological_execution",
+  "bin_count_status": "36 equal-width bins inferred visually; not stated in methods",
+  "pixel_coordinates": "native embedded image pixels, zero indexed",
+  "blue_rgb": [
+    142,
+    186,
+    217
+  ],
+  "blue_max_channel_tolerance": 4,
+  "reading_uncertainty": "Allow two native image pixels; original numeric bars are unavailable.",
+  "populations": {
+    "malignant": {
+      "population": "malignant",
+      "expected_width": 1790,
+      "expected_height": 530,
+      "bin_left_pixel": 84,
+      "bin_right_pixel": 565,
+      "baseline_y": 443,
+      "calibration_y": 80,
+      "calibration_density": 0.6,
+      "slide22_max_density_printed": 0.58,
+      "native_image_xref": 116,
+      "n_bins_inferred": 36,
+      "max_density_per_radian_approx": 0.5719008264462809,
+      "density_integral_approx": 1.0016170517230267,
+      "two_pixel_density_allowance": 0.003305785123966942
+    },
+    "luminal_epithelial": {
+      "population": "luminal_epithelial",
+      "expected_width": 1789,
+      "expected_height": 530,
+      "bin_left_pixel": 93,
+      "bin_right_pixel": 571,
+      "baseline_y": 443,
+      "calibration_y": 96,
+      "calibration_density": 0.25,
+      "slide22_max_density_printed": 0.23,
+      "native_image_xref": 118,
+      "n_bins_inferred": 36,
+      "max_density_per_radian_approx": 0.24927953890489912,
+      "density_integral_approx": 1.0006722037010716,
+      "two_pixel_density_allowance": 0.001440922190201729
+    }
+  }
+}

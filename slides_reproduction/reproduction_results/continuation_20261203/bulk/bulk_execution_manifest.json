@@ -1,0 +1,40 @@
+{
+  "completed_at_utc": "2026-12-03T13:52:11.831199+00:00",
+  "execution_kind": "real_biological_bulk_analysis",
+  "bootstrap_patients": 200,
+  "seed": 321,
+  "network_requests_performed": false,
+  "input_sha256": {
+    "/workspace/scratch/c0d0f5e272dd/circadian_cancer_inference/slides_reproduction/data/tcga_brca_tpm.tsv": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a"
+  },
+  "implementation_sha256": {
+    "execute_bulk_reproduction.py": "7087fbb0561ce4214bec2f4dc17ded51a010cbeb0ad2c9c49e4b68ceebed9fd4",
+    "analyze_tcga.py": "823449a82d549b361e2ee0d089456d699841dc09d219a3ec6b559cae0fde97ce",
+    "audit_bulk.py": "bd9c327f30b125fd96e7908726eeda9f151c73d3259006e89158e2bfb71e0a4b"
+  },
+  "target_sha256": {
+    "slide6_de_targets.tsv": "f2a79fe44f7f0cf3758f95d97daa209214ee75e03ce3f86093508d40eff1504a",
+    "slide7_top10_correlation_targets.tsv": "bbca1a954effefce4173e90092418b17e77ed7afa1fcc14547db7bc19a23bef2",
+    "slide9_pca_targets.json": "56397b32f318581015afdf60df11e5a898d5dd9659b65463cf760a1c5328750d"
+  },
+  "statuses": [
+    {
+      "analysis": "paired_BRCA",
+      "execution": "biological_completed",
+      "input": "/workspace/scratch/c0d0f5e272dd/circadian_cancer_inference/slides_reproduction/data/tcga_brca_tpm.tsv",
+      "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a"
+    },
+    {
+      "analysis": "full_BRCA",
+      "execution": "blocked_missing_input",
+      "input": null,
+      "reason": "No full-cohort BRCA matrix supplied via --brca-full. This run performs no network request; see a separate access log for acquisition evidence."
+    },
+    {
+      "analysis": "CRC",
+      "execution": "blocked_missing_input",
+      "input": null,
+      "reason": "No COAD/READ matrices supplied via --coad and --read. This run performs no network request; see a separate access log for acquisition evidence."
+    }
+  ]
+}

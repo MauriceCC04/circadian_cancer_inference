@@ -1,0 +1,110 @@
+{
+  "source_file": "/workspace/scratch/c0d0f5e272dd/upload/CronoConfMilanoBuffa(2).pdf",
+  "source_sha256": "d642096fad49149e92a1c67df060e01111bac3fe61b3b7046566ab56a185076c",
+  "verification_date": "2026-12-03",
+  "text_extraction": "pdftotext -layout; supplemented with native PDF images and rendering",
+  "all_pages_overview_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "analytical_pages_detail_inspected": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "rendering": "PyMuPDF; all28 pages at1.7x; critical numerical pages at3x; native slide21/25 raster images for fine positions",
+  "last_two_pages": "Acknowledgments and degree-program promotional content; no method appendix",
+  "existing_target_files_verified": {
+    "slide_gene_panels.json": {
+      "sha256": "b8006a392fd943f0438b0c8893f89f9881a3ecfafb01edf956c958e4bdfc5c9b",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide_raw_cell_counts.tsv": {
+      "sha256": "7a0b5d3c59ca7eda92227b293e015a22787e2924b4b77a61111cc0ac7b662779",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide6_de_targets.tsv": {
+      "sha256": "f2a79fe44f7f0cf3758f95d97daa209214ee75e03ce3f86093508d40eff1504a",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide7_top10_correlation_targets.tsv": {
+      "sha256": "bbca1a954effefce4173e90092418b17e77ed7afa1fcc14547db7bc19a23bef2",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide9_pca_targets.json": {
+      "sha256": "56397b32f318581015afdf60df11e5a898d5dd9659b65463cf760a1c5328750d",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide22_density_targets.tsv": {
+      "sha256": "f9cae299730a245e5711014621cffaa67201cfd38f0c5bba79e50cc71796f241",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide23_kuiper_targets.tsv": {
+      "sha256": "0c7ff52b0e28e0357bc6f6eb03d63a657245bc8c7d5fc9e4cb10e71c44ae91e9",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide25_window_targets_approx.tsv": {
+      "sha256": "3b4c693f6ef8652f513f66245bd2c8f979c98c4ae7e8d0e6320f5ce523dbe69b",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    }
+  },
+  "no_existing_target_file_modified": true,
+  "digitization_executed_command": "python tmp/digitize_slide21_histograms.py --pdf 'upload/CronoConfMilanoBuffa(2).pdf' --out tmp/digitization_reproducibility",
+  "digitization_script_sha256": "64781b0e30b1436e302b0301b447ed9b9688ac076390e34489b41bd81b992032",
+  "digitization_outputs": {
+    "slide21_histogram_digitization.tsv": {
+      "sha256": "b2a393968704b05962c5df08fbdfb8bb904167826b796f4ab3f9dff81253661a"
+    },
+    "slide21_digitization_provenance.json": {
+      "sha256": "5c9fa4711b5d6ef23bfe1aa2898de2ab16122b1b65540dbb6a378b124b6a794a"
+    }
+  },
+  "scientific_execution_status": "PDF inspection and graphical numerical extraction only; does not establish a biological CYCLOPS execution.",
+  "target_hash_provenance": "SHA-256 of exact repository file bytes after source restoration on 2026-12-03; hashes regenerated after restoration."
+}

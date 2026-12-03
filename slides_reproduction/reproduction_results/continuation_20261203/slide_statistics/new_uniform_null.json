@@ -1,0 +1,19 @@
+{
+  "evidence_kind": "printed_slide_data_and_independent_uniform_simulation",
+  "started_utc": "2026-12-03T13:45:27.233367+00:00",
+  "finished_utc": "2026-12-03T13:45:29.243921+00:00",
+  "target_sha256": "0c7ff52b0e28e0357bc6f6eb03d63a657245bc8c7d5fc9e4cb10e71c44ae91e9",
+  "script_sha256": "fa9565ee2cd9d0c958b56f8974d636614f755b6258beed3a3be051ccc9b4a732",
+  "output_sha256": "1f9cbcec2c5f4db9705eb7b9183c1b33847dbf4feed6b9578061873fdc04b276",
+  "seed_base": 20261204,
+  "replicates_per_simulated_population": 100000,
+  "new_simulation_populations": [
+    "lactocyte",
+    "luminal_progenitor"
+  ],
+  "all_printed_p_values_compatible_with_bare_exponential_given_rounding": true,
+  "biological_Census_execution": false,
+  "null": "independent uniform angles; no expression, model fitting, donors or KNN",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3"
+}

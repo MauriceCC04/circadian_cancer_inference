@@ -1,0 +1,7 @@
+{
+  "command": "uv pip install --python /workspace/scratch/c0d0f5e272dd/tmp/census_env/bin/python --cache-dir /workspace/scratch/c0d0f5e272dd/tmp/uv-cache cellxgene-census==1.17.0",
+  "exit_code": 1,
+  "index": "https://pypi.org/simple",
+  "result": "403 Forbidden from package index; resolver did not obtain package",
+  "interpretation": "Technical access failure; does not establish that the package/version is unavailable publicly."
+}

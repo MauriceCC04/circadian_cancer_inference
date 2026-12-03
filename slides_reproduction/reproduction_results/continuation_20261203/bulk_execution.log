@@ -1,0 +1,13 @@
+{
+  "paired_patients": 113,
+  "genes": 17,
+  "multiple_tumor_patients": 4,
+  "BH_wilcoxon_q_below_0.05": 11
+}
+{
+  "paired_patients": 113,
+  "genes": 18,
+  "multiple_tumor_patients": 4,
+  "BH_wilcoxon_q_below_0.05": 12
+}
+Authoritative biological bulk outputs: reproduction_results/continuation_20261203/bulk

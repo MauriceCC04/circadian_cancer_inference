@@ -1,5 +1,7 @@
 # Circadian cancer inference
 
+Latest independent execution: [3 December 2026 verification and remaining evidence gaps](slides_reproduction/EXECUTION_20261203.md), on `reproduction/census-execution-20261203`. Available paired biological data and printed statistics were rerun; the human Census input and completed local results still need to be supplied for independent verification.
+
 Start with the [reproduction workflow](slides_reproduction/README.md) and
 [current continuation and evidence status](slides_reproduction/CONTINUATION.md).
 

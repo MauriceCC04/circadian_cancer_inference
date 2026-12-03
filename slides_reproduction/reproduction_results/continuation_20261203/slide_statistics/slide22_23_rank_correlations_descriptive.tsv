@@ -1,0 +1,4 @@
+metric_a	metric_b	matched_groups	descriptive_Spearman_rank_correlation	descriptive_Kendall_tau_b	inferential_p_value_reported	R_interpretation
+max_density_printed	kuiper_V_rounded	6	0.05797710356524484	0.0	False	R is undefined in slide; numeric rankings only
+max_density_printed	R_undefined	6	-0.34786262139146906	-0.2760262237369417	False	R is undefined in slide; numeric rankings only
+kuiper_V_rounded	R_undefined	6	0.5428571428571429	0.3333333333333333	False	R is undefined in slide; numeric rankings only

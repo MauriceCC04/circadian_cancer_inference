@@ -1,10 +1,14 @@
 """Recalculate printed slide 23 tests; independent iid-uniform diagnostics only.
 
-Run from any directory: python verify_slide23_nominal.py
-Requires numpy, pandas, scipy. Output is written beside this script.
+Run from any directory: python verify_slide23_nominal.py --out result.tsv
+Requires numpy, pandas, scipy. An explicit output preserves the saved reference.
 This script does not use or generate biological CYCLOPS phases.
 """
 
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -12,9 +16,18 @@ import pandas as pd
 from scipy.stats import beta
 
 
-def main():
+def main(argv=None):
     folder = Path(__file__).resolve().parent
-    table = pd.read_csv(folder / "slide23_kuiper_targets.tsv", sep="\t")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=folder / "slide23_nominal_formula_check.tsv")
+    parser.add_argument("--seed-base", type=int, default=20261203)
+    parser.add_argument("--replicates", type=int, default=100000)
+    args = parser.parse_args(argv)
+    if args.replicates < 1:
+        parser.error("--replicates must be positive")
+    target = folder / "slide23_kuiper_targets.tsv"
+    table = pd.read_csv(target, sep="\t")
+    started = datetime.now(timezone.utc).isoformat()
     for i, row in table.iterrows():
         n = int(row.n_printed)
         v = float(row.kuiper_V_rounded)
@@ -45,9 +58,9 @@ def main():
         table.loc[i, "kuiper_finite_N_Stephens_Paltani_approx"] = finite_n
 
         if n in (734, 670):
-            seed = 20261203 + n
+            seed = args.seed_base + n
             rng = np.random.default_rng(seed)
-            replicates = 100000
+            replicates = args.replicates
             exceed = 0
             ecdf_right = np.arange(1, n + 1) / n
             ecdf_left = np.arange(n) / n
@@ -62,13 +75,29 @@ def main():
             table.loc[i, "uniform_iid_MC_B"] = replicates
             table.loc[i, "uniform_iid_MC_seed"] = seed
             table.loc[i, "uniform_iid_MC_p_plus1"] = (exceed + 1) / (replicates + 1)
-            table.loc[i, "uniform_iid_MC_CI95_low"] = beta.ppf(
+            table.loc[i, "uniform_iid_MC_CI95_low"] = 0. if exceed == 0 else beta.ppf(
                 0.025, exceed, replicates - exceed + 1
             )
-            table.loc[i, "uniform_iid_MC_CI95_high"] = beta.ppf(
+            table.loc[i, "uniform_iid_MC_CI95_high"] = 1. if exceed == replicates else beta.ppf(
                 0.975, exceed + 1, replicates - exceed
             )
-    table.to_csv(folder / "slide23_nominal_formula_check.tsv", sep="\t", index=False)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(args.out, sep="\t", index=False)
+    record = {
+        "evidence_kind": "printed_slide_data_and_independent_uniform_simulation",
+        "started_utc": started, "finished_utc": datetime.now(timezone.utc).isoformat(),
+        "target_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+        "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "output_sha256": hashlib.sha256(args.out.read_bytes()).hexdigest(),
+        "seed_base": args.seed_base, "replicates_per_simulated_population": args.replicates,
+        "new_simulation_populations": ["lactocyte", "luminal_progenitor"],
+        "all_printed_p_values_compatible_with_bare_exponential_given_rounding": bool(
+            table.printed_compatible_with_bare_exponential_given_V_rounding.all()),
+        "biological_Census_execution": False,
+        "null": "independent uniform angles; no expression, model fitting, donors or KNN",
+        "numpy_version": np.__version__, "pandas_version": pd.__version__,
+    }
+    args.out.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n")
     print(table.to_string(index=False))
 
 

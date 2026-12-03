@@ -1,5 +1,7 @@
 # Reproduction of the Buffa circadian-transcriptomics presentation
 
+**Latest independent execution:** [EXECUTION_20261203.md](EXECUTION_20261203.md) records the current source verification, 57 passing tests, nine synthetic fits, fresh paired biological and nominal-statistic checks, and the precise missing biological inputs. Changes are on `reproduction/census-execution-20261203`; new outputs are under `reproduction_results/continuation_20261203/`. The fit-code fingerprint is unchanged from the consolidated `main` baseline. Use the commands in that report for this continuation.
+
 **Current continuation:** see [CONTINUATION.md](CONTINUATION.md) for the later Mac biological execution status and [the Colab GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb). The status below is the historical initial execution snapshot; local biological outputs have not been uploaded or independently verified.
 
 **Current scientific status (2026-12-03): paired TCGA-BRCA and printed-statistic
