@@ -14,11 +14,11 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from analyze_single_cell import knn_within_samples
-from timed_four_mouse_holdout import TIMES, ridge_directions, wrap
+from timed_four_mouse_holdout import TIMES, predict_fold, ridge_directions, wrap
 from validate_timed_hepatocytes import ROOT, read_archive
 
 
-def run(archive, out):
+def run(archive, out, compare_methods=False):
     core = [g for g in (ROOT / "slide_clock_genes.txt").read_text().split()
             if g not in {"CSNK1D", "CSNK1E", "RORB"}]
     additions = pd.read_csv(ROOT / "atger_liver_panel.tsv", sep="\t").gene.tolist()
@@ -43,26 +43,32 @@ def run(archive, out):
                 active = x[train].var(axis=0) >= 1e-12
                 features.append(dict(k=k, fold=fold, panel=name, used=int(active.sum()),
                                      excluded=",".join(np.array(panel)[~active])))
-                pred = ridge_directions(x, labels, mice, times, test) * 12 / np.pi % 24
-                estimates[name] = pred
-                for mouse, zt, value in zip(mice[test], times[test], pred):
-                    predictions.append(dict(k=k, fold=fold, panel=name, mouse=mouse, zt=zt,
-                                            predicted_zt=value, error_hours=abs(wrap(value-zt))))
-            for a, b in [(3, 0), (1, 2)]:
-                row = dict(k=k, fold=fold, pair=f"ZT{TIMES[a]}_to_ZT{TIMES[b]}",
-                           first_mouse=mice[test[a]], last_mouse=mice[test[b]])
-                for name, pred in estimates.items():
-                    step = wrap(pred[b] - pred[a])
-                    row[name + "_step"] = step
-                    row[name + "_error"] = abs(wrap(step - 6))
-                row["improvement_hours"] = row["core_error"] - row["expanded_error"]
-                pairs.append(row)
+                if compare_methods:
+                    methods = predict_fold(x, labels, mice, times, test)
+                else:
+                    methods = {"ridge": ridge_directions(x, labels, mice, times, test) * 12 / np.pi % 24}
+                estimates[name] = methods
+                for method, pred in methods.items():
+                    for mouse, zt, value in zip(mice[test], times[test], pred):
+                        predictions.append(dict(k=k, fold=fold, panel=name, method=method, mouse=mouse, zt=zt,
+                                                predicted_zt=value, error_hours=abs(wrap(value-zt))))
+            for method in estimates["core"]:
+                for a, b in [(3, 0), (1, 2)]:
+                    row = dict(k=k, method=method, fold=fold, pair=f"ZT{TIMES[a]}_to_ZT{TIMES[b]}",
+                               first_mouse=mice[test[a]], last_mouse=mice[test[b]])
+                    for name, methods in estimates.items():
+                        pred = methods[method]
+                        step = wrap(pred[b] - pred[a])
+                        row[name + "_step"] = step
+                        row[name + "_error"] = abs(wrap(step - 6))
+                    row["improvement_hours"] = row["core_error"] - row["expanded_error"]
+                    pairs.append(row)
     pairs = pd.DataFrame(pairs)
     predictions = pd.DataFrame(predictions)
     summary = []
-    for (k, pair), group in pairs.groupby(["k", "pair"], sort=False):
+    for (k, method, pair), group in pairs.groupby(["k", "method", "pair"], sort=False):
         valid = group.dropna(subset=["improvement_hours"])
-        row = dict(k=k, pair=pair, scheduled=len(group), valid_pairs=len(valid),
+        row = dict(k=k, method=method, pair=pair, scheduled=len(group), valid_pairs=len(valid),
                    unique_mouse_pairs=len(valid.drop_duplicates(["first_mouse", "last_mouse"])),
                    mean_improvement_hours=valid.improvement_hours.mean())
         for name in ("core", "expanded"):
@@ -71,8 +77,11 @@ def run(archive, out):
             row[name + "_within_3h"] = (valid[name + "_error"] <= 3).mean()
         summary.append(row)
     endpoints = pd.DataFrame(summary)
-    scores = predictions.groupby(["k", "panel"]).error_hours.agg(
+    scores = predictions.groupby(["k", "method", "panel"]).error_hours.agg(
         scheduled="size", valid_predictions="count", time_balanced_mae="mean").reset_index()
+    if not compare_methods:
+        for table in (endpoints, scores, pairs, predictions):
+            table.drop(columns="method", inplace=True)
     out.mkdir(parents=True, exist_ok=True)
     for name, table in [("pair_summary", endpoints), ("summary", scores), ("paired_folds", pairs),
                         ("predictions", predictions), ("training_features", pd.DataFrame(features))]:
@@ -85,7 +94,10 @@ def run(archive, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ROOT / "data/GSE145197/GSE145197_RAW.tar")
-    parser.add_argument("--out", type=Path, default=ROOT / "results/timed_liver_panel_comparison")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--compare-methods", action="store_true",
+                        help="Run training-calibrated PCA and ridge on both panels and shared folds.")
     args = parser.parse_args()
     with threadpool_limits(limits=1):
-        run(args.archive, args.out)
+        folder = "timed_liver_panel_methods" if args.compare_methods else "timed_liver_panel_comparison"
+        run(args.archive, args.out or ROOT / "results" / folder, args.compare_methods)
