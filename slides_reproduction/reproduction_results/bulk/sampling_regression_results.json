@@ -1,0 +1,11 @@
+{
+  "execution_type": "synthetic_regression_tests",
+  "command": "python -m unittest discover -s tests -p 'test_legacy_sampling.py' -v",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "malignant_selected_cells": 500,
+  "malignant_intersection_after_normal_change": 500,
+  "row_permutation_and_duplicate_dataframe_index_invariance": "passed",
+  "small_sample_and_unrelated_sample_invariance": "passed",
+  "duplicate_cell_identity_rejection": "passed"
+}

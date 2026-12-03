@@ -1,0 +1,10 @@
+{
+  "evidence_kind": "executed_software_tests_not_biological_reproduction",
+  "python": "3.12.16",
+  "tests_run": 55,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 3.0435264250008913
+}

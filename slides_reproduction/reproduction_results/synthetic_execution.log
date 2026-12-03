@@ -1,0 +1,27 @@
+synthetic: completed core_single_cell/malignant, n=180
+synthetic: completed core_single_cell/epithelial_all, n=1,440
+synthetic: completed core_single_cell/luminal_epithelial, n=180
+synthetic: completed core_minibulk/malignant, n=180
+synthetic: completed core_minibulk/epithelial_all, n=1,440
+synthetic: completed core_minibulk/luminal_epithelial, n=180
+synthetic: completed expanded_minibulk/malignant, n=180
+synthetic: completed expanded_minibulk/epithelial_all, n=1,440
+synthetic: completed expanded_minibulk/luminal_epithelial, n=180
+robustness grid: core_single_cell/malignant, lambda=0, seed=20261203
+robustness grid: core_single_cell/malignant, lambda=0.1, seed=20261203
+robustness grid: core_single_cell/malignant, lambda=1, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=0, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=1, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=0, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=0.1, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=1, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=0, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=1, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=0, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=0.1, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=1, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=0, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=1, seed=20261203

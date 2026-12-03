@@ -1,0 +1,10 @@
+population	dataset_id	collection_id	cells	cells_without_donor
+basal	fixture_dataset_1	synthetic_collection	180	0
+basal_myoepithelial	fixture_dataset_2	synthetic_collection	180	0
+lactocyte	fixture_dataset_3	synthetic_collection	180	0
+luminal_epithelial	fixture_dataset_5	synthetic_collection	180	0
+luminal_hormone_sensing	fixture_dataset_6	synthetic_collection	180	0
+luminal_progenitor	fixture_dataset_8	synthetic_collection	180	0
+luminal_secretory	fixture_dataset_4	synthetic_collection	180	0
+malignant	fixture_dataset_0	synthetic_collection	180	0
+mammary_epithelial	fixture_dataset_7	synthetic_collection	180	0

@@ -1,0 +1,7 @@
+display_name	cell_type	max_density_printed	claimed_clock_status
+Malignant	malignant cell	0.58	Arrested
+Basal cell	basal cell	0.36	Partial
+Basal-myoepithelial	basal-myoepithelial cell of mammary gland	0.35	Partial
+Luminal hormone-sensing	luminal hormone-sensing cell of mammary gland	0.28	Functional
+Luminal epithelial	luminal epithelial cell of mammary gland	0.23	Functional
+Luminal secretory	luminal adaptive secretory precursor cell of mammary gland	0.28	Functional

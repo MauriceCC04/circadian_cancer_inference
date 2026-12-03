@@ -1,0 +1,42 @@
+{
+  "specification_version": 1,
+  "census_version": "2025-11-08",
+  "organism": "homo_sapiens",
+  "modality": "census_data",
+  "measurement": "RNA",
+  "original_cohort_recovered": false,
+  "reconstruction_status": "approximate_reconstruction_prespecified_before_expression_fitting",
+  "tissue_labels": ["breast", "mammary gland"],
+  "tissue_filter_fields": ["tissue_general", "tissue"],
+  "primary_data_only": true,
+  "cell_type_to_population": {
+    "malignant cell": "malignant",
+    "basal cell": "basal",
+    "basal-myoepithelial cell of mammary gland": "basal_myoepithelial",
+    "lactocyte": "lactocyte",
+    "luminal adaptive secretory precursor cell of mammary gland": "luminal_secretory",
+    "luminal epithelial cell of mammary gland": "luminal_epithelial",
+    "luminal hormone-sensing cell of mammary gland": "luminal_hormone_sensing",
+    "mammary gland epithelial cell": "mammary_epithelial",
+    "progenitor cell of mammary luminal epithelium": "luminal_progenitor"
+  },
+  "malignant_label": "malignant cell",
+  "healthy_disease_labels": ["normal"],
+  "normal_disease_policy": "exact_token_set_only",
+  "assay_policy": {
+    "kind": "explicit_umi_label_families",
+    "allowed_prefixes": ["10x 3'", "10x 5'"],
+    "reason": "Raw count / whole-transcriptome raw_sum normalization is restricted to these documented UMI assay families. Full-length read assays require length-aware preprocessing and a separately declared sensitivity analysis."
+  },
+  "donor_identity_scope": "collection_id_and_reported_donor_id",
+  "sample_identity_policy": "unknown_unless_verified_external_crosswalk",
+  "count_matching_or_subsampling": false,
+  "pool_definition": "epithelial_all is the union of included healthy-normal cells in the eight nonmalignant labels; do not duplicate observations",
+  "unresolved_original_information": [
+    "Original Census release and observation membership",
+    "Original disease, assay, tissue and primary-data inclusion rules",
+    "Donor and sample identity reconciliation across source datasets",
+    "Ontology descendants or other original cell-type labels",
+    "Original preprocessing and zero-panel-cell filtering"
+  ]
+}

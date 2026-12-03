@@ -1,0 +1,52 @@
+{
+  "slide": 9,
+  "n_per_group": 113,
+  "normal_explained_percent": [
+    34.5,
+    21.9
+  ],
+  "tumor_explained_percent": [
+    34.9,
+    14.8
+  ],
+  "normal_pc1_loading_order_ascending": [
+    "RORB",
+    "DBP",
+    "ARNTL",
+    "NFIL3",
+    "NR1D1",
+    "PER1",
+    "NPAS2",
+    "CRY2",
+    "TIMELESS",
+    "CSNK1E",
+    "CSNK1D",
+    "PER3",
+    "CRY1",
+    "PER2",
+    "CLOCK",
+    "NR1D2",
+    "RORA"
+  ],
+  "tumor_pc1_loading_order_ascending": [
+    "NFIL3",
+    "NPAS2",
+    "CSNK1E",
+    "DBP",
+    "PER1",
+    "TIMELESS",
+    "RORB",
+    "CSNK1D",
+    "NR1D1",
+    "CRY1",
+    "RORA",
+    "PER3",
+    "CLOCK",
+    "ARNTL",
+    "NR1D2",
+    "CRY2",
+    "PER2"
+  ],
+  "numeric_loadings": "not printed; rank read from bar labels. Tumor NFIL3 only negative loading; PC sign arbitrary.",
+  "preprocessing": "not stated; separate normal and tumor PCA shown. Gene-wise standardization cannot be proven from graph alone."
+}

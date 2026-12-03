@@ -1,0 +1,109 @@
+dataset_id	donor_key	cell_type	depth_stratum	cells
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor0	malignant cell	0	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor0	malignant cell	1	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor0	malignant cell	2	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor0	malignant cell	3	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor1	malignant cell	0	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor1	malignant cell	1	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor1	malignant cell	2	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor1	malignant cell	3	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor2	malignant cell	0	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor2	malignant cell	1	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor2	malignant cell	2	15
+fixture_dataset_0	synthetic_collection::fixture_malignant_donor2	malignant cell	3	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor0	basal cell	0	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor0	basal cell	1	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor0	basal cell	2	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor0	basal cell	3	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor1	basal cell	0	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor1	basal cell	1	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor1	basal cell	2	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor1	basal cell	3	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor2	basal cell	0	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor2	basal cell	1	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor2	basal cell	2	15
+fixture_dataset_1	synthetic_collection::fixture_basal_donor2	basal cell	3	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor0	basal-myoepithelial cell of mammary gland	0	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor0	basal-myoepithelial cell of mammary gland	1	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor0	basal-myoepithelial cell of mammary gland	2	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor0	basal-myoepithelial cell of mammary gland	3	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor1	basal-myoepithelial cell of mammary gland	0	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor1	basal-myoepithelial cell of mammary gland	1	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor1	basal-myoepithelial cell of mammary gland	2	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor1	basal-myoepithelial cell of mammary gland	3	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor2	basal-myoepithelial cell of mammary gland	0	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor2	basal-myoepithelial cell of mammary gland	1	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor2	basal-myoepithelial cell of mammary gland	2	15
+fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor2	basal-myoepithelial cell of mammary gland	3	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor0	lactocyte	0	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor0	lactocyte	1	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor0	lactocyte	2	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor0	lactocyte	3	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor1	lactocyte	0	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor1	lactocyte	1	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor1	lactocyte	2	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor1	lactocyte	3	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor2	lactocyte	0	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor2	lactocyte	1	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor2	lactocyte	2	15
+fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor2	lactocyte	3	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor0	luminal adaptive secretory precursor cell of mammary gland	0	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor0	luminal adaptive secretory precursor cell of mammary gland	1	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor0	luminal adaptive secretory precursor cell of mammary gland	2	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor0	luminal adaptive secretory precursor cell of mammary gland	3	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor1	luminal adaptive secretory precursor cell of mammary gland	0	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor1	luminal adaptive secretory precursor cell of mammary gland	1	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor1	luminal adaptive secretory precursor cell of mammary gland	2	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor1	luminal adaptive secretory precursor cell of mammary gland	3	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor2	luminal adaptive secretory precursor cell of mammary gland	0	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor2	luminal adaptive secretory precursor cell of mammary gland	1	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor2	luminal adaptive secretory precursor cell of mammary gland	2	15
+fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor2	luminal adaptive secretory precursor cell of mammary gland	3	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor0	luminal epithelial cell of mammary gland	0	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor0	luminal epithelial cell of mammary gland	1	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor0	luminal epithelial cell of mammary gland	2	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor0	luminal epithelial cell of mammary gland	3	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor1	luminal epithelial cell of mammary gland	0	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor1	luminal epithelial cell of mammary gland	1	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor1	luminal epithelial cell of mammary gland	2	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor1	luminal epithelial cell of mammary gland	3	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor2	luminal epithelial cell of mammary gland	0	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor2	luminal epithelial cell of mammary gland	1	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor2	luminal epithelial cell of mammary gland	2	15
+fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor2	luminal epithelial cell of mammary gland	3	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor0	luminal hormone-sensing cell of mammary gland	0	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor0	luminal hormone-sensing cell of mammary gland	1	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor0	luminal hormone-sensing cell of mammary gland	2	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor0	luminal hormone-sensing cell of mammary gland	3	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor1	luminal hormone-sensing cell of mammary gland	0	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor1	luminal hormone-sensing cell of mammary gland	1	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor1	luminal hormone-sensing cell of mammary gland	2	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor1	luminal hormone-sensing cell of mammary gland	3	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor2	luminal hormone-sensing cell of mammary gland	0	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor2	luminal hormone-sensing cell of mammary gland	1	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor2	luminal hormone-sensing cell of mammary gland	2	15
+fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor2	luminal hormone-sensing cell of mammary gland	3	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor0	mammary gland epithelial cell	0	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor0	mammary gland epithelial cell	1	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor0	mammary gland epithelial cell	2	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor0	mammary gland epithelial cell	3	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor1	mammary gland epithelial cell	0	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor1	mammary gland epithelial cell	1	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor1	mammary gland epithelial cell	2	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor1	mammary gland epithelial cell	3	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor2	mammary gland epithelial cell	0	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor2	mammary gland epithelial cell	1	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor2	mammary gland epithelial cell	2	15
+fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor2	mammary gland epithelial cell	3	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor0	progenitor cell of mammary luminal epithelium	0	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor0	progenitor cell of mammary luminal epithelium	1	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor0	progenitor cell of mammary luminal epithelium	2	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor0	progenitor cell of mammary luminal epithelium	3	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor1	progenitor cell of mammary luminal epithelium	0	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor1	progenitor cell of mammary luminal epithelium	1	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor1	progenitor cell of mammary luminal epithelium	2	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor1	progenitor cell of mammary luminal epithelium	3	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor2	progenitor cell of mammary luminal epithelium	0	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor2	progenitor cell of mammary luminal epithelium	1	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor2	progenitor cell of mammary luminal epithelium	2	15
+fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor2	progenitor cell of mammary luminal epithelium	3	15

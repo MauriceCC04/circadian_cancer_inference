@@ -1,0 +1,9 @@
+{
+  "repository": "MauriceCC04/circadian_cancer_inference",
+  "source_main": "bbfbdc5f3f4de37509a6fb7b479f3b784b3c5cd2",
+  "source_pr1": "5469f14628ffa7b33a00691b22ca711c92351f2b",
+  "source_pr2": "665aef30c6c0ed560e6f60934ed6fb48d46d664d",
+  "working_branch": "reproduction/census-cyclops-20261203",
+  "source_retrieval": "Relevant text and compact data materialized through GitHub connector at exact SHAs; remote base tree will preserve all historical files, including unmaterialized raw TCGA files.",
+  "attached_slide_sha256": "d642096fad49149e92a1c67df060e01111bac3fe61b3b7046566ab56a185076c"
+}

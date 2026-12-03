@@ -1,0 +1,11 @@
+display_name	cell_type	n_printed	kuiper_V_rounded	R_undefined	p_printed
+Malignant	malignant cell	10000	0.0964	0.0086	2.13e-81
+Luminal epithelial	luminal epithelial cell of mammary gland	10000	0.0609	0.0131	8.86e-33
+Lactocyte	lactocyte	734	0.0532	0.0024	0.0298
+Basal-myoepithelial	basal-myoepithelial cell of mammary gland	10000	0.0483	0.0027	9.02e-21
+Epithelial (all)	Epithelial (all)	10000	0.0474	0.0086	5.19e-20
+Mammary epithelial	mammary gland epithelial cell	3515	0.0439	0.0052	2.47e-06
+Luminal progenitor	progenitor cell of mammary luminal epithelium	670	0.0422	0.0017	0.1779
+Luminal hormone-sensing	luminal hormone-sensing cell of mammary gland	10000	0.0347	0.0048	6.24e-11
+Luminal secretory	luminal adaptive secretory precursor cell of mammary gland	10000	0.0342	0.0076	1.21e-10
+Basal cell	basal cell	10000	0.0295	0.0041	5.02e-08

@@ -1,0 +1,18 @@
+{
+  "datasets": 9,
+  "evidence_kind": "synthetic_fixture",
+  "files": {
+    "datasets.tsv": "f77a7fbddc0a702a03b48df2e629efe5f5c305dfbc67d77b3a5ebab017898627",
+    "observations.tsv.gz": "0b0be31ede149e4a183ba618c8d1ee3f2201a3fc2574c4e2dd42e43684367d7a",
+    "spec.json": "8164046d3c9648d97d764306b5b8422665250fceb004c6b5b172ebd482e80b6a"
+  },
+  "format_version": 1,
+  "obs_query": "(tissue_general in [\"breast\", \"mammary gland\"] or tissue in [\"breast\", \"mammary gland\"]) and cell_type in [\"malignant cell\", \"basal cell\", \"basal-myoepithelial cell of mammary gland\", \"lactocyte\", \"luminal adaptive secretory precursor cell of mammary gland\", \"luminal epithelial cell of mammary gland\", \"luminal hormone-sensing cell of mammary gland\", \"mammary gland epithelial cell\", \"progenitor cell of mammary luminal epithelium\"] and is_primary_data == True",
+  "observations": 1620,
+  "original_cohort_recovered": false,
+  "read_details": {},
+  "release_build": "2025-11-08",
+  "release_description": {},
+  "specification_sha256": "c38f2cb4c6221fdf0c552257e679c440fc1fc54917b12efe097f5a405c7ea2d4",
+  "status": "metadata_recovered_not_frozen"
+}

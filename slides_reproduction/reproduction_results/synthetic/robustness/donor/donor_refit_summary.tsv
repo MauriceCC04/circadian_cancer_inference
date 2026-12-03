@@ -1,0 +1,4 @@
+metric	point_equal_donor_common_model	refit_quantile_025	refit_quantile_975	refits	interpretation
+kuiper_V_malignant_minus_normal	0.11221978292192553	0.085700962356	0.1400353309563897	3	exploratory donor/model sensitivity, not a calibrated confidence interval
+mean_resultant_length_R_malignant_minus_normal	0.10263262348207403	0.06447221588089963	0.1706752954937089	3	exploratory donor/model sensitivity, not a calibrated confidence interval
+von_mises_max_density_per_radian_malignant_minus_normal	0.08749311901192536	0.04702030969478609	0.17399977761456137	3	exploratory donor/model sensitivity, not a calibrated confidence interval

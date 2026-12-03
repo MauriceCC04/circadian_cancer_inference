@@ -1,0 +1,16 @@
+population_a	population_b	density_a_minus_b_sign	Kuiper_a_minus_b_sign	undefined_R_a_minus_b_sign	density_Kuiper_strict_rank_reversal	density_Kuiper_tie_in_either
+Malignant	Basal cell	1	1	1	False	False
+Malignant	Basal-myoepithelial	1	1	1	False	False
+Malignant	Luminal hormone-sensing	1	1	1	False	False
+Malignant	Luminal epithelial	1	1	-1	False	False
+Malignant	Luminal secretory	1	1	1	False	False
+Basal cell	Basal-myoepithelial	1	-1	1	True	False
+Basal cell	Luminal hormone-sensing	1	-1	-1	True	False
+Basal cell	Luminal epithelial	1	-1	-1	True	False
+Basal cell	Luminal secretory	1	-1	-1	True	False
+Basal-myoepithelial	Luminal hormone-sensing	1	1	-1	False	False
+Basal-myoepithelial	Luminal epithelial	1	-1	-1	True	False
+Basal-myoepithelial	Luminal secretory	1	1	-1	False	False
+Luminal hormone-sensing	Luminal epithelial	1	-1	-1	True	False
+Luminal hormone-sensing	Luminal secretory	0	1	-1	False	True
+Luminal epithelial	Luminal secretory	-1	1	1	True	False

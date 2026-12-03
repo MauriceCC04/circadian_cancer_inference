@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03",
+  "evidence_kind": "executed_environment_checks",
+  "network_attempts": [
+    {
+      "url": "https://github.com/MauriceCC04/circadian_cancer_inference.git",
+      "method": "git ls-remote",
+      "outcome": "HTTP403 URL not allowed; source files read through approved GitHub connector instead"
+    },
+    {
+      "url": "https://census.cellxgene.cziscience.com/cellxgene-census/v1/release.json",
+      "method": "urllib GET timeout12s",
+      "outcome": "HTTP403 Forbidden"
+    },
+    {
+      "url": "https://pypi.org/pypi/cellxgene-census/json",
+      "method": "urllib GET timeout12s",
+      "outcome": "HTTP403 Forbidden"
+    },
+    {
+      "url": "https://api.gdc.cancer.gov/status",
+      "method": "urllib GET timeout12s",
+      "outcome": "HTTP403 Forbidden"
+    }
+  ],
+  "optional_dependencies": {
+    "cellxgene-census": "not_installed",
+    "tiledbsoma": "not_installed",
+    "anndata": "not_installed",
+    "pyarrow": "not_installed",
+    "h5py": "not_installed",
+    "torch": "not_installed"
+  },
+  "python": "3.12.16",
+  "executed_numerical_dependencies": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "threadpoolctl": "3.6.0"
+  },
+  "biological_census_membership_frozen": false,
+  "status": "Technical environment access/dependency failure; not evidence that public Census/GDC data are irrecoverable.",
+  "history_recovery": "Current main/PR1/PR2 recursive trees inspected; targeted older-commit API request stalled and was stopped. Historical full-cohort numerical runs not revalidated."
+}

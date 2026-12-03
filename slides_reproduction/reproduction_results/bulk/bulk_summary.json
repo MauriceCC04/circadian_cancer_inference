@@ -1,0 +1,98 @@
+{
+  "execution_type": "real_biological_bulk",
+  "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a",
+  "paired_patients": 113,
+  "aliquot_combinations": 36,
+  "full_BRCA": "blocked_missing_input",
+  "CRC": "blocked_missing_input",
+  "panels": {
+    "panel17_without_TIPIN": {
+      "default_BH_wilcoxon_hits": 11,
+      "hits_min": 11,
+      "hits_max": 12,
+      "CSNK1E_significant_choices": 11,
+      "selected_gene_results": [
+        {
+          "gene": "RORB",
+          "mean_paired_log2_difference": -0.220054074869664,
+          "paired_wilcoxon_q_BH": 0.0149022915595388
+        },
+        {
+          "gene": "CSNK1E",
+          "mean_paired_log2_difference": -0.1280833235027159,
+          "paired_wilcoxon_q_BH": 0.0518874319132082
+        }
+      ],
+      "pca": [
+        {
+          "condition": "normal",
+          "component": 1,
+          "explained_percent": 34.285531331121184,
+          "deck_percent": 34.5
+        },
+        {
+          "condition": "normal",
+          "component": 2,
+          "explained_percent": 22.105922341967837,
+          "deck_percent": 21.9
+        },
+        {
+          "condition": "tumor",
+          "component": 1,
+          "explained_percent": 33.81572315390478,
+          "deck_percent": 34.9
+        },
+        {
+          "condition": "tumor",
+          "component": 2,
+          "explained_percent": 10.81702117372033,
+          "deck_percent": 14.8
+        }
+      ]
+    },
+    "panel18_listed": {
+      "default_BH_wilcoxon_hits": 12,
+      "hits_min": 12,
+      "hits_max": 13,
+      "CSNK1E_significant_choices": 15,
+      "selected_gene_results": [
+        {
+          "gene": "RORB",
+          "mean_paired_log2_difference": -0.220054074869664,
+          "paired_wilcoxon_q_BH": 0.0144639888666112
+        },
+        {
+          "gene": "CSNK1E",
+          "mean_paired_log2_difference": -0.1280833235027159,
+          "paired_wilcoxon_q_BH": 0.0507135081142668
+        }
+      ],
+      "pca": [
+        {
+          "condition": "normal",
+          "component": 1,
+          "explained_percent": 35.96811876999232,
+          "deck_percent": 34.5
+        },
+        {
+          "condition": "normal",
+          "component": 2,
+          "explained_percent": 20.901611982638247,
+          "deck_percent": 21.9
+        },
+        {
+          "condition": "tumor",
+          "component": 1,
+          "explained_percent": 32.56054795391844,
+          "deck_percent": 34.9
+        },
+        {
+          "condition": "tumor",
+          "component": 2,
+          "explained_percent": 11.62367614500256,
+          "deck_percent": 14.8
+        }
+      ]
+    }
+  }
+}

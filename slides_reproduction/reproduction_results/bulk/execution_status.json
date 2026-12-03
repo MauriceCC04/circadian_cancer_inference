@@ -1,0 +1,20 @@
+[
+  {
+    "analysis": "paired_BRCA",
+    "execution": "biological_completed",
+    "input": "/workspace/scratch/ead91a4bc5fb/circadian_cancer_inference/slides_reproduction/data/tcga_brca_tpm.tsv",
+    "input_sha256": "1a274ed2a4b74f8df3e79d434f251207be6ca7118649a84712c728c06cf0aa4a"
+  },
+  {
+    "analysis": "full_BRCA",
+    "execution": "blocked_missing_input",
+    "input": null,
+    "reason": "Full-cohort matrix absent from available repository snapshots; GDC host access returns HTTP 403"
+  },
+  {
+    "analysis": "CRC",
+    "execution": "blocked_missing_input",
+    "input": null,
+    "reason": "COAD/READ matrices absent from available repository snapshots; GDC host access returns HTTP 403"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-03T09:15:41.242013+00:00",
+  "evidence_kind": "printed_slide_data_mathematical_check",
+  "status": "printed_slide_checks_executed",
+  "biological_fitting_executed_by_this_command": false,
+  "new_Monte_Carlo_simulations_executed": false,
+  "source_files_sha256": {
+    "/workspace/scratch/ead91a4bc5fb/circadian_cancer_inference/slides_reproduction/reproduction_specification/slide23_kuiper_targets.tsv": "0c7ff52b0e28e0357bc6f6eb03d63a657245bc8c7d5fc9e4cb10e71c44ae91e9",
+    "/workspace/scratch/ead91a4bc5fb/circadian_cancer_inference/slides_reproduction/reproduction_specification/slide22_density_targets.tsv": "f9cae299730a245e5711014621cffaa67201cfd38f0c5bba79e50cc71796f241",
+    "/workspace/scratch/ead91a4bc5fb/circadian_cancer_inference/slides_reproduction/reproduction_specification/slide23_nominal_formula_check.tsv": "00aecf7369889361561c5c7f1087d7fcfbc07ebd389381c3066a5545160eeb56",
+    "/workspace/scratch/ead91a4bc5fb/circadian_cancer_inference/slides_reproduction/reproduction_specification/slide25_window_targets_approx.tsv": "3b4c693f6ef8652f513f66245bd2c8f979c98c4ae7e8d0e6320f5ce523dbe69b"
+  },
+  "comparison_code_sha256": "b4768f9624e9ee343e6b9eaebb5503a9f0370d1601f9e88628d3e498499658fa",
+  "circular_statistics_code_sha256": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+  "printed_p_values_checked": 10,
+  "compatible_with_bare_exponential_given_rounding": 10,
+  "six_group_density_Kuiper_strict_pairwise_reversals": 7,
+  "six_group_density_Kuiper_tied_pairs": 1,
+  "window_gene_population_rows": 42,
+  "window_genes_per_population": 21,
+  "reused_MC_rows": 2,
+  "biological_comparison": {
+    "status": "not_requested",
+    "reason": "no biological result directory supplied; no placeholder phase outputs created"
+  },
+  "completed_utc": "2026-12-03T09:15:43.055874+00:00"
+}

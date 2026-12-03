@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "no_biological_execution",
+  "exception_type": "CohortError",
+  "interpretation": "Technical/read/schema failure; no cohort membership is frozen",
+  "message": "Census dependencies unavailable. Install requirements-census.txt in a Python >=3.11 environment; this is a technical dependency failure, not irrecoverable biological data.",
+  "release_build": "2025-11-08",
+  "status": "blocked_metadata_recovery"
+}

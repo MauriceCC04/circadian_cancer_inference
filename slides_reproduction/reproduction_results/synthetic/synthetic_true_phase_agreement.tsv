@@ -1,0 +1,4 @@
+population	stage	circular_agreement_up_to_rotation_and_reflection	evidence_kind	truth_used_to_train	biological_phase_accuracy_established
+malignant	core_single_cell	0.637585320697221	synthetic	False	False
+epithelial_all	core_single_cell	0.9330139204816218	synthetic	False	False
+luminal_epithelial	core_single_cell	0.8808696341968864	synthetic	False	False
