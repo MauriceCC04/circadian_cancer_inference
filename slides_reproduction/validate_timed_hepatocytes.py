@@ -24,7 +24,7 @@ URL = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145197/suppl/GSE1451
 TITLES = ["ZT00A", "ZT00B", "ZT00C", "ZT06A", "ZT06B", "ZT12A", "ZT12B", "ZT12C", "ZT18A", "ZT18B"]
 
 
-def read_archive(path, genes, *, eligibility_genes=None):
+def read_archive(path, genes, *, eligibility_genes=None, selected_counts_callback=None):
     frames, audit = [], []
     rng = np.random.default_rng(SEED)
     with tarfile.open(path) as archive:
@@ -55,6 +55,8 @@ def read_archive(path, genes, *, eligibility_genes=None):
             selected = eligible[indices]
             if len(selected) < 2:
                 raise ValueError(f"{name}: only {len(selected)} eligible cells.")
+            if selected_counts_callback is not None:
+                selected_counts_callback(matrix.loc[:, selected], depth.loc[selected])
             x = np.log1p(panel.loc[selected].div(depth.loc[selected], axis=0) * 10000)
             frames.append(x.assign(mouse=gsm))
             audit.append(dict(mouse=gsm, title=title, fractional_values=fractional, zt=int(title[2:4]), input_cells=len(depth),

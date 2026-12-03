@@ -37,7 +37,7 @@ def mouse_directions(coords, labels, mice):
     return np.where(abs(means) > 1e-12, np.angle(means), np.nan)
 
 
-def predict_fold(x, labels, mice, times, test):
+def pca_directions(x, labels, mice, times, test):
     train_mouse = ~np.isin(np.arange(len(mice)), test)
     train_cell = np.isin(labels, mice[train_mouse])
     keep = x[train_cell].var(axis=0) >= 1e-12
@@ -56,6 +56,11 @@ def predict_fold(x, labels, mice, times, test):
     if not np.isfinite(align).all() or abs(align[j]) < 1e-12:
         pca_angle[:] = np.nan
 
+    return pca_angle
+
+
+def predict_fold(x, labels, mice, times, test):
+    pca_angle = pca_directions(x, labels, mice, times, test)
     ridge_angle = ridge_directions(x, labels, mice, times, test)
     return {"pca": pca_angle * 12 / np.pi % 24, "ridge": ridge_angle * 12 / np.pi % 24}
 
