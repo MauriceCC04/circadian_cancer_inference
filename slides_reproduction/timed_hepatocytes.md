@@ -42,3 +42,36 @@ Outputs in `results/timed_hepatocytes/` include `summary.tsv`,
 `heldout_mice.tsv` (fold predictions, gene lists and QC), and
 `knn_comparison.tsv`. Examine per-mouse errors at all four collection times
 before drawing conclusions from the average.
+
+## Independent expanded-panel comparison
+
+Run `python slides_reproduction/timed_liver_panel_comparison.py` after the archive
+is cached. The primary comparison is the paired reduction in absolute circular
+error for the ZT18-to-ZT0 step. A positive value favors the expanded panel.
+ZT6-to-ZT12 and mean absolute collection-time error are secondary outcomes.
+There are six unique mouse pairs per endpoint across 36 overlapping folds.
+The endpoint was chosen after seeing the original core-panel results.
+
+The 32 additions in `atger_liver_panel.tsv` come exclusively from the
+independent Atger wild-type ad-libitum liver RNA time course (GSE73552).
+The selector fits a 24-hour harmonic to the 48 deposited exon expression
+columns with separate intercepts for series a–d, and ranks by partial R².
+Eight genes per six-hour peak bin provide phase coverage. No Droin expression
+values, time labels or panel performance enter ranking. These are rhythmic
+candidates from bulk mouse liver under the recorded feeding and light schedule.
+To reproduce the selection from the pinned input:
+
+```bash
+curl -fL -o /tmp/atger_al_wt_FromPaper.txt https://raw.githubusercontent.com/naef-lab/Circadian-zonation/f580c28b5e928a0f4639b36b1e687e39c1a5c2e5/Datasets/Atger/atger_al_wt_FromPaper.txt
+python slides_reproduction/select_atger_panel.py /tmp/atger_al_wt_FromPaper.txt --out /tmp/atger_panel.tsv
+diff slides_reproduction/atger_liver_panel.tsv /tmp/atger_panel.tsv
+```
+
+Both ridge fits use the original core-panel cell eligibility, cell cap,
+within-mouse KNN graph, ridge penalty, fold assignments and evaluation.
+Training-variable genes are recorded per fold. Inspect `pair_summary.tsv`
+and `summary.tsv` in `results/timed_liver_panel_comparison/`. Per-fold mouse
+predictions, paired differences and feature audits are included there.
+
+- Atger study: https://doi.org/10.1073/pnas.1515308112
+- RNA-seq accession: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73552

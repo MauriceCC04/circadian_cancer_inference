@@ -56,6 +56,15 @@ def predict_fold(x, labels, mice, times, test):
     if not np.isfinite(align).all() or abs(align[j]) < 1e-12:
         pca_angle[:] = np.nan
 
+    ridge_angle = ridge_directions(x, labels, mice, times, test)
+    return {"pca": pca_angle * 12 / np.pi % 24, "ridge": ridge_angle * 12 / np.pi % 24}
+
+
+def ridge_directions(x, labels, mice, times, test):
+    train_mouse = ~np.isin(np.arange(len(mice)), test)
+    train_cell = np.isin(labels, mice[train_mouse])
+    x = x[:, x[train_cell].var(axis=0) >= 1e-12]
+    t = times[train_mouse] * np.pi / 12
     # Same training-cell standardization and retained genes as PCA. Each
     # mouse contributes total weight one to the supervised objective.
     scaler = StandardScaler().fit(x[train_cell])
@@ -68,7 +77,8 @@ def predict_fold(x, labels, mice, times, test):
         standardized[train_cell], np.column_stack((np.cos(angles), np.sin(angles))),
         sample_weight=1 / counts[inverse])
     ridge_angle = mouse_directions(model.predict(standardized[~train_cell]), labels[~train_cell], mice[test])
-    return {"pca": pca_angle * 12 / np.pi % 24, "ridge": ridge_angle * 12 / np.pi % 24}
+    return ridge_angle
+
 
 
 def run(archive, out):

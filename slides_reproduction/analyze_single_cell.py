@@ -60,7 +60,7 @@ def cap_by_sample(df, cap, seed):
     return df.loc[sorted(selected)].reset_index(drop=True)
 
 
-def knn_within_samples(x, samples, k):
+def knn_within_samples(x, samples, k, *, neighbor_features=None):
     if k == 0: return x.copy(), {}
     result = np.empty_like(x)
     sizes = {}
@@ -72,7 +72,8 @@ def knn_within_samples(x, samples, k):
             result[indices] = x[indices]
         else:
             nn = NearestNeighbors(n_neighbors=neighbors, metric="cosine", algorithm="brute")
-            nearest = nn.fit(x[indices]).kneighbors(x[indices], return_distance=False)
+            features = (x if neighbor_features is None else neighbor_features)[indices]
+            nearest = nn.fit(features).kneighbors(features, return_distance=False)
             result[indices] = x[indices][nearest].mean(axis=1)
         sizes[str(sample)] = int(neighbors)
     return result, sizes

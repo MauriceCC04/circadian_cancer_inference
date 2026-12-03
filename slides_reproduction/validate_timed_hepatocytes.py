@@ -24,7 +24,7 @@ URL = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145197/suppl/GSE1451
 TITLES = ["ZT00A", "ZT00B", "ZT00C", "ZT06A", "ZT06B", "ZT12A", "ZT12B", "ZT12C", "ZT18A", "ZT18B"]
 
 
-def read_archive(path, genes):
+def read_archive(path, genes, *, eligibility_genes=None):
     frames, audit = [], []
     rng = np.random.default_rng(SEED)
     with tarfile.open(path) as archive:
@@ -49,7 +49,8 @@ def read_archive(path, genes):
             matrix.index = symbols
             panel = matrix[matrix.index.isin(genes)].groupby(level=0).sum().reindex(genes, fill_value=0).T
             qc = depth.between(1000, 10000) & (detected > 500)
-            eligible = panel.index[qc & (panel.sum(axis=1) > 0)]
+            eligible_panel = panel if eligibility_genes is None else panel[eligibility_genes]
+            eligible = panel.index[qc & (eligible_panel.sum(axis=1) > 0)]
             indices = np.sort(rng.choice(len(eligible), size=min(len(eligible), 500), replace=False))
             selected = eligible[indices]
             if len(selected) < 2:
