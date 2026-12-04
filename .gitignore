@@ -184,3 +184,11 @@ cython_debug/
 /.idea
 *.pdf
 slides_reproduction/notes.txt
+*.tsv
+slides_reproduction/data/brca.tsv.provenance.txt
+*.rds
+/slides_reproduction/data
+*.png
+/slides_reproduction/reproduction_results
+*.zip
+/slides_reproduction/results
