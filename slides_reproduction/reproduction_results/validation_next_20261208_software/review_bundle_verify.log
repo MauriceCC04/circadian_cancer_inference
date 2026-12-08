@@ -1,0 +1,27 @@
+{
+  "archive_integrity": "verified",
+  "archive_uncompressed_bytes": 883225,
+  "complete_run_verified": false,
+  "completion_manifests_included": 62,
+  "completion_manifests_without_output_hashes": [],
+  "evidence_kind": "partial_review_evidence",
+  "included_files": 327,
+  "limitations": [
+    "Partial review evidence: omitted source files have not been byte-verified.",
+    "Included completion manifests retain their original declared output hashes.",
+    "Archive hashes establish internal byte integrity, not authenticated provenance.",
+    "This archive does not establish complete execution, reproduction, or biological validation."
+  ],
+  "omission_counts": {
+    "extension_excluded": 186
+  },
+  "omitted_completion_manifests": [],
+  "omitted_files": 186,
+  "original_completion_reference_counts": {
+    "included_bytes_match_original_completion_hash": 474,
+    "omitted_original_hash_declared_not_byte_verified": 326
+  },
+  "schema_version": 1,
+  "detailed_reference_records": 800,
+  "full_verification_report_sha256": "2f2497005b3d2feaaf2883562ac8e2054307a865b280bddba5cfec9bad633592"
+}

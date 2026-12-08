@@ -6,6 +6,7 @@ explicit matrices are supplied. Standardization, panels and barcode selection
 are fixed before evaluating the deck targets; no agreement optimization occurs.
 """
 import argparse
+import datetime
 import hashlib
 import itertools
 import json
@@ -224,7 +225,7 @@ def main():
         statuses.append(dict(analysis="full_BRCA", execution="biological_completed", input=str(args.brca_full)))
     else:
         statuses.append(dict(analysis="full_BRCA", execution="blocked_missing_input", input=None,
-                             reason="Full-cohort matrix absent from available repository snapshots; GDC host access returns HTTP 403"))
+                             reason="No full-cohort BRCA matrix supplied via --brca-full. This run performs no network request; see a separate access log for acquisition evidence."))
     if args.coad:
         for scope in ("paired", "all"):
             optional_full_cohort([args.coad, args.read], genes, args.out / f"CRC_{scope}", scope,
@@ -233,8 +234,23 @@ def main():
                              caveat="Combined COAD+READ is a reconstruction, not established slide cohort identity"))
     else:
         statuses.append(dict(analysis="CRC", execution="blocked_missing_input", input=None,
-                             reason="COAD/READ matrices absent from available repository snapshots; GDC host access returns HTTP 403"))
+                             reason="No COAD/READ matrices supplied via --coad and --read. This run performs no network request; see a separate access log for acquisition evidence."))
     (args.out / "execution_status.json").write_text(json.dumps(statuses, indent=2) + "\n")
+    manifest = {
+        "completed_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "execution_kind": "real_biological_bulk_analysis",
+        "bootstrap_patients": args.bootstrap,
+        "seed": args.seed,
+        "network_requests_performed": False,
+        "input_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+                         for path in (args.tpm, args.brca_full, args.coad, args.read) if path is not None},
+        "implementation_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                                  for name in ("execute_bulk_reproduction.py", "analyze_tcga.py", "audit_bulk.py")},
+        "target_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                          for path in sorted(args.targets.glob("slide[679]*")) if path.is_file()},
+        "statuses": statuses,
+    }
+    (args.out / "bulk_execution_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Authoritative biological bulk outputs: {args.out}")
 
 

@@ -1,0 +1,152 @@
+test_anchor_identity_not_other_population_or_order (test_aggregation.AggregationTests.test_anchor_identity_not_other_population_or_order) ... ok
+test_cosine_neighbors_hand_calculation (test_aggregation.AggregationTests.test_cosine_neighbors_hand_calculation) ... ok
+test_donor_restriction_and_identity (test_aggregation.AggregationTests.test_donor_restriction_and_identity) ... ok
+test_undersized_requires_explicit_degenerate_sensitivity (test_aggregation.AggregationTests.test_undersized_requires_explicit_degenerate_sensitivity) ... ok
+test_whole_library_denominator (test_aggregation.AggregationTests.test_whole_library_denominator) ... ok
+test_zero_panel_and_unknown_scope (test_aggregation.AggregationTests.test_zero_panel_and_unknown_scope) ... ok
+test_density_normalization_and_rotation_of_kde_maximum (test_circular.CircularTests.test_density_normalization_and_rotation_of_kde_maximum) ... ok
+test_finite_n_branches_against_uniform_simulation (test_circular.CircularTests.test_finite_n_branches_against_uniform_simulation) ... ok
+test_known_constant_and_evenly_spaced_circle (test_circular.CircularTests.test_known_constant_and_evenly_spaced_circle) ... ok
+test_kuiper_rotation_invariance_and_weighted_replication (test_circular.CircularTests.test_kuiper_rotation_invariance_and_weighted_replication) ... ok
+test_slide_values_correct_finite_n_formula (test_circular.CircularTests.test_slide_values_correct_finite_n_formula) ... ok
+test_two_point_exact_tail_and_support (test_circular.CircularTests.test_two_point_exact_tail_and_support) ... ok
+test_build_must_be_pinned_and_no_count_matching (test_cohort.CohortTests.test_build_must_be_pinned_and_no_count_matching) ... ok
+test_census_query_axis_order_is_aligned_by_identity (test_cohort.CohortTests.test_census_query_axis_order_is_aligned_by_identity) ... ok
+test_duplicate_symbol_requires_explicit_unambiguous_feature_id (test_cohort.CohortTests.test_duplicate_symbol_requires_explicit_unambiguous_feature_id) ... ok
+test_freeze_requires_actual_provenance_and_detects_source_changes (test_cohort.CohortTests.test_freeze_requires_actual_provenance_and_detects_source_changes) ... ok
+test_missing_dataset_version_and_duplicate_cells_prevent_freeze (test_cohort.CohortTests.test_missing_dataset_version_and_duplicate_cells_prevent_freeze) ... ok
+test_multidisease_and_assay_confounders_do_not_enter_healthy_reference (test_cohort.CohortTests.test_multidisease_and_assay_confounders_do_not_enter_healthy_reference) ... ok
+test_numeric_looking_donor_labels_keep_leading_zeros_on_disk (test_cohort.CohortTests.test_numeric_looking_donor_labels_keep_leading_zeros_on_disk) ... ok
+test_panel_totals_cannot_masquerade_as_whole_transcriptome_counts (test_cohort.CohortTests.test_panel_totals_cannot_masquerade_as_whole_transcriptome_counts) ... ok
+test_presence_uses_joinids_and_does_not_conflate_absence_with_zero (test_cohort.CohortTests.test_presence_uses_joinids_and_does_not_conflate_absence_with_zero) ... ok
+test_synthetic_end_to_end_has_integrity_and_cannot_claim_biological (test_cohort.CohortTests.test_synthetic_end_to_end_has_integrity_and_cannot_claim_biological) ... ok
+test_unknown_donors_remain_unknown_and_dataset_is_never_sample (test_cohort.CohortTests.test_unknown_donors_remain_unknown_and_dataset_is_never_sample) ... ok
+test_bad_observation_identity_and_truthy_strings_rejected (test_cohort_audit.CohortAuditTests.test_bad_observation_identity_and_truthy_strings_rejected) ... ok
+test_fixed_panel_eligibility_separates_selection_from_missing_measurement (test_cohort_audit.CohortAuditTests.test_fixed_panel_eligibility_separates_selection_from_missing_measurement) ... ok
+test_full_and_metadata_only_audits_verify_different_evidence (test_cohort_audit.CohortAuditTests.test_full_and_metadata_only_audits_verify_different_evidence) ... ok
+test_overlap_does_not_imply_biology_or_verified_donor_identity (test_cohort_audit.CohortAuditTests.test_overlap_does_not_imply_biology_or_verified_donor_identity) ... ok
+test_panel_selection_can_remove_all_within_source_overlap (test_cohort_audit.CohortAuditTests.test_panel_selection_can_remove_all_within_source_overlap) ... ok
+test_source_confounding_matches_exact_design_rank (test_cohort_audit.CohortAuditTests.test_source_confounding_matches_exact_design_rank) ... ok
+test_incomplete_windows_preserve_unavailable_gene_without_zero_span_difference (test_compare_slides.ComparisonReaderTests.test_incomplete_windows_preserve_unavailable_gene_without_zero_span_difference) ... ok
+test_all_21_genes_and_wraparound_segments (test_downstream.DownstreamTests.test_all_21_genes_and_wraparound_segments) ... ok
+test_density_integrates_and_kuiper_rotation_invariant (test_downstream.DownstreamTests.test_density_integrates_and_kuiper_rotation_invariant) ... ok
+test_rows_are_relative_not_amplitudes (test_downstream.DownstreamTests.test_rows_are_relative_not_amplitudes) ... ok
+test_weighted_kuiper_matches_repeated_rows (test_downstream.DownstreamTests.test_weighted_kuiper_matches_repeated_rows) ... ok
+test_explicit_id_resolves_renamed_gene_without_renaming_panel (test_feature_overrides.FeatureOverrideTests.test_explicit_id_resolves_renamed_gene_without_renaming_panel) ... ok
+test_no_implicit_alias_or_fallback_for_bad_override (test_feature_overrides.FeatureOverrideTests.test_no_implicit_alias_or_fallback_for_bad_override) ... ok
+test_availability_rule_is_explicit_bound_to_export_and_preserves_intended_panel (test_integration_contract.IntegrationContractTests.test_availability_rule_is_explicit_bound_to_export_and_preserves_intended_panel) ... ok
+test_code_identity_covers_six_scientific_modules (test_integration_contract.IntegrationContractTests.test_code_identity_covers_six_scientific_modules) ... ok
+test_incomplete_windows_remain_21_named_genes_and_all_curves_are_saved (test_integration_contract.IntegrationContractTests.test_incomplete_windows_remain_21_named_genes_and_all_curves_are_saved) ... ok
+test_invalid_model_coordinate_saves_diagnostic_and_blocks_downstream (test_integration_contract.IntegrationContractTests.test_invalid_model_coordinate_saves_diagnostic_and_blocks_downstream) ... BLOCKED core_single_cell/basal: Undefined/nonfinite circular phases: latent diagnostics saved, downstream interpretation blocked
+ok
+test_success_resume_tamper_and_failed_rerun_have_honest_status (test_integration_contract.IntegrationContractTests.test_success_resume_tamper_and_failed_rerun_have_honest_status) ... synthetic: completed core_single_cell/basal, n=6
+BLOCKED core_single_cell/basal: synthetic forced model failure
+ok
+test_tied_weighted_cdf_is_order_rotation_and_mass_splitting_invariant (test_integration_contract.IntegrationContractTests.test_tied_weighted_cdf_is_order_rotation_and_mass_splitting_invariant) ... ok
+test_fixed_eligibility_and_anchors_equivalent_to_original_aggregation (test_matched_panel.MatchedGraphTests.test_fixed_eligibility_and_anchors_equivalent_to_original_aggregation) ... ok
+test_graph_checkpoints_reject_changed_membership_inventory_and_path (test_matched_panel.MatchedGraphTests.test_graph_checkpoints_reject_changed_membership_inventory_and_path) ... ok
+test_graph_uses_only_its_panel_and_sampling_is_order_invariant (test_matched_panel.MatchedGraphTests.test_graph_uses_only_its_panel_and_sampling_is_order_invariant) ... ok
+test_k_and_population_scope_are_explicit_and_never_reduced (test_matched_panel.MatchedGraphTests.test_k_and_population_scope_are_explicit_and_never_reduced) ... ok
+test_full_synthetic_run_factorial_and_zero_refits_on_verified_resume (test_matched_panel.MatchedRunTests.test_full_synthetic_run_factorial_and_zero_refits_on_verified_resume) ... matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=expanded
+ok
+test_graph_only_eligibility_summary_survives_resume_interruption (test_matched_panel.MatchedRunTests.test_graph_only_eligibility_summary_survives_resume_interruption) ... matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+ok
+test_interrupt_resume_only_fits_missing_arms_and_retains_partial_metrics (test_matched_panel.MatchedRunTests.test_interrupt_resume_only_fits_missing_arms_and_retains_partial_metrics) ... matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=expanded
+ok
+test_circle_optimization_recovers_known_synthetic_order (test_model.ModelTests.test_circle_optimization_recovers_known_synthetic_order) ... ok
+test_complete_weighted_objective_gradient_finite_differences (test_model.ModelTests.test_complete_weighted_objective_gradient_finite_differences) ... ok
+test_constant_features_and_identical_profiles_are_not_fabricated_rhythms (test_model.ModelTests.test_constant_features_and_identical_profiles_are_not_fabricated_rhythms) ... ok
+test_objective_rotation_invariance (test_model.ModelTests.test_objective_rotation_invariance) ... ok
+test_prediction_uses_training_preprocessing_and_reload (test_model.ModelTests.test_prediction_uses_training_preprocessing_and_reload) ... ok
+test_rejects_bad_inputs (test_model.ModelTests.test_rejects_bad_inputs) ... ok
+test_seed_reproducibility_and_independent_noise_control (test_model.ModelTests.test_seed_reproducibility_and_independent_noise_control) ... ok
+test_undefined_radius_is_nan_phase_not_artificial_zero (test_model.ModelTests.test_undefined_radius_is_nan_phase_not_artificial_zero) ... ok
+test_uniformity_is_off_diagonal_pair_kernel (test_model.ModelTests.test_uniformity_is_off_diagonal_pair_kernel) ... ok
+test_unit_circle_and_explicit_degenerate_radius (test_model.ModelTests.test_unit_circle_and_explicit_degenerate_radius) ... ok
+test_zero_weight_rows_cannot_influence_fitting_or_preprocessing (test_model.ModelTests.test_zero_weight_rows_cannot_influence_fitting_or_preprocessing) ... ok
+test_archive_bytes_and_paths_are_deterministic (test_review_bundle.ReviewBundleTests.test_archive_bytes_and_paths_are_deterministic) ... ok
+test_cli_create_and_verify_report_partial_evidence (test_review_bundle.ReviewBundleTests.test_cli_create_and_verify_report_partial_evidence) ... ok
+test_conflicting_original_manifest_references_are_rejected (test_review_bundle.ReviewBundleTests.test_conflicting_original_manifest_references_are_rejected) ... ok
+test_inventory_itself_cannot_exceed_cap (test_review_bundle.ReviewBundleTests.test_inventory_itself_cannot_exceed_cap) ... ok
+test_inventory_rehash_cannot_conceal_completion_hash_conflict (test_review_bundle.ReviewBundleTests.test_inventory_rehash_cannot_conceal_completion_hash_conflict) ... ok
+test_missing_completion_hash_map_is_reported_unverified (test_review_bundle.ReviewBundleTests.test_missing_completion_hash_map_is_reported_unverified) ... ok
+test_missing_source_output_is_distinct_from_policy_omission (test_review_bundle.ReviewBundleTests.test_missing_source_output_is_distinct_from_policy_omission) ... ok
+test_multiple_roots_same_names_do_not_collide (test_review_bundle.ReviewBundleTests.test_multiple_roots_same_names_do_not_collide) ... ok
+test_nested_output_and_existing_archive_are_rejected (test_review_bundle.ReviewBundleTests.test_nested_output_and_existing_archive_are_rejected) ... ok
+test_rejects_invalid_duplicate_labels_and_sources (test_review_bundle.ReviewBundleTests.test_rejects_invalid_duplicate_labels_and_sources) ... ok
+test_rejects_symlink_file_directory_and_source_root (test_review_bundle.ReviewBundleTests.test_rejects_symlink_file_directory_and_source_root) ... ok
+test_round_trip_partial_with_original_manifest_and_unchanged_sources (test_review_bundle.ReviewBundleTests.test_round_trip_partial_with_original_manifest_and_unchanged_sources) ... ok
+test_tampered_included_file_is_rejected (test_review_bundle.ReviewBundleTests.test_tampered_included_file_is_rejected) ... ok
+test_text_caps_inventory_all_files_and_completion_priority (test_review_bundle.ReviewBundleTests.test_text_caps_inventory_all_files_and_completion_priority) ... ok
+test_unsafe_and_uninventoried_zip_members_are_rejected (test_review_bundle.ReviewBundleTests.test_unsafe_and_uninventoried_zip_members_are_rejected) ... ok
+test_unsafe_original_completion_paths_are_rejected (test_review_bundle.ReviewBundleTests.test_unsafe_original_completion_paths_are_rejected) ... ok
+test_validation_fit_graph_and_suite_completion_hashes_are_checked (test_review_bundle.ReviewBundleTests.test_validation_fit_graph_and_suite_completion_hashes_are_checked) ... ok
+test_shuffle_preserves_within_stratum_marginals (test_robustness.RobustnessTests.test_shuffle_preserves_within_stratum_marginals) ... ok
+test_stratified_donor_holdouts_and_shared_donor (test_robustness.RobustnessTests.test_stratified_donor_holdouts_and_shared_donor) ... ok
+test_atomic_failure_recovery_and_exact_model_reload (test_robustness_checkpoint.FitCheckpointTests.test_atomic_failure_recovery_and_exact_model_reload) ... ok
+test_identity_tamper_and_unverified_legacy_fit_fail_closed (test_robustness_checkpoint.FitCheckpointTests.test_identity_tamper_and_unverified_legacy_fit_fail_closed) ... ok
+test_incomplete_attempt_directory_cannot_escape_via_symlink (test_robustness_checkpoint.FitCheckpointTests.test_incomplete_attempt_directory_cannot_escape_via_symlink) ... ok
+test_manifest_cannot_escape_root_or_follow_symlink (test_robustness_checkpoint.FitCheckpointTests.test_manifest_cannot_escape_root_or_follow_symlink) ... ok
+test_all_suites_resume_and_adding_suites_preserves_verified_history (test_robustness_checkpoint.RobustnessResumeTests.test_all_suites_resume_and_adding_suites_preserves_verified_history) ... robustness grid: core_single_cell/malignant, lambda=0, seed=20261203
+robustness grid: core_single_cell/malignant, lambda=0.1, seed=20261203
+robustness grid: core_single_cell/malignant, lambda=1, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=0, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: core_single_cell/epithelial_all, lambda=1, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=0, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=0.1, seed=20261203
+robustness grid: core_minibulk/malignant, lambda=1, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=0, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: core_minibulk/epithelial_all, lambda=1, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=0, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=0.1, seed=20261203
+robustness grid: expanded_minibulk/malignant, lambda=1, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=0, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=0.1, seed=20261203
+robustness grid: expanded_minibulk/epithelial_all, lambda=1, seed=20261203
+ok
+test_changed_inputs_or_configuration_cannot_reuse_completed_run (test_robustness_checkpoint.RobustnessResumeTests.test_changed_inputs_or_configuration_cannot_reuse_completed_run) ... ok
+test_interrupted_null_resumes_completed_fits_and_matches_fresh_outputs (test_robustness_checkpoint.RobustnessResumeTests.test_interrupted_null_resumes_completed_fits_and_matches_fresh_outputs) ... ok
+test_second_interruption_preserves_prior_table_without_trusting_its_values (test_robustness_checkpoint.RobustnessResumeTests.test_second_interruption_preserves_prior_table_without_trusting_its_values) ... ok
+test_gene_donor_holdout_excludes_features_from_graph_and_model (test_robustness_review.RobustnessIndependentReviewTests.test_gene_donor_holdout_excludes_features_from_graph_and_model) ... ok
+test_null_preserves_population_marginals_for_shared_donor (test_robustness_review.RobustnessIndependentReviewTests.test_null_preserves_population_marginals_for_shared_donor) ... ok
+test_shared_donor_and_unequal_strata_preserve_both_populations_in_every_fold (test_robustness_review.RobustnessIndependentReviewTests.test_shared_donor_and_unequal_strata_preserve_both_populations_in_every_fold) ... ok
+test_unknown_donors_are_excluded_and_donor_mass_is_equal (test_robustness_review.RobustnessIndependentReviewTests.test_unknown_donors_are_excluded_and_donor_mass_is_equal) ... ok
+
+----------------------------------------------------------------------
+Ran 91 tests in 7.591s
+
+OK

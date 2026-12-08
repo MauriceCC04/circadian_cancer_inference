@@ -1,5 +1,10 @@
 # Continuation after the initial reproduction snapshot
 
+**Later continuation:** [VALIDATION_NEXT_STEPS.md](VALIDATION_NEXT_STEPS.md) records
+the 2026-12-08 validation design and implementation. This document preserves the
+2026-12-03 evidence boundary; its fit counts are historical, not a statement that
+later local runs are incomplete.
+
 The authoritative consolidated source is now on `main`. The previous
 consolidation commit `e4f3c24265f51cb84bdfd27b48f0d1d9ea5eff6e` already contains
 the two earlier correction histories. Their original branches and all historical

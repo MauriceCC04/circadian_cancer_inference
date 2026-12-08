@@ -1,0 +1,30 @@
+{
+  "evidence_kind": "software_and_synthetic_validation",
+  "test_cases_passed": 57,
+  "census_model_statistics_integration_cases": 53,
+  "legacy_sampling_cases": 4,
+  "all_500_malignant_cells_preserved_when_normal_reference_changes": true,
+  "additional_comparison_regressions": [
+    "changed_metrics_hash_rejected",
+    "changed_windows_hash_rejected",
+    "missing_metric_hash_rejected",
+    "different_cohort_provenance_rejected"
+  ],
+  "synthetic_pipeline_completed_fits": 9,
+  "synthetic_stages": [
+    "core_single_cell",
+    "core_minibulk",
+    "expanded_minibulk"
+  ],
+  "synthetic_populations": [
+    "malignant",
+    "epithelial_all",
+    "luminal_epithelial"
+  ],
+  "biological_Census_execution": false,
+  "full_biological_robustness_executed": false,
+  "logs_sha256": {
+    "census_unit_tests.log": "21ba43690bbf4af78b6bdca3333de2abab22aaba841c1ce7b5968c009d50ac8c",
+    "sampling_tests.log": "5e446f5f07b7c7f4a89d6f02aa00a3e9175e7d1a8158ad1712791c24ec7f697d"
+  }
+}

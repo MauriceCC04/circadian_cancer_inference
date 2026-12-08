@@ -1,5 +1,7 @@
 # Independent reproduction of the circadian-transcriptomics presentation
 
+**Historical initial report.** The current independent execution and the newly attached `(2).pdf` verification are documented in [EXECUTION_20261203.md](EXECUTION_20261203.md). Its new output record supersedes the earlier numerical record for checks rerun in that continuation. Biological Census execution remains unverified.
+
 **Date:** 2026-12-03. **Target:** the supplied 28-page `CronoConfMilanoBuffa(1).pdf`.
 **Repository branch:** `reproduction/census-cyclops-20261203`.
 

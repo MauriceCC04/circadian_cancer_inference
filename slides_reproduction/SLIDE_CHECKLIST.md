@@ -1,5 +1,7 @@
 # Slide-by-slide reproduction checklist
 
+**Latest status:** [current continuation checklist](reproduction_results/continuation_20261203/SLIDE_CHECKLIST.tsv) and [execution report](EXECUTION_20261203.md). This detailed initial checklist is retained as historical documentation; the new attached PDF has been independently inspected on every page.
+
 **Review date:** 2026-12-03. **Source:** the supplied `CronoConfMilanoBuffa(1).pdf`, **28 pages**. Page numbers follow PDF order. Headings are transcribed where present; bracketed titles describe untitled figure pages. The [machine-readable checklist](SLIDE_CHECKLIST.tsv) has exactly one row for every page and the eight requested columns.
 
 ## Execution boundary

@@ -1,0 +1,28 @@
+cell_type	dataset_id	donor_key	cells
+basal cell	fixture_dataset_1	synthetic_collection::fixture_basal_donor0	60
+basal cell	fixture_dataset_1	synthetic_collection::fixture_basal_donor1	60
+basal cell	fixture_dataset_1	synthetic_collection::fixture_basal_donor2	60
+basal-myoepithelial cell of mammary gland	fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor0	60
+basal-myoepithelial cell of mammary gland	fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor1	60
+basal-myoepithelial cell of mammary gland	fixture_dataset_2	synthetic_collection::fixture_basal_myoepithelial_donor2	60
+lactocyte	fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor0	60
+lactocyte	fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor1	60
+lactocyte	fixture_dataset_3	synthetic_collection::fixture_lactocyte_donor2	60
+luminal adaptive secretory precursor cell of mammary gland	fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor0	60
+luminal adaptive secretory precursor cell of mammary gland	fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor1	60
+luminal adaptive secretory precursor cell of mammary gland	fixture_dataset_4	synthetic_collection::fixture_luminal_secretory_donor2	60
+luminal epithelial cell of mammary gland	fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor0	60
+luminal epithelial cell of mammary gland	fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor1	60
+luminal epithelial cell of mammary gland	fixture_dataset_5	synthetic_collection::fixture_luminal_epithelial_donor2	60
+luminal hormone-sensing cell of mammary gland	fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor0	60
+luminal hormone-sensing cell of mammary gland	fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor1	60
+luminal hormone-sensing cell of mammary gland	fixture_dataset_6	synthetic_collection::fixture_luminal_hormone_sensing_donor2	60
+malignant cell	fixture_dataset_0	synthetic_collection::fixture_malignant_donor0	60
+malignant cell	fixture_dataset_0	synthetic_collection::fixture_malignant_donor1	60
+malignant cell	fixture_dataset_0	synthetic_collection::fixture_malignant_donor2	60
+mammary gland epithelial cell	fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor0	60
+mammary gland epithelial cell	fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor1	60
+mammary gland epithelial cell	fixture_dataset_7	synthetic_collection::fixture_mammary_epithelial_donor2	60
+progenitor cell of mammary luminal epithelium	fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor0	60
+progenitor cell of mammary luminal epithelium	fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor1	60
+progenitor cell of mammary luminal epithelium	fixture_dataset_8	synthetic_collection::fixture_luminal_progenitor_donor2	60

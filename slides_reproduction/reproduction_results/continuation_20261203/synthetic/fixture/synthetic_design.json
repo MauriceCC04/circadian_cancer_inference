@@ -1,0 +1,9 @@
+{
+  "evidence_kind": "synthetic_fixture",
+  "seed": 20261203,
+  "cells_per_donor": 60,
+  "all_gene_functions_periodic_and_shared_across_populations": true,
+  "malignant_label_meaning": "artificial category with nonuniform true-phase sampling; no cancer biology is simulated",
+  "truth_used_for_training_or_model_selection": false,
+  "purpose": "unit/integration demonstration, never a recovered presentation result"
+}

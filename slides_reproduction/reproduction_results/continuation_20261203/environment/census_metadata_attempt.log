@@ -1,0 +1,1 @@
+Cohort workflow stopped: Census dependencies unavailable. Install requirements-census.txt in a Python >=3.11 environment; this is a technical dependency failure, not irrecoverable biological data.

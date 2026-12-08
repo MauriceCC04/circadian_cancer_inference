@@ -1,0 +1,1284 @@
+{
+  "source_file": "CronoConfMilanoBuffa(2).pdf",
+  "source_sha256": "d642096fad49149e92a1c67df060e01111bac3fe61b3b7046566ab56a185076c",
+  "pages": 28,
+  "inspection": "All28 pages visually reviewed; targeted3x renderings and native embedded images inspected for analytical figures, legends and tables. PDF text also extracted.",
+  "existing_target_files_independently_verified": {
+    "slide_gene_panels.json": {
+      "sha256": "b8006a392fd943f0438b0c8893f89f9881a3ecfafb01edf956c958e4bdfc5c9b",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide_raw_cell_counts.tsv": {
+      "sha256": "7a0b5d3c59ca7eda92227b293e015a22787e2924b4b77a61111cc0ac7b662779",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide6_de_targets.tsv": {
+      "sha256": "f2a79fe44f7f0cf3758f95d97daa209214ee75e03ce3f86093508d40eff1504a",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide7_top10_correlation_targets.tsv": {
+      "sha256": "bbca1a954effefce4173e90092418b17e77ed7afa1fcc14547db7bc19a23bef2",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide9_pca_targets.json": {
+      "sha256": "56397b32f318581015afdf60df11e5a898d5dd9659b65463cf760a1c5328750d",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide22_density_targets.tsv": {
+      "sha256": "f9cae299730a245e5711014621cffaa67201cfd38f0c5bba79e50cc71796f241",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide23_kuiper_targets.tsv": {
+      "sha256": "0c7ff52b0e28e0357bc6f6eb03d63a657245bc8c7d5fc9e4cb10e71c44ae91e9",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    },
+    "slide25_window_targets_approx.tsv": {
+      "sha256": "3b4c693f6ef8652f513f66245bd2c8f979c98c4ae7e8d0e6320f5ce523dbe69b",
+      "result": "matches direct visual transcription; graphical windows retain at least0.25h reading uncertainty"
+    }
+  },
+  "target_corrections_required": [],
+  "unreported_model_settings": [
+    "Census release and query",
+    "Census dataset IDs and exact membership",
+    "donor/sample inclusion rules",
+    "disease/normal tissue filter",
+    "expression preprocessing",
+    "full training feature lists",
+    "encoder/decoder widths",
+    "activation functions",
+    "reconstruction loss",
+    "uniformity weight",
+    "uniformity temperature",
+    "uniformity pair convention",
+    "optimizer",
+    "learning rate",
+    "epochs",
+    "seeds",
+    "restart selection",
+    "joint versus separate fitting",
+    "KNN neighbor pool",
+    "KNN self inclusion",
+    "small-group handling",
+    "normalization before/after KNN",
+    "Nk definition",
+    "density estimator/binning",
+    "R definition",
+    "trajectory smoothing/binning",
+    "heatmap row normalization formula",
+    "high-expression window threshold",
+    "phase anchoring"
+  ],
+  "explicit_cyclops": {
+    "representation": "unit circle bottleneck; angle is inferred phase",
+    "uniformity_formula": "log E[exp(-t * ‖z_i-z_j‖²)]",
+    "uniformity_reference": "Wang & Isola2020",
+    "knn_k": 50,
+    "knn_metric": "cosine",
+    "knn_space": "circadian gene expression",
+    "aggregation": "mean of50 nearest neighbors",
+    "Nk_printed": 10000
+  },
+  "cohort_clarifications": {
+    "six_numbered_groups_total": 209704,
+    "malignant_raw": 134563,
+    "five_numbered_normal_groups_total": 75141,
+    "is_complete_cohort_count": false,
+    "additional_normal_annotations_without_raw_counts": [
+      "basal cell",
+      "luminal epithelial cell of mammary gland",
+      "mammary gland epithelial cell"
+    ],
+    "raw_to_downstream_counts": {
+      "lactocyte": [
+        763,
+        734
+      ],
+      "progenitor cell of mammary luminal epithelium": [
+        678,
+        670
+      ]
+    }
+  },
+  "bulk_clarifications": {
+    "BRCA_tumor_n_slide4": 1111,
+    "BRCA_tumor_n_slides7_8": 1113,
+    "BRCA_paired_n": 113,
+    "CRC_group_n_slide8": 51,
+    "DE_claim": "12/17",
+    "visible_DE_panels": 15,
+    "missing_DE_panels": [
+      "CRY2",
+      "NFIL3"
+    ],
+    "slide7_correlation_method": "not printed",
+    "slide8_correlation_method": "Spearman",
+    "slide8_linkage": "average; explicitly in CRC footer",
+    "slide8_distance": "not stated"
+  },
+  "interpretation_boundaries": [
+    "Plotted genes do not prove complete model training features.",
+    "209704 is only a subtotal of6 displayed groups, not full cohort size.",
+    "Slide23 arrows explicitly scale with KuiperV; R is separate and undefined.",
+    "Slide25 bars are high-expression windows; triangles are peaks.",
+    "Allphase0–24h axes are arbitrary latent coordinates absent external anchoring.",
+    "Row-normalized heatmaps show relative per-gene patterns, not absolute expression or amplitude.",
+    "Normal phase uniformity and malignant phase concentration are not by themselves evidence of functional/arrested clocks."
+  ],
+  "slide21_graphical_digitization": {
+    "malignant": {
+      "method": "Native embedded plot;36equalbins inferred visually. Top of dominant blue pixels at bin centers calibrated against printed y-axis ticks. Raster-derived only; not author source values.",
+      "n_bins_inferred": 36,
+      "max_density_per_radian_approx": 0.5719008264462809,
+      "density_integral_approx": 1.0016170517230267,
+      "pixel_uncertainty_density": 0.003305785123966942,
+      "slide22_max_density_printed": 0.58
+    },
+    "luminal_epithelial": {
+      "method": "Native embedded plot;36equalbins inferred visually. Top of dominant blue pixels at bin centers calibrated against printed y-axis ticks. Raster-derived only; not author source values.",
+      "n_bins_inferred": 36,
+      "max_density_per_radian_approx": 0.24927953890489912,
+      "density_integral_approx": 1.0006722037010716,
+      "pixel_uncertainty_density": 0.001440922190201729,
+      "slide22_max_density_printed": 0.23
+    }
+  },
+  "gene_panels": {
+    "text_slide5": {
+      "genes": [
+        "ARNTL",
+        "CLOCK",
+        "NPAS2",
+        "PER1",
+        "PER2",
+        "PER3",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "NR1D2",
+        "RORA",
+        "RORB",
+        "CSNK1D",
+        "CSNK1E",
+        "TIMELESS",
+        "TIPIN",
+        "DBP",
+        "NFIL3"
+      ],
+      "stated_count": 17,
+      "observed_count": 18,
+      "evidence": "Slide 5 text; positive 3 + negative 5 + REV-ERB/ROR 4 + kinases 2 + auxiliary 4"
+    },
+    "bulk_plotted_slides7_9": {
+      "genes": [
+        "ARNTL",
+        "CLOCK",
+        "NPAS2",
+        "PER1",
+        "PER2",
+        "PER3",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "NR1D2",
+        "RORA",
+        "RORB",
+        "CSNK1D",
+        "CSNK1E",
+        "TIMELESS",
+        "DBP",
+        "NFIL3"
+      ],
+      "observed_count": 17,
+      "evidence": "Slide 7 matrix axes and slide 9 PC1 loading labels; training panel not separately specified"
+    },
+    "single_cell_plotted_slides13_19": {
+      "genes": [
+        "CLOCK",
+        "NPAS2",
+        "PER1",
+        "PER2",
+        "PER3",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "NR1D2",
+        "RORA",
+        "RORB",
+        "CSNK1D",
+        "CSNK1E",
+        "TIMELESS",
+        "TIPIN",
+        "DBP",
+        "NFIL3"
+      ],
+      "observed_count": 17,
+      "evidence": "Plot legends; exclusion from plotted output does not prove exclusion from training"
+    },
+    "expanded_plotted_slide21": {
+      "genes": [
+        "CLOCK",
+        "NPAS2",
+        "PER1",
+        "PER2",
+        "PER3",
+        "CRY1",
+        "CRY2",
+        "NR1D1",
+        "NR1D2",
+        "RORA",
+        "RORB",
+        "RORC",
+        "CSNK1D",
+        "CSNK1E",
+        "CSNK1A1",
+        "CSNK2A1",
+        "DBP",
+        "TEF",
+        "HLF",
+        "NFIL3",
+        "BHLHE40",
+        "BHLHE41",
+        "CIART",
+        "NOCT",
+        "TIMELESS",
+        "TIPIN",
+        "FBXL3",
+        "FBXW11",
+        "BTRC",
+        "HDAC3",
+        "NCOR1",
+        "EP300",
+        "CREBBP",
+        "SIRT1",
+        "KDM5A",
+        "EZH2",
+        "SETD1A",
+        "HNRNPD",
+        "ZFP36",
+        "MBNL1"
+      ],
+      "stated_count_on_slide20": 50,
+      "observed_count": 40,
+      "unknown_training_features": 10,
+      "evidence": "Both slide 21 expression-curve legends match these 40 symbols; full training panel unreported; do not infer missing names"
+    },
+    "window_plotted_slide25": {
+      "genes": [
+        "RORA",
+        "CLOCK",
+        "NPAS2",
+        "PER3",
+        "CRY1",
+        "NR1D2",
+        "DBP",
+        "NR1D1",
+        "PER1",
+        "PER2",
+        "CSNK1D",
+        "CSNK1E",
+        "CRY2",
+        "TIPIN",
+        "NFIL3",
+        "TIMELESS",
+        "TEF",
+        "BHLHE40",
+        "BHLHE41",
+        "HLF",
+        "RORB"
+      ],
+      "observed_count": 21,
+      "evidence": "Both window plots contain these 21 named genes, ordered differently"
+    },
+    "de_visible_slide6": {
+      "genes": [
+        "TIMELESS",
+        "CLOCK",
+        "CRY1",
+        "CSNK1D",
+        "NPAS2",
+        "DBP",
+        "ARNTL",
+        "CSNK1E",
+        "RORA",
+        "NR1D2",
+        "NR1D1",
+        "RORB",
+        "PER3",
+        "PER2",
+        "PER1"
+      ],
+      "observed_count": 15,
+      "missing_relative_bulk17": [
+        "CRY2",
+        "NFIL3"
+      ],
+      "evidence": "Two embedded plots contain 12+3 panels. Two disconnected star annotations occupy top right; no CRY2/NFIL3 panel is visible."
+    }
+  },
+  "pca_targets": {
+    "slide": 9,
+    "n_per_group": 113,
+    "normal_explained_percent": [
+      34.5,
+      21.9
+    ],
+    "tumor_explained_percent": [
+      34.9,
+      14.8
+    ],
+    "normal_pc1_loading_order_ascending": [
+      "RORB",
+      "DBP",
+      "ARNTL",
+      "NFIL3",
+      "NR1D1",
+      "PER1",
+      "NPAS2",
+      "CRY2",
+      "TIMELESS",
+      "CSNK1E",
+      "CSNK1D",
+      "PER3",
+      "CRY1",
+      "PER2",
+      "CLOCK",
+      "NR1D2",
+      "RORA"
+    ],
+    "tumor_pc1_loading_order_ascending": [
+      "NFIL3",
+      "NPAS2",
+      "CSNK1E",
+      "DBP",
+      "PER1",
+      "TIMELESS",
+      "RORB",
+      "CSNK1D",
+      "NR1D1",
+      "CRY1",
+      "RORA",
+      "PER3",
+      "CLOCK",
+      "ARNTL",
+      "NR1D2",
+      "CRY2",
+      "PER2"
+    ],
+    "numeric_loadings": "not printed; rank read from bar labels. Tumor NFIL3 only negative loading; PC sign arbitrary.",
+    "preprocessing": "not stated; separate normal and tumor PCA shown. Gene-wise standardization cannot be proven from graph alone."
+  },
+  "verified_original_tables": {
+    "slide_raw_cell_counts.tsv": [
+      {
+        "slide": "14",
+        "cell_type": "luminal adaptive secretory precursor cell of mammary gland",
+        "n_printed": "34284"
+      },
+      {
+        "slide": "14",
+        "cell_type": "luminal hormone-sensing cell of mammary gland",
+        "n_printed": "24923"
+      },
+      {
+        "slide": "15",
+        "cell_type": "lactocyte",
+        "n_printed": "763"
+      },
+      {
+        "slide": "15",
+        "cell_type": "progenitor cell of mammary luminal epithelium",
+        "n_printed": "678"
+      },
+      {
+        "slide": "16",
+        "cell_type": "basal-myoepithelial cell of mammary gland",
+        "n_printed": "14493"
+      },
+      {
+        "slide": "16",
+        "cell_type": "malignant cell",
+        "n_printed": "134563"
+      }
+    ],
+    "slide6_de_targets.tsv": [
+      {
+        "gene": "TIMELESS",
+        "mean_difference_printed": "1.34",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "CLOCK",
+        "mean_difference_printed": "0.23",
+        "paired_t_BH_printed": "<0.01",
+        "wilcoxon_BH_printed": "<0.01"
+      },
+      {
+        "gene": "CRY1",
+        "mean_difference_printed": "0.07",
+        "paired_t_BH_printed": "0.43",
+        "wilcoxon_BH_printed": "0.53"
+      },
+      {
+        "gene": "CSNK1D",
+        "mean_difference_printed": "0.06",
+        "paired_t_BH_printed": "0.50",
+        "wilcoxon_BH_printed": "0.34"
+      },
+      {
+        "gene": "NPAS2",
+        "mean_difference_printed": "-0.05",
+        "paired_t_BH_printed": "0.73",
+        "wilcoxon_BH_printed": "0.60"
+      },
+      {
+        "gene": "DBP",
+        "mean_difference_printed": "-0.15",
+        "paired_t_BH_printed": "0.23",
+        "wilcoxon_BH_printed": "0.32"
+      },
+      {
+        "gene": "ARNTL",
+        "mean_difference_printed": "-0.15",
+        "paired_t_BH_printed": "0.14",
+        "wilcoxon_BH_printed": "0.09"
+      },
+      {
+        "gene": "CSNK1E",
+        "mean_difference_printed": "-0.17",
+        "paired_t_BH_printed": "<0.05",
+        "wilcoxon_BH_printed": "<0.01"
+      },
+      {
+        "gene": "RORA",
+        "mean_difference_printed": "-0.48",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "NR1D2",
+        "mean_difference_printed": "-0.54",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "NR1D1",
+        "mean_difference_printed": "-0.71",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "RORB",
+        "mean_difference_printed": "-0.74",
+        "paired_t_BH_printed": "<0.01",
+        "wilcoxon_BH_printed": "<0.01"
+      },
+      {
+        "gene": "PER3",
+        "mean_difference_printed": "-0.78",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "PER2",
+        "mean_difference_printed": "-1.13",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      },
+      {
+        "gene": "PER1",
+        "mean_difference_printed": "-2.28",
+        "paired_t_BH_printed": "<0.001",
+        "wilcoxon_BH_printed": "<0.001"
+      }
+    ],
+    "slide7_top10_correlation_targets.tsv": [
+      {
+        "gene1": "ARNTL",
+        "gene2": "PER3",
+        "r_tumor_printed": "0.529",
+        "r_normal_printed": "-0.2",
+        "delta_printed": "0.729"
+      },
+      {
+        "gene1": "ARNTL",
+        "gene2": "CRY2",
+        "r_tumor_printed": "0.476",
+        "r_normal_printed": "-0.119",
+        "delta_printed": "0.595"
+      },
+      {
+        "gene1": "ARNTL",
+        "gene2": "NR1D2",
+        "r_tumor_printed": "0.534",
+        "r_normal_printed": "-0.049",
+        "delta_printed": "0.584"
+      },
+      {
+        "gene1": "ARNTL",
+        "gene2": "NR1D1",
+        "r_tumor_printed": "0.29",
+        "r_normal_printed": "-0.278",
+        "delta_printed": "0.568"
+      },
+      {
+        "gene1": "NPAS2",
+        "gene2": "TIMELESS",
+        "r_tumor_printed": "-0.083",
+        "r_normal_printed": "0.458",
+        "delta_printed": "-0.542"
+      },
+      {
+        "gene1": "NPAS2",
+        "gene2": "CSNK1D",
+        "r_tumor_printed": "0.048",
+        "r_normal_printed": "0.576",
+        "delta_printed": "-0.528"
+      },
+      {
+        "gene1": "NPAS2",
+        "gene2": "CRY2",
+        "r_tumor_printed": "0.185",
+        "r_normal_printed": "-0.338",
+        "delta_printed": "0.522"
+      },
+      {
+        "gene1": "NPAS2",
+        "gene2": "CSNK1E",
+        "r_tumor_printed": "0.198",
+        "r_normal_printed": "0.707",
+        "delta_printed": "-0.509"
+      },
+      {
+        "gene1": "PER2",
+        "gene2": "RORB",
+        "r_tumor_printed": "0.323",
+        "r_normal_printed": "-0.148",
+        "delta_printed": "0.471"
+      },
+      {
+        "gene1": "PER2",
+        "gene2": "CRY2",
+        "r_tumor_printed": "0.676",
+        "r_normal_printed": "0.208",
+        "delta_printed": "0.468"
+      }
+    ],
+    "slide22_density_targets.tsv": [
+      {
+        "display_name": "Malignant",
+        "cell_type": "malignant cell",
+        "max_density_printed": "0.58",
+        "claimed_clock_status": "Arrested"
+      },
+      {
+        "display_name": "Basal cell",
+        "cell_type": "basal cell",
+        "max_density_printed": "0.36",
+        "claimed_clock_status": "Partial"
+      },
+      {
+        "display_name": "Basal-myoepithelial",
+        "cell_type": "basal-myoepithelial cell of mammary gland",
+        "max_density_printed": "0.35",
+        "claimed_clock_status": "Partial"
+      },
+      {
+        "display_name": "Luminal hormone-sensing",
+        "cell_type": "luminal hormone-sensing cell of mammary gland",
+        "max_density_printed": "0.28",
+        "claimed_clock_status": "Functional"
+      },
+      {
+        "display_name": "Luminal epithelial",
+        "cell_type": "luminal epithelial cell of mammary gland",
+        "max_density_printed": "0.23",
+        "claimed_clock_status": "Functional"
+      },
+      {
+        "display_name": "Luminal secretory",
+        "cell_type": "luminal adaptive secretory precursor cell of mammary gland",
+        "max_density_printed": "0.28",
+        "claimed_clock_status": "Functional"
+      }
+    ],
+    "slide23_kuiper_targets.tsv": [
+      {
+        "display_name": "Malignant",
+        "cell_type": "malignant cell",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0964",
+        "R_undefined": "0.0086",
+        "p_printed": "2.13e-81"
+      },
+      {
+        "display_name": "Luminal epithelial",
+        "cell_type": "luminal epithelial cell of mammary gland",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0609",
+        "R_undefined": "0.0131",
+        "p_printed": "8.86e-33"
+      },
+      {
+        "display_name": "Lactocyte",
+        "cell_type": "lactocyte",
+        "n_printed": "734",
+        "kuiper_V_rounded": "0.0532",
+        "R_undefined": "0.0024",
+        "p_printed": "0.0298"
+      },
+      {
+        "display_name": "Basal-myoepithelial",
+        "cell_type": "basal-myoepithelial cell of mammary gland",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0483",
+        "R_undefined": "0.0027",
+        "p_printed": "9.02e-21"
+      },
+      {
+        "display_name": "Epithelial (all)",
+        "cell_type": "Epithelial (all)",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0474",
+        "R_undefined": "0.0086",
+        "p_printed": "5.19e-20"
+      },
+      {
+        "display_name": "Mammary epithelial",
+        "cell_type": "mammary gland epithelial cell",
+        "n_printed": "3515",
+        "kuiper_V_rounded": "0.0439",
+        "R_undefined": "0.0052",
+        "p_printed": "2.47e-06"
+      },
+      {
+        "display_name": "Luminal progenitor",
+        "cell_type": "progenitor cell of mammary luminal epithelium",
+        "n_printed": "670",
+        "kuiper_V_rounded": "0.0422",
+        "R_undefined": "0.0017",
+        "p_printed": "0.1779"
+      },
+      {
+        "display_name": "Luminal hormone-sensing",
+        "cell_type": "luminal hormone-sensing cell of mammary gland",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0347",
+        "R_undefined": "0.0048",
+        "p_printed": "6.24e-11"
+      },
+      {
+        "display_name": "Luminal secretory",
+        "cell_type": "luminal adaptive secretory precursor cell of mammary gland",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0342",
+        "R_undefined": "0.0076",
+        "p_printed": "1.21e-10"
+      },
+      {
+        "display_name": "Basal cell",
+        "cell_type": "basal cell",
+        "n_printed": "10000",
+        "kuiper_V_rounded": "0.0295",
+        "R_undefined": "0.0041",
+        "p_printed": "5.02e-08"
+      }
+    ],
+    "slide25_window_targets_approx.tsv": [
+      {
+        "population": "malignant",
+        "gene": "RORA",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "1.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CLOCK",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CLOCK",
+        "segment": "2",
+        "start_hours_approx": "3.5",
+        "end_hours_approx": "4",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NPAS2",
+        "segment": "1",
+        "start_hours_approx": "0.5",
+        "end_hours_approx": "2",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "PER3",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "2.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CRY1",
+        "segment": "1",
+        "start_hours_approx": "0.5",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CRY1",
+        "segment": "2",
+        "start_hours_approx": "11",
+        "end_hours_approx": "12.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NR1D2",
+        "segment": "1",
+        "start_hours_approx": "0.5",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "DBP",
+        "segment": "1",
+        "start_hours_approx": "1.5",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "DBP",
+        "segment": "2",
+        "start_hours_approx": "18.5",
+        "end_hours_approx": "20.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NR1D1",
+        "segment": "1",
+        "start_hours_approx": "1",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NR1D1",
+        "segment": "2",
+        "start_hours_approx": "18.5",
+        "end_hours_approx": "20",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NR1D1",
+        "segment": "3",
+        "start_hours_approx": "23",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "PER1",
+        "segment": "1",
+        "start_hours_approx": "1",
+        "end_hours_approx": "2.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "PER1",
+        "segment": "2",
+        "start_hours_approx": "23",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "PER2",
+        "segment": "1",
+        "start_hours_approx": "1",
+        "end_hours_approx": "4",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CSNK1D",
+        "segment": "1",
+        "start_hours_approx": "1.5",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CSNK1E",
+        "segment": "1",
+        "start_hours_approx": "1.5",
+        "end_hours_approx": "3",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "CRY2",
+        "segment": "1",
+        "start_hours_approx": "6",
+        "end_hours_approx": "7.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "TIPIN",
+        "segment": "1",
+        "start_hours_approx": "20",
+        "end_hours_approx": "21.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NFIL3",
+        "segment": "1",
+        "start_hours_approx": "1",
+        "end_hours_approx": "2.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "NFIL3",
+        "segment": "2",
+        "start_hours_approx": "21",
+        "end_hours_approx": "22.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "TIMELESS",
+        "segment": "1",
+        "start_hours_approx": "20.5",
+        "end_hours_approx": "22",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "TEF",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "0.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "TEF",
+        "segment": "2",
+        "start_hours_approx": "22.5",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "BHLHE40",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "0.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "BHLHE40",
+        "segment": "2",
+        "start_hours_approx": "1",
+        "end_hours_approx": "2.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "BHLHE40",
+        "segment": "3",
+        "start_hours_approx": "23",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "BHLHE41",
+        "segment": "1",
+        "start_hours_approx": "22.5",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "HLF",
+        "segment": "1",
+        "start_hours_approx": "0",
+        "end_hours_approx": "0.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "HLF",
+        "segment": "2",
+        "start_hours_approx": "23",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "malignant",
+        "gene": "RORB",
+        "segment": "1",
+        "start_hours_approx": "22.5",
+        "end_hours_approx": "24",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "HLF",
+        "segment": "1",
+        "start_hours_approx": "3.5",
+        "end_hours_approx": "5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "TIPIN",
+        "segment": "1",
+        "start_hours_approx": "4",
+        "end_hours_approx": "5.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "BHLHE41",
+        "segment": "1",
+        "start_hours_approx": "5",
+        "end_hours_approx": "6.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "NPAS2",
+        "segment": "1",
+        "start_hours_approx": "6.5",
+        "end_hours_approx": "8",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "CSNK1E",
+        "segment": "1",
+        "start_hours_approx": "6.5",
+        "end_hours_approx": "9",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "RORB",
+        "segment": "1",
+        "start_hours_approx": "10",
+        "end_hours_approx": "11.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "NR1D2",
+        "segment": "1",
+        "start_hours_approx": "8",
+        "end_hours_approx": "14",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "NR1D2",
+        "segment": "2",
+        "start_hours_approx": "15",
+        "end_hours_approx": "16",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "NFIL3",
+        "segment": "1",
+        "start_hours_approx": "10.5",
+        "end_hours_approx": "13.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "CSNK1D",
+        "segment": "1",
+        "start_hours_approx": "11",
+        "end_hours_approx": "13.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "CLOCK",
+        "segment": "1",
+        "start_hours_approx": "11",
+        "end_hours_approx": "14.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "CRY1",
+        "segment": "1",
+        "start_hours_approx": "12",
+        "end_hours_approx": "14.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "RORA",
+        "segment": "1",
+        "start_hours_approx": "13.5",
+        "end_hours_approx": "15",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "PER2",
+        "segment": "1",
+        "start_hours_approx": "12.5",
+        "end_hours_approx": "14.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "PER3",
+        "segment": "1",
+        "start_hours_approx": "9",
+        "end_hours_approx": "11.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "PER3",
+        "segment": "2",
+        "start_hours_approx": "13",
+        "end_hours_approx": "15",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "PER3",
+        "segment": "3",
+        "start_hours_approx": "19",
+        "end_hours_approx": "20.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "TIMELESS",
+        "segment": "1",
+        "start_hours_approx": "14",
+        "end_hours_approx": "15.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "TEF",
+        "segment": "1",
+        "start_hours_approx": "14.5",
+        "end_hours_approx": "16",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "NR1D1",
+        "segment": "1",
+        "start_hours_approx": "15",
+        "end_hours_approx": "16.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "PER1",
+        "segment": "1",
+        "start_hours_approx": "15",
+        "end_hours_approx": "16.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "DBP",
+        "segment": "1",
+        "start_hours_approx": "15.5",
+        "end_hours_approx": "17",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "BHLHE40",
+        "segment": "1",
+        "start_hours_approx": "15",
+        "end_hours_approx": "16.5",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      },
+      {
+        "population": "epithelial_all",
+        "gene": "CRY2",
+        "segment": "1",
+        "start_hours_approx": "16.5",
+        "end_hours_approx": "18",
+        "extraction_status": "graphical_estimate_to_0.5h_not_author_numerical_data"
+      }
+    ]
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "original_target": "Title: AI, single-cell data and circadian rhythmicity; Francesca Buffa and affiliations.",
+      "unreported_or_boundary": "No analytical target."
+    },
+    {
+      "slide": 2,
+      "original_target": "Historical AI illustrations (1943 neuron model; 1958 perceptron).",
+      "unreported_or_boundary": "No analytical target."
+    },
+    {
+      "slide": 3,
+      "original_target": "Big-data illustrations and SRA growth.",
+      "unreported_or_boundary": "No circadian analytical target."
+    },
+    {
+      "slide": 4,
+      "original_target": "TCGA dataset overview: BRCA 113 normal / 1,111 tumors; COAD 41 / 473; READ 10 / 166. Normal samples marked paired.",
+      "unreported_or_boundary": "No file release, assay processing, exact aliquots, or CRC pairing rule. A count of 51 normal CRC samples does not establish 51 patient pairs."
+    },
+    {
+      "slide": 5,
+      "original_target": "Textual 18-gene list under a 17-gene title; Anafi 2017, Takahashi 2017 and auxiliary gene references.",
+      "unreported_or_boundary": "A citation to CYCLOPS is not a machine-readable feature-list specification."
+    },
+    {
+      "slide": 6,
+      "original_target": "TCGA-BRCA, 113 pairs; y-axis `log2(TPM+1)`; paired t and Wilcoxon tests; Benjamini-Hochberg FDR; 12/17 D.E. claimed. Fifteen visible effects and q-value categories saved in `slide6_de_targets.tsv`.",
+      "unreported_or_boundary": "Original expression file, aliquot choice, TPM definition and correction family absent. CRY2/NFIL3 panels absent; no TIPIN panel."
+    },
+    {
+      "slide": 7,
+      "original_target": "Tumor n=1,113; normal n=113; 17-gene normal/tumor/difference matrices; ten largest changes printed to three decimal places.",
+      "unreported_or_boundary": "Correlation type not printed on this slide; slide 8 explicitly uses Spearman. The exact rounded full matrices and top-ten table need not agree by arithmetic at the last decimal."
+    },
+    {
+      "slide": 8,
+      "original_target": "BRCA (1,113 tumors/113 normal) and CRC (51 per group) Spearman matrices, separate hierarchical dendrograms, difference matrices ordered by tumor clustering. Footer indicates average linkage.",
+      "unreported_or_boundary": "Distance metric and exact paired/unpaired CRC sample choice not stated. Separate dendrogram order is not a common gene order across panels."
+    },
+    {
+      "slide": 9,
+      "original_target": "Separate tumor and normal PCA, both n=113. Tumor PC1/PC2 34.9%/14.8%; normal 34.5%/21.9%. PC1 loading rankings saved.",
+      "unreported_or_boundary": "Centering, scaling, cohort selection and objective interpretation not specified. Loading sign is arbitrary; scores do not establish clock disruption."
+    },
+    {
+      "slide": 10,
+      "original_target": "Census; no collection times. Hypothesis: normal uniform phase means functional clock; cancer phase clustering means disruption.",
+      "unreported_or_boundary": "These are hypotheses, not a validated implication. No release, query, cohort IDs, donor list, disease filter, or normal definition."
+    },
+    {
+      "slide": 11,
+      "original_target": "Candidate breast/CRC dataset tables and cards, with conflicting accessions/authors and counts.",
+      "unreported_or_boundary": "No statement that one named study equals the actual Census cohort. Corrections below must not be used to replace the Census analysis with Pal."
+    },
+    {
+      "slide": 12,
+      "original_target": "CYCLOPS circular bottleneck; unit-circle representation; phase is angle. Added Wang-Isola uniformity `log E exp(-t ‖z_i-z_j‖²)` to oppose collapse.",
+      "unreported_or_boundary": "No architecture dimensions, activations, reconstruction objective, uniformity coefficient, temperature, batch pairing convention, optimizer, epochs, restart rule, train scope, or preprocessing."
+    },
+    {
+      "slide": 13,
+      "original_target": "Core-stage malignant and pooled normal-epithelial panels: histogram, polar frequencies, scaled expression curves. Eight named normal subtypes in overlay. Legends have 17 genes (no ARNTL).",
+      "unreported_or_boundary": "Population definitions and fitting jointly/separately not stated; gene plotting versus training distinction unresolved."
+    },
+    {
+      "slide": 14,
+      "original_target": "Core-stage luminal adaptive secretory precursor N=34,284 and hormone-sensing N=24,923; same three plot types.",
+      "unreported_or_boundary": "No donor composition; no phase anchoring across separately displayed groups."
+    },
+    {
+      "slide": 15,
+      "original_target": "Core-stage lactocyte N=763 and luminal progenitor N=678; same plots.",
+      "unreported_or_boundary": "Whether zero-panel cells were filtered later is not stated."
+    },
+    {
+      "slide": 16,
+      "original_target": "Core-stage basal-myoepithelial N=14,493 and malignant N=134,563.",
+      "unreported_or_boundary": "Malignant figure repeats the slide 13 pattern. N is cell count, not independent donors."
+    },
+    {
+      "slide": 17,
+      "original_target": "Modification 2: cosine-distance KNN in circadian expression space, k=50, replace each cell by mean of its 50 nearest neighbors.",
+      "unreported_or_boundary": "No inclusion/exclusion of self, neighbor pool, per-sample/per-donor restriction, all-zero profile rule, normalization order, tie handling or fewer-than-50 rule."
+    },
+    {
+      "slide": 18,
+      "original_target": "Core KNN malignant and pooled normal-epithelial plots. Explicit caption `K=50, Nk=10000` for both.",
+      "unreported_or_boundary": "`Nk` undefined: cap on anchors, pool, minibulks or something else cannot be recovered from this slide."
+    },
+    {
+      "slide": 19,
+      "original_target": "Core KNN hormone-sensing and basal-cell plots.",
+      "unreported_or_boundary": "Counts not printed; separate versus common models unknown."
+    },
+    {
+      "slide": 20,
+      "original_target": "Modification 3: 50 genes, core plus genes optimized on mammalian normal function.",
+      "unreported_or_boundary": "No complete list, source, optimization criterion, training data or held-out validation."
+    },
+    {
+      "slide": 21,
+      "original_target": "Expanded KNN malignant and luminal-epithelial plots; 40 visible names in legends.",
+      "unreported_or_boundary": "No full 50-gene list. Histogram maxima estimated graphically differ from slide 22 for luminal epithelium."
+    },
+    {
+      "slide": 22,
+      "original_target": "Density maxima: malignant .58, basal .36, basal-myoepithelial .35, hormone-sensing .28, luminal epithelial .23, secretory .28. Status labels arrested/partial/functional.",
+      "unreported_or_boundary": "Estimator, bin count, bin origin, bandwidth, fitting run and uncertainty not given; labels are biological interpretations without timing validation."
+    },
+    {
+      "slide": 23,
+      "original_target": "Ten population n/V/R/p rows; Kuiper V ranking; mean-direction diagram with arrows proportional to V; phase axis labeled hours.",
+      "unreported_or_boundary": "R definition absent; p formula absent. Nominal n counts overlapping minibulks/cells rather than independent biological replicates. No multiple-test procedure stated. Absolute phase origin cannot be learned from unordered snapshots alone."
+    },
+    {
+      "slide": 24,
+      "original_target": "Malignant, basal, luminal row-normalized heatmaps with scale 0-1; schematic expected clock-gene phase intervals.",
+      "unreported_or_boundary": "Exact row normalization, binning, smoothing and phase registration not stated. This is relative expression per gene, not absolute levels or oscillation amplitude. Schematic is not independently measured timing."
+    },
+    {
+      "slide": 25,
+      "original_target": "Malignant versus pooled normal-epithelial **21-gene** high-expression windows and peak triangles; 0-24h coordinate.",
+      "unreported_or_boundary": "Window threshold, trajectory estimator and phase alignment not specified. Native bar endpoints support approximately 0.5-hour grid, not exact numerical recovery. Same-gene inference/visualization is circular without held-out tests."
+    },
+    {
+      "slide": 26,
+      "original_target": "Claims: atlas-scale inference; strongest disruption malignant; functional normal clocks consistent with differentiation hierarchy. Timing validation, Tempo/scRitmo benchmarking and other cancers are **future work**.",
+      "unreported_or_boundary": "These future tasks are not completed analyses to reproduce or reasons to defer the actual Census pipeline."
+    },
+    {
+      "slide": 27,
+      "original_target": "Institutional/funder acknowledgement montage.",
+      "unreported_or_boundary": "No methods or source accessions."
+    },
+    {
+      "slide": 28,
+      "original_target": "Degree-program promotional images.",
+      "unreported_or_boundary": "No methods or source accessions."
+    }
+  ],
+  "date_verified": "2026-12-03",
+  "target_hash_provenance": "SHA-256 of exact repository file bytes after source restoration on 2026-12-03; hashes regenerated after restoration.",
+  "source_matches_prior_recorded_slide_sha256": true
+}

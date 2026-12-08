@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from copy import deepcopy
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -20,10 +21,73 @@ from .downstream import phase_metrics
 from .pipeline import (DEFAULT_CONFIG, configuration_hash, fit_prepared, load_config,
                        prepare_population, save_fit, write_json,
                        implementation_fingerprint, validate_feature_availability)
+from .robustness_checkpoint import (CheckpointError, CheckpointStore, array_digest,
+    atomic_table, file_digest, frame_digest, runtime_identity, utc_now)
 
 
 class PartialCheckError(ValueError):
     """Some valid outputs were saved, but the specified check did not complete."""
+
+
+def _fit_job(cache, directory, X, model_cfg, row_ids, features, fitter,
+             *, weights=None, extra=None, identity_extra=None):
+    """Save one fit atomically, or load its verified standard FitResult."""
+    row_ids = np.asarray(row_ids, dtype=str)
+
+    def saver(result, target):
+        save_fit(result, target)
+        np.savez_compressed(target / "phases.npz", phase_rad=result.phases,
+                            cell_ids=row_ids)
+        if extra is not None:
+            extra(result, target)
+
+    if cache is None:
+        result = fitter()
+        saver(result, directory)
+        return result
+    identity = {"model_configuration": model_cfg, "features_in_order": list(features),
+                "training_matrix_sha256": array_digest(X),
+                "row_ids_sha256": array_digest(row_ids),
+                "sample_weights_sha256": None if weights is None else array_digest(weights),
+                **(identity_extra or {})}
+    result = cache.fit(directory, identity, fitter, saver)
+    verified = getattr(cache, "robustness_verified_fit_directories", set())
+    verified.add(Path(directory).resolve())
+    cache.robustness_verified_fit_directories = verified
+    return result
+
+
+def _prepared_job(cache, directory, prepared, model_cfg):
+    """Bind fitted rows to their complete prepared graph and metadata."""
+    graph = prepared["neighborhoods"]
+    identity = {}
+    if cache is not None:
+        identity = {"observation_metadata_sha256": frame_digest(prepared["obs"]),
+            "preparation_diagnostics_sha256": configuration_hash(prepared["diagnostics"])}
+        if graph is not None:
+            identity.update(neighbor_indices_sha256=array_digest(graph.neighbors),
+                neighbor_distances_sha256=array_digest(graph.distances),
+                graph_reference_ids_sha256=array_digest(graph.reference_obs.cell_id.to_numpy(str)))
+    return _fit_job(cache, directory, prepared["X"][:, prepared["columns"]], model_cfg,
+        prepared["obs"].cell_id, prepared["panel"],
+        lambda: fit_prepared(prepared, model_cfg), identity_extra=identity,
+        extra=lambda result, target: write_json(target / "graph_diagnostics.json", prepared["diagnostics"]))
+
+
+def _progress_table(rows, path, *, cache=None):
+    """Rebuild from verified fit outputs without trusting old diagnostic rows.
+
+    A resumed suite can be interrupted again while verifying earlier fits. Do
+    not truncate its prior table to the verified prefix in that case. Once all
+    existing fit manifests in the suite have been checked, publish the complete
+    reconstructed prefix and continue incrementally with newly completed fits.
+    """
+    if cache is not None:
+        completed = {p.parent.resolve() for p in Path(path).parent.rglob("fit_checkpoint.json")}
+        verified = getattr(cache, "robustness_verified_fit_directories", set())
+        if completed - verified:
+            return
+    atomic_table(rows, path)
 
 
 def known_donors(obs):
@@ -93,7 +157,7 @@ def _metric_row(phases, population, stage, settings, weights=None):
             **{k: v for k, v in metrics.items() if not isinstance(v, dict)}}
 
 
-def regularization_grid(expression, obs, genes, cfg, out, *, quick=False):
+def regularization_grid(expression, obs, genes, cfg, out, *, quick=False, cache=None):
     rows, associations = [], []
     weights = [0., .1, 1.] if quick else cfg["robustness"]["uniformity_weights"]
     seeds = [cfg["model"]["seed"]] if quick else cfg["robustness"]["seeds"]
@@ -105,11 +169,8 @@ def regularization_grid(expression, obs, genes, cfg, out, *, quick=False):
             for weight in weights:
                 for seed in seeds:
                     model_cfg = {**cfg["model"], "uniformity_weight": weight, "seed": seed}
-                    result = fit_prepared(prepared, model_cfg)
                     directory = out / stage / population / f"lambda_{weight:g}_seed_{seed}"
-                    save_fit(result, directory)
-                    np.savez_compressed(directory / "phases.npz", phase_rad=result.phases,
-                                        cell_ids=prepared["obs"].cell_id.to_numpy(str))
+                    result = _prepared_job(cache, directory, prepared, model_cfg)
                     if reference is None:
                         reference = result.phases.copy()
                     settings = {"uniformity_weight": weight, "seed": seed,
@@ -117,14 +178,16 @@ def regularization_grid(expression, obs, genes, cfg, out, *, quick=False):
                     rows.append(_metric_row(result.phases, population, stage, settings))
                     associations += technical_associations(prepared["X"], prepared["obs"], result.phases,
                                                            population, f"{stage};lambda={weight};seed={seed}")
+                    _progress_table(rows, out / "regularization_grid.tsv", cache=cache)
+                    _progress_table(associations, out / "technical_associations.tsv", cache=cache)
                     print(f"robustness grid: {stage}/{population}, lambda={weight:g}, seed={seed}", flush=True)
     frame = pd.DataFrame(rows)
-    frame.to_csv(out / "regularization_grid.tsv", sep="\t", index=False)
-    pd.DataFrame(associations).to_csv(out / "technical_associations.tsv", sep="\t", index=False)
+    atomic_table(frame, out / "regularization_grid.tsv")
+    atomic_table(associations, out / "technical_associations.tsv")
     return frame
 
 
-def null_controls(expression, obs, genes, cfg, out, *, quick=False):
+def null_controls(expression, obs, genes, cfg, out, *, quick=False, cache=None):
     keep = known_donors(obs)
     obs = obs.loc[keep].reset_index(drop=True)
     expression = expression[keep]
@@ -136,25 +199,22 @@ def null_controls(expression, obs, genes, cfg, out, *, quick=False):
         seed = cfg["model"]["seed"] + 1000 + repetition
         if repetition:
             x, strata = shuffle_within_donor_depth(expression, obs, seed)
-            strata.to_csv(out / f"null_strata_{repetition}.tsv", sep="\t", index=False)
+            atomic_table(strata, out / f"null_strata_{repetition}.tsv")
         else:
             x = expression
         for stage in ["core_single_cell", "core_minibulk", "expanded_minibulk"]:
             panel = cfg["expanded_panel"] if stage == "expanded_minibulk" else cfg["core_panel"]
             for population in ["malignant", "epithelial_all"]:
                 prepared = prepare_population(x, obs, genes, panel, population, stage, cfg)
-                result = fit_prepared(prepared, {**cfg["model"], "seed": cfg["model"]["seed"]})
                 directory = out / f"null_{repetition}" / stage / population
-                save_fit(result, directory)
-                write_json(directory / "graph_diagnostics.json", prepared["diagnostics"])
-                np.savez_compressed(directory / "phases.npz", phase_rad=result.phases,
-                                    cell_ids=prepared["obs"].cell_id.to_numpy(str))
+                result = _prepared_job(cache, directory, prepared, {**cfg["model"], "seed": cfg["model"]["seed"]})
                 rows.append(_metric_row(result.phases, population, stage,
                     {"control": "observed" if not repetition else "independent_gene_permutation_within_dataset_donor_celltype_depth",
                      "replicate": repetition, "seed": seed, "graph_and_model_refitted": True,
                      "cells_with_unknown_donors_excluded": int((~keep).sum())}))
+                _progress_table(rows, out / "negative_control_metrics.tsv", cache=cache)
     frame = pd.DataFrame(rows)
-    frame.to_csv(out / "negative_control_metrics.tsv", sep="\t", index=False)
+    atomic_table(frame, out / "negative_control_metrics.tsv")
     write_json(out / "null_interpretation.json", {
         "type": "targeted_diagnostic_not_calibrated_biological_null_test",
         "replicates": repeats, "reports_permutation_pvalues": False,
@@ -213,7 +273,7 @@ def assign_donor_folds(obs, folds, seed):
     return mapping, result
 
 
-def fitting_scope_checks(expression, obs, genes, cfg, out, *, quick=False):
+def fitting_scope_checks(expression, obs, genes, cfg, out, *, quick=False, cache=None):
     """Change only shared versus separate fitting, with the same graph/inputs."""
     from .model import fit_cyclops
     prepared = [prepare_population(expression, obs, genes, cfg["expanded_panel"], p,
@@ -221,14 +281,15 @@ def fitting_scope_checks(expression, obs, genes, cfg, out, *, quick=False):
                 for p in ["malignant", "epithelial_all"]]
     rows = []
     for population, p in zip(["malignant", "epithelial_all"], prepared):
-        fit = fit_prepared(p, cfg["model"])
-        save_fit(fit, out / "separate" / population)
+        fit = _prepared_job(cache, out / "separate" / population, p, cfg["model"])
         rows.append(_metric_row(fit.phases, population, "expanded_minibulk",
                                 {"fitting_scope": "separate_population", "graph_scope": "population"}))
+        _progress_table(rows, out / "fitting_scope_sensitivity.tsv", cache=cache)
     X = np.vstack([p["X"][:,p["columns"]] for p in prepared])
     weights = np.concatenate([np.repeat(.5 / len(p["X"]), len(p["X"])) for p in prepared])
-    fit = fit_cyclops(X, cfg["model"], sample_weight=weights)
-    save_fit(fit, out / "common")
+    fit = _fit_job(cache, out / "common", X, cfg["model"],
+        np.concatenate([p["obs"].cell_id.to_numpy(str) for p in prepared]), prepared[0]["panel"],
+        lambda: fit_cyclops(X, cfg["model"], sample_weight=weights), weights=weights)
     start = 0
     for population, p in zip(["malignant", "epithelial_all"], prepared):
         phase = fit.phases[start:start+len(p["X"])]
@@ -236,11 +297,11 @@ def fitting_scope_checks(expression, obs, genes, cfg, out, *, quick=False):
         rows.append(_metric_row(phase, population, "expanded_minibulk",
                                 {"fitting_scope": "common_equal_population_mass", "graph_scope": "population"}))
     frame = pd.DataFrame(rows)
-    frame.to_csv(out/"fitting_scope_sensitivity.tsv",sep="\t",index=False)
+    atomic_table(frame, out / "fitting_scope_sensitivity.tsv")
     return frame
 
 
-def donor_refit_checks(expression, obs, genes, cfg, out, *, quick=False):
+def donor_refit_checks(expression, obs, genes, cfg, out, *, quick=False, cache=None):
     from .model import fit_cyclops
     keep = known_donors(obs)
     obs, expression = obs.loc[keep].reset_index(drop=True), expression[keep]
@@ -274,8 +335,12 @@ def donor_refit_checks(expression, obs, genes, cfg, out, *, quick=False):
             w = base * np.array([multiplicity[d] for d in group])
             weights.append(w / w.sum())
         combined = np.concatenate([w * .5 for w in weights])
-        fit = fit_cyclops(X, {**cfg["model"], "seed": cfg["model"]["seed"] + max(0,repetition)}, sample_weight=combined)
-        save_fit(fit, out / f"donor_refit_{repetition}")
+        model_cfg = {**cfg["model"], "seed": cfg["model"]["seed"] + max(0,repetition)}
+        fit = _fit_job(cache, out / f"donor_refit_{repetition}", X, model_cfg,
+            np.concatenate([p["obs"].cell_id.to_numpy(str) for p in prepared]), prepared[0]["panel"],
+            lambda: fit_cyclops(X, model_cfg, sample_weight=combined), weights=combined,
+            identity_extra={"donor_multiplicity": multiplicity},
+            extra=lambda result, target: write_json(target / "donor_draw.json", multiplicity))
         write_json(out / f"donor_draw_{repetition}.json", multiplicity)
         start = 0
         pair = []
@@ -291,20 +356,22 @@ def donor_refit_checks(expression, obs, genes, cfg, out, *, quick=False):
         contrasts.append({"replicate": repetition,
             **{field + "_malignant_minus_normal": pair[0][field] - pair[1][field]
                for field in ["kuiper_V", "mean_resultant_length_R", "von_mises_max_density_per_radian"]}})
+        _progress_table(rows, out / "donor_refit_metrics.tsv", cache=cache)
+        _progress_table(contrasts, out / "donor_refit_contrasts.tsv", cache=cache)
     frame, contrasts = pd.DataFrame(rows), pd.DataFrame(contrasts)
-    frame.to_csv(out / "donor_refit_metrics.tsv", sep="\t", index=False)
-    contrasts.to_csv(out / "donor_refit_contrasts.tsv", sep="\t", index=False)
+    atomic_table(frame, out / "donor_refit_metrics.tsv")
+    atomic_table(contrasts, out / "donor_refit_contrasts.tsv")
     summaries = []
     for column in contrasts.columns.drop("replicate"):
         vals = contrasts.loc[contrasts.replicate > 0, column]
         summaries.append({"metric": column, "point_equal_donor_common_model": contrasts.loc[contrasts.replicate.eq(0),column].iloc[0],
                           "refit_quantile_025": vals.quantile(.025), "refit_quantile_975": vals.quantile(.975),
                           "refits": repeats, "interpretation": "exploratory donor/model sensitivity, not a calibrated confidence interval"})
-    pd.DataFrame(summaries).to_csv(out / "donor_refit_summary.tsv", sep="\t", index=False)
+    atomic_table(summaries, out / "donor_refit_summary.tsv")
     return frame
 
 
-def heldout_checks(expression, obs, genes, cfg, out, *, quick=False):
+def heldout_checks(expression, obs, genes, cfg, out, *, quick=False, cache=None):
     """Hold out genes from BOTH graph and model, and donors from model fitting.
 
     Harmonic regression is used only as a coexpression generalization score.
@@ -318,7 +385,7 @@ def heldout_checks(expression, obs, genes, cfg, out, *, quick=False):
         raise ValueError("At least six donors needed for held-out donor/gene checks.")
     folds = 2 if quick else cfg["robustness"]["heldout_donor_folds"]
     mapping, fold_table = assign_donor_folds(obs, folds, cfg["model"]["seed"])
-    fold_table.to_csv(out / "heldout_donor_folds.tsv", sep="\t", index=False)
+    atomic_table(fold_table, out / "heldout_donor_folds.tsv")
     windows = sorted(cfg["window_genes"])
     rows, blocked = [], []
     for gene_fold in range(2):
@@ -337,20 +404,29 @@ def heldout_checks(expression, obs, genes, cfg, out, *, quick=False):
                 if set(train_obs.donor_key) & set(test_obs.donor_key):
                     raise ValueError("Donor holdout leakage")
                 train_weight = np.concatenate([equal_group_weights(p["obs"].donor_key) * .5 for p in train_p])
-                fit = fit_cyclops(train_x, cfg["model"], sample_weight=train_weight)
-                phases_test = predict_phases(fit.model, test_x)
                 directory = out / f"genes_{gene_fold}_donors_{donor_fold}"
-                save_fit(fit, directory)
-                np.savez_compressed(directory / "heldout_phases.npz", phase_rad=phases_test,
-                                    cell_ids=test_obs.cell_id.to_numpy(str))
-                write_json(directory / "heldout_specification.json", {
+                specification = {
                     "heldout_genes": held_genes,
                     "unavailable_heldout_genes": [gene for gene in held_genes if gene not in genes],
                     "intended_graph_and_model_training_genes": panel,
                     "graph_and_model_training_genes": train_p[0]["panel"],
                     "training_donors": sorted(set(train_obs.donor_key)), "test_donors": sorted(set(test_obs.donor_key)),
                     "gene_inference_leakage": False, "neighbor_scope": "within donor within partition",
-                    "timing_validation": False})
+                    "timing_validation": False}
+
+                def save_heldout(result, target):
+                    np.savez_compressed(target / "heldout_phases.npz",
+                        phase_rad=predict_phases(result.model, test_x),
+                        cell_ids=test_obs.cell_id.to_numpy(str))
+                    write_json(target / "heldout_specification.json", specification)
+
+                fit = _fit_job(cache, directory, train_x, cfg["model"], train_obs.cell_id,
+                    train_p[0]["panel"], lambda: fit_cyclops(train_x, cfg["model"], sample_weight=train_weight),
+                    weights=train_weight, extra=save_heldout,
+                    identity_extra={"heldout_specification": specification,
+                        "test_matrix_sha256": array_digest(test_x),
+                        "test_row_ids_sha256": array_digest(test_obs.cell_id.to_numpy(str))})
+                phases_test = predict_phases(fit.model, test_x)
                 h_train = np.column_stack([np.ones(len(train_x)), np.sin(fit.phases), np.cos(fit.phases)])
                 h_test = np.column_stack([np.ones(len(test_x)), np.sin(phases_test), np.cos(phases_test)])
                 all_train = np.vstack([p["X"] for p in train_p])
@@ -380,10 +456,12 @@ def heldout_checks(expression, obs, genes, cfg, out, *, quick=False):
                                  "training_cosine_coefficient": coefficient[2],
                                  "training_weighted_mean": baseline,
                                  "interpretation": "held-out coexpression information, not temporal phase accuracy"})
+                _progress_table(rows, out / "heldout_gene_donor_scores.tsv", cache=cache)
             except ValueError as error:
                 blocked.append({"gene_fold": gene_fold, "donor_fold": donor_fold, "error": str(error)})
+                write_json(out / "heldout_blocked_folds.json", blocked)
     frame = pd.DataFrame(rows)
-    frame.to_csv(out / "heldout_gene_donor_scores.tsv", sep="\t", index=False)
+    atomic_table(frame, out / "heldout_gene_donor_scores.tsv")
     write_json(out / "heldout_blocked_folds.json", blocked)
     if frame.empty or not frame["status"].eq("executed").any():
         raise ValueError("All held-out gene/donor folds blocked; inspect heldout_blocked_folds.json")
@@ -392,22 +470,48 @@ def heldout_checks(expression, obs, genes, cfg, out, *, quick=False):
     return frame
 
 
-def core_panel_sensitivity(expression, obs, genes, cfg, out):
+def core_panel_sensitivity(expression, obs, genes, cfg, out, *, cache=None):
     rows = []
     for label, panel in [("plotted17_without_ARNTL",cfg["core_panel"]),
                          ("text18_including_ARNTL_and_TIPIN",cfg["core_text_sensitivity_panel"])]:
         for population in ["malignant", "epithelial_all"]:
             p = prepare_population(expression,obs,genes,panel,population,"core_minibulk",cfg)
-            fit = fit_prepared(p,cfg["model"])
-            save_fit(fit,out/label/population)
+            fit = _prepared_job(cache, out / label / population, p, cfg["model"])
             rows.append(_metric_row(fit.phases,population,"core_minibulk",
                         {"panel_definition":label,"genes":len(p["panel"]),"intended_genes":len(panel)}))
+            _progress_table(rows, out / "core_panel_sensitivity.tsv", cache=cache)
     frame=pd.DataFrame(rows)
-    frame.to_csv(out/"core_panel_sensitivity.tsv",sep="\t",index=False)
+    atomic_table(frame, out / "core_panel_sensitivity.tsv")
     return frame
 
 
-def run(frozen, out, *, config_path=DEFAULT_CONFIG, suites=None, allow_synthetic=False, quick=False):
+def _suite_hashes(folder):
+    hashes = {}
+    for path in sorted(folder.rglob("*")):
+        if path.is_symlink():
+            raise CheckpointError(f"Symlink suite output forbidden: {path}")
+        if (path.is_file() and path.name not in {"suite_complete.json", "blocked.json"}
+                and path != folder / "suite_complete.json.tmp"):
+            hashes[path.relative_to(folder).as_posix()] = file_digest(path)
+    return hashes
+
+
+def _verify_suite(folder, cache):
+    manifest = folder / "suite_complete.json"
+    if manifest.is_symlink():
+        raise CheckpointError(f"Symlink suite manifest forbidden: {manifest}")
+    try:
+        prior = json.loads(manifest.read_text())
+    except (OSError, ValueError) as error:
+        raise CheckpointError(f"Unreadable suite manifest at {folder}") from error
+    if (not prior.get("output_sha256")
+            or prior.get("run_identity_sha256") != cache.identity_sha256
+            or prior.get("output_sha256") != _suite_hashes(folder)):
+        raise CheckpointError(f"Completed suite output missing/altered or identity changed: {folder}")
+
+
+def run(frozen, out, *, config_path=DEFAULT_CONFIG, suites=None, allow_synthetic=False,
+        quick=False, resume=False):
     from .cohort import load_frozen
     obs, counts, genes, provenance = load_frozen(frozen, allow_synthetic=allow_synthetic)
     cfg = deepcopy(load_config(config_path))
@@ -415,36 +519,91 @@ def run(frozen, out, *, config_path=DEFAULT_CONFIG, suites=None, allow_synthetic
     if quick:
         cfg["model"].update(epochs=min(cfg["model"]["epochs"],40),restarts=1,batch_size=128)
     expression = normalize_counts(counts,obs.raw_sum.to_numpy(float))
-    out=Path(out)
-    out.mkdir(parents=True,exist_ok=True)
+    out=Path(out).resolve()
     state={"evidence_kind":provenance["evidence_kind"],"quick":quick,"configuration":cfg,
            "configuration_sha256":configuration_hash(cfg),"provenance":provenance,
            "code_fingerprint":{**implementation_fingerprint(),
-                               "robustness.py":hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
-           **availability,"completed":[],"blocked":[]}
-    write_json(out/"robustness_specification.json",state)
+                               "robustness.py":file_digest(__file__),
+                               "robustness_checkpoint.py":file_digest(Path(__file__).with_name("robustness_checkpoint.py"))},
+           "input_content":{"normalized_expression_sha256":array_digest(expression),
+                            "observation_metadata_sha256":frame_digest(obs),
+                            "genes_in_order":list(genes)},
+           "runtime":runtime_identity(), **availability}
     functions={"regularization":regularization_grid,"null":null_controls,"fitting_scope":fitting_scope_checks,
                "donor":donor_refit_checks,"heldout":heldout_checks,"core_panel":core_panel_sensitivity}
-    for suite in suites or functions:
-        folder=out/suite
-        folder.mkdir(parents=True,exist_ok=True)
+    selected = list(dict.fromkeys(suites if suites is not None else functions))
+    if not selected or any(suite not in functions for suite in selected):
+        raise ValueError("Select at least one known robustness suite")
+    # Selection is intentionally outside the immutable run identity so another
+    # requested suite can be added without discarding completed work.
+    with CheckpointStore(out, state, resume=resume) as cache:
+        specification = out / "robustness_specification.json"
+        if not specification.exists():
+            write_json(specification, state)
+        previous = {}
+        if (out / "robustness_status.json").exists():
+            previous = json.loads((out / "robustness_status.json").read_text())
+        state.update(completed=[], blocked=previous.get("blocked", []),
+                     requested_suites=selected, resumed_suites=[],
+                     status="running", current_suite=None, started_utc=utc_now(),
+                     checkpoint_run_identity_sha256=cache.identity_sha256)
+
+        def status_write():
+            state.update(updated_utc=utc_now(),
+                         fits_executed_this_invocation=cache.executed,
+                         fits_resumed_this_invocation=cache.resumed)
+            write_json(out / "robustness_status.json", state)
+
         try:
-            kwargs={} if suite=="core_panel" else {"quick":quick}
-            functions[suite](expression,obs,genes,cfg,folder,**kwargs)
-            state["completed"].append(suite)
-            if (folder/'blocked.json').exists():
-                (folder/'blocked.json').unlink()
-        except Exception as error:
-            item={"suite":suite,"error":f"{type(error).__name__}: {error}",
-                  "partial_results_available":isinstance(error,PartialCheckError)}
-            state["blocked"].append(item)
-            write_json(folder/"blocked.json",item)
-        state['status']=('blocked_no_checks_completed' if not state['completed'] else
-                         'partially_executed_checks' if state['blocked'] else
-                         'executed_checks_incomplete_features' if availability['unavailable_features'] else
-                         'executed_checks')
-        write_json(out/"robustness_status.json",state)
-    return state
+            # Do not trust a status label without its complete output inventory.
+            for suite in functions:
+                folder = out / suite
+                if (folder / "suite_complete.json").exists():
+                    _verify_suite(folder, cache)
+                    state["completed"].append(suite)
+            status_write()
+            for suite in selected:
+                state["current_suite"] = suite
+                state["blocked"] = [item for item in state["blocked"] if item.get("suite") != suite]
+                if suite in state["completed"]:
+                    state["resumed_suites"].append(suite)
+                    status_write()
+                    continue
+                folder = out / suite
+                folder.mkdir(parents=True, exist_ok=True)
+                status_write()
+                try:
+                    kwargs={"cache":cache}
+                    if suite != "core_panel":
+                        kwargs["quick"] = quick
+                    functions[suite](expression,obs,genes,cfg,folder,**kwargs)
+                    (folder / "blocked.json").unlink(missing_ok=True)
+                    write_json(folder / "suite_complete.json", {
+                        "run_identity_sha256":cache.identity_sha256,
+                        "output_sha256":_suite_hashes(folder), "completed_utc":utc_now()})
+                    state["completed"].append(suite)
+                except CheckpointError:
+                    raise
+                except Exception as error:
+                    item={"suite":suite,"error":f"{type(error).__name__}: {error}",
+                          "partial_results_available":bool(list(folder.rglob("fit_checkpoint.json")))}
+                    state["blocked"].append(item)
+                    write_json(folder/"blocked.json",item)
+                status_write()
+            state['status']=('blocked_no_checks_completed' if not state['completed'] else
+                             'partially_executed_checks' if state['blocked'] else
+                             'executed_checks_incomplete_features' if availability['unavailable_features'] else
+                             'executed_checks')
+            state["current_suite"] = None
+            state["finished_utc"] = utc_now()
+            status_write()
+        except BaseException as error:
+            state.update(status="blocked_incompatible_resume" if isinstance(error, CheckpointError)
+                         else "interrupted" if isinstance(error, (KeyboardInterrupt, SystemExit)) else "failed",
+                         error=f"{type(error).__name__}: {error}")
+            status_write()
+            raise
+        return state
 
 
 def main(argv=None):
@@ -455,9 +614,10 @@ def main(argv=None):
     parser.add_argument("--suite",action="append",choices=["regularization","null","fitting_scope","donor","heldout","core_panel"])
     parser.add_argument("--allow-synthetic",action="store_true")
     parser.add_argument("--quick",action="store_true",help="Short diagnostic run, labeled in results; not full robustness settings.")
+    parser.add_argument("--resume",action="store_true",help="Reuse only verified atomic checkpoints from an identical run; legacy outputs require a new directory.")
     args=parser.parse_args(argv)
     state=run(args.frozen,args.out,config_path=args.config,suites=args.suite,
-              allow_synthetic=args.allow_synthetic,quick=args.quick)
+              allow_synthetic=args.allow_synthetic,quick=args.quick,resume=args.resume)
     if state["blocked"]:
         raise SystemExit(2)
 

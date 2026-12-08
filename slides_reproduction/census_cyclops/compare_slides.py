@@ -209,7 +209,7 @@ def make_figure(rankings, nominal, destination):
 
 def biological_comparison(directory, out, kuiper_targets, density_targets, window_targets):
     """Import only completed biological outputs from the current scientific code."""
-    from .pipeline import POPULATIONS, configuration_hash
+    from .pipeline import POPULATIONS, configuration_hash, _verify_resume_outputs
 
     directory = Path(directory)
     status_path = directory / "run_status.json"
@@ -249,8 +249,30 @@ def biological_comparison(directory, out, kuiper_targets, density_targets, windo
                 raise ValueError(f"Unverified/stale biological completion record for {population}.")
             if record.get("stage") != "expanded_minibulk" or record.get("population") != population:
                 raise ValueError(f"Population/stage mismatch for {population}.")
-        if complete.get("status") != "executed" or spec.get("analysis_configuration_sha256") != config_hash:
+        if (complete.get("status") != "executed"
+                or any(record.get("analysis_configuration_sha256") != config_hash
+                       for record in (spec, complete))):
             raise ValueError(f"Incomplete or incompatible biological fit for {population}.")
+        # A current code fingerprint does not establish that the saved results
+        # are intact. Validate the completion-time hashes before reading values
+        # into the scientific comparison. Re-hashing altered files without
+        # comparing against this record would silently accept changed results.
+        output_hashes = complete.get("output_sha256", {})
+        required_outputs = {"fit_specification.json", "phase_metrics.json"}
+        if population in set(window_targets.population):
+            required_outputs.add("high_expression_windows_21_genes.tsv")
+        if not isinstance(output_hashes, dict) or not required_outputs.issubset(output_hashes):
+            raise ValueError(f"Biological completion lacks required output hashes for {population}.")
+        for name in output_hashes:
+            relative = Path(name)
+            if relative.is_absolute() or ".." in relative.parts:
+                raise ValueError(f"Unsafe output-manifest path for {population}: {name!r}")
+            if not (population_dir / relative).resolve().is_relative_to(population_dir.resolve()):
+                raise ValueError(f"Output-manifest path leaves population directory: {name!r}")
+        _verify_resume_outputs(population_dir, complete)
+        run_provenance = run.get("census_input_provenance")
+        if not run_provenance or spec.get("census_input_provenance") != run_provenance:
+            raise ValueError(f"Biological fit belongs to an unverified/different frozen cohort for {population}.")
         if metrics.get("evidence_kind") != "biological":
             raise ValueError(f"Metrics for {population} are not labeled biological.")
         for path in files.values():
@@ -311,6 +333,8 @@ def biological_comparison(directory, out, kuiper_targets, density_targets, windo
             "window_rows_unavailable_not_compared": sum(row["comparison_status"] == "feature_unavailable_not_compared" for row in windows),
             "source_window_analysis_status": run.get("window_analysis_status", "unknown"),
             "source_files_sha256": hashes, "code_fingerprint": fingerprint,
+            "completion_time_output_hashes_verified": True,
+            "fit_cohort_provenance_matches_run": True,
             "phase_origin_registration": "none; endpoints and fitted peak locations not compared"}
 
 
@@ -377,7 +401,8 @@ def run(out, specification=DEFAULT_SPEC, census_results=None):
         "model phase origins are unregistered. Optional biological comparisons therefore compare span and component "
         "count only, without aligning endpoints or fitted peaks.\n\n"
         "Optional biological imports require completed expanded_minibulk population records, explicit biological "
-        "provenance, matching frozen configuration hashes and matching current scientific-code fingerprints. "
+        "provenance, matching frozen configuration hashes, matching current scientific-code fingerprints, "
+        "completion-time output hashes and the same frozen cohort as the run record. "
         "Synthetic or stale outputs are rejected.\n")
     return state
 

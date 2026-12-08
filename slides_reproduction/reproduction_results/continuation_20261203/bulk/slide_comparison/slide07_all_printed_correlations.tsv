@@ -1,0 +1,11 @@
+gene1	gene2	r_tumor_printed	r_normal_printed	delta_printed	observed_r_normal	observed_r_tumor	observed_delta	same_direction	comparison_scope
+ARNTL	PER3	0.529	-0.2	0.729	-0.2916112183112649	0.466365027613281	0.7579762459245459	True	paired subset113 versus slide tumor1113; not cohort matched
+ARNTL	CRY2	0.476	-0.119	0.595	-0.3293549138332557	0.4164199214851288	0.7457748353183846	True	paired subset113 versus slide tumor1113; not cohort matched
+ARNTL	NR1D2	0.534	-0.049	0.584	-0.1188701843103333	0.4638365826069599	0.5827067669172933	True	paired subset113 versus slide tumor1113; not cohort matched
+ARNTL	NR1D1	0.29	-0.278	0.568	-0.3436689067802249	0.2757335817419656	0.6194024885221905	True	paired subset113 versus slide tumor1113; not cohort matched
+NPAS2	TIMELESS	-0.083	0.458	-0.542	0.6051300818417726	-0.2764405482733382	-0.8815706301151109	True	paired subset113 versus slide tumor1113; not cohort matched
+NPAS2	CSNK1D	0.048	0.576	-0.528	0.712780291436556	-0.0444973052099274	-0.7572775966464834	True	paired subset113 versus slide tumor1113; not cohort matched
+NPAS2	CRY2	0.185	-0.338	0.522	-0.3801067935325039	0.1365193958347195	0.5166261893672234	True	paired subset113 versus slide tumor1113; not cohort matched
+NPAS2	CSNK1E	0.198	0.707	-0.509	0.7820962805243198	0.1872047375074855	-0.5948915430168342	True	paired subset113 versus slide tumor1113; not cohort matched
+PER2	RORB	0.323	-0.148	0.471	-0.2532603632976246	0.3058599451917176	0.5591203084893422	True	paired subset113 versus slide tumor1113; not cohort matched
+PER2	CRY2	0.676	0.208	0.468	0.2190847694457383	0.5851603566438219	0.3660755871980836	True	paired subset113 versus slide tumor1113; not cohort matched

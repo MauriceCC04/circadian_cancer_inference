@@ -1,0 +1,39 @@
+{
+  "status": "local_setup_checks_passed",
+  "source_pin": "8008e6e171b064ee925aca61a9dde3228104dedf",
+  "notebook_sha256": "27889f215efdeaaa0cc2a9322e88bc9c518ac4720c9e7c4baf36eb4a53d9db97",
+  "test_sha256": "ba92f33b4aa9802b0eb95ccdc83f6fdd856c339a1443afb4ae3704fc3df682d2",
+  "code_cells_parsed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "notebook_saved_outputs": 0,
+  "local_unit_tests_passed": 9,
+  "test_command": "python -m unittest discover -s tests -p test_colab_notebook.py -v",
+  "local_probe": "two-process exclusive lock, release, directory rename and byte hash passed on local Linux filesystem",
+  "live_Colab_execution_tested": false,
+  "live_Google_Drive_mount_tested": false,
+  "biological_fits_executed": 0,
+  "scientific_engine_unchanged": {
+    "model.py": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+    "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+    "cohort.py": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+    "aggregation.py": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+    "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+    "pipeline.py": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8"
+  },
+  "runtime_checks": "Notebook must pass its live Drive probe, frozen input validation, runtime identity and numerical test gates before fitting."
+}

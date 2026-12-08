@@ -1,0 +1,5 @@
+condition	component	explained_percent	deck_percent
+normal	1	35.968118769992344	34.5
+normal	2	20.90161198263822	21.9
+tumor	1	32.56054795391845	34.9
+tumor	2	11.623676145002587	14.8

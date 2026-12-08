@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "record_date": "2026-12-08",
+  "base_commit": "bd91ba5656cbe751937532613e96cccb8bfc1efa",
+  "evidence_kind": "software_and_synthetic_validation",
+  "new_biological_validation_performed": false,
+  "tests": {
+    "unit_tests.log": {
+      "tests_passed": 91,
+      "sha256": "1582713d301ff3e6c970a39104a0df3b671518131602caca4977783dbc642f73"
+    },
+    "legacy_sampling_tests.log": {
+      "tests_passed": 4,
+      "sha256": "7fadd9f1583494591b1b2a063af4685d7c0fd577b1b2040f0e67fa5fadf91224"
+    }
+  },
+  "total_tests_passed": 95,
+  "scientific_engine_integrity": {
+    "model.py": {
+      "base_sha256": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+      "current_sha256": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+      "unchanged": true
+    },
+    "circular.py": {
+      "base_sha256": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+      "current_sha256": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+      "unchanged": true
+    },
+    "cohort.py": {
+      "base_sha256": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+      "current_sha256": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+      "unchanged": true
+    },
+    "aggregation.py": {
+      "base_sha256": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+      "current_sha256": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+      "unchanged": true
+    },
+    "downstream.py": {
+      "base_sha256": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+      "current_sha256": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+      "unchanged": true
+    },
+    "pipeline.py": {
+      "base_sha256": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8",
+      "current_sha256": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8",
+      "unchanged": true
+    }
+  },
+  "validation_source_sha256": {
+    "slides_reproduction/census_cyclops/cohort_audit.py": "5d9dafe5f2b1cb4a9ac99ee86514253077f0c54f3c882417b93e601ade97959c",
+    "slides_reproduction/census_cyclops/matched_panel.py": "56decb70767c68a6365164b7a795bfe84ef999753bafb45b5a2672eede168583",
+    "slides_reproduction/census_cyclops/robustness.py": "b22487a228021ff9c2f94c609812b5ea9fe77bda30f2754edce3af73346934e5",
+    "slides_reproduction/census_cyclops/robustness_checkpoint.py": "d8410e89bade2e7865f0f0cdeb46fe381727e3a195f84747aa562a1199a673fc",
+    "slides_reproduction/census_cyclops/review_bundle.py": "d23ae01633589fec4b10f4382964b68e60eebd8ceccfca9f041b177a362dfe1e",
+    "slides_reproduction/census_cyclops/compare_slides.py": "7d6795ee2e5b6a02985f9c03bda70b497ca518a06d99119cf34ec70f78032c89"
+  },
+  "notebook_only_change": "Add cwd=WORK to git fetch of the pinned revision",
+  "notebook_reconnect_cell_parsed": true,
+  "live_gpu_tested": false,
+  "software_driver_sha256": "6d44dd71cec7106edf72d0246c0b2845adc444fffa86486f3189caf09c8e40d2"
+}
