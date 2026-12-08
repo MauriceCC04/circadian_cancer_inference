@@ -4,8 +4,11 @@
 for the implemented controls, evidence boundaries, and commands for the existing
 frozen cohort. The sections below and [CONTINUATION.md](CONTINUATION.md) retain the
 earlier execution record; they are not a current inventory of the user's local runs.
-The [Colab GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb) includes the
-reconnect working-directory fix; live CUDA validation remains separate.
+For the new controls in Colab, use [Circadian_Validation_Colab.ipynb](Circadian_Validation_Colab.ipynb)
+and [the Colab instructions](COLAB_VALIDATION.md). It uses the tested CPU code.
+The [earlier GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb) includes the
+reconnect working-directory fix but targets the older reconstruction workflow;
+live CUDA validation remains separate.
 
 **Historical scientific status (2026-12-03): paired TCGA-BRCA and printed-statistic
 checks executed; the actual Census biological reproduction remains blocked by

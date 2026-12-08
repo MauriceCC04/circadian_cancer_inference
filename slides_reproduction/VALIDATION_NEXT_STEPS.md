@@ -3,6 +3,12 @@
 Design and implementation: 2026-12-08. Base: `main` at
 `bd91ba5656cbe751937532613e96cccb8bfc1efa`.
 
+**Colab:** use [Circadian_Validation_Colab.ipynb](Circadian_Validation_Colab.ipynb)
+and [COLAB_VALIDATION.md](COLAB_VALIDATION.md) for the current CPU validation
+workflow. The notebook pins the tested PR #5 source and checks the Drive
+filesystem and runtime before writing resumable outputs. The earlier GPU
+notebook targets a different continuation and locally patches scientific code.
+
 ## Objective and evidence boundary
 
 The next task is to explain the reconstructed phase-distribution results and
