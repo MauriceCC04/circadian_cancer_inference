@@ -1,0 +1,8 @@
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: malignant, seed=20261203, weight=0.1, graph=expanded, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=core, model=expanded
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=core
+matched panel: epithelial_all, seed=20261203, weight=0.1, graph=expanded, model=expanded

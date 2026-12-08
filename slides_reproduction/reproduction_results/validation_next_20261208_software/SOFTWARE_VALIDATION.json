@@ -1,0 +1,213 @@
+{
+  "status": "passed",
+  "evidence_kind": "synthetic_software_validation",
+  "biological_cells_analyzed": 0,
+  "new_biological_validation_performed": false,
+  "synthetic_cells": 360,
+  "synthetic_genes": 41,
+  "synthetic_donor_labels": 6,
+  "knn_k": 50,
+  "optimization": "three epochs and one restart; explicitly reduced software fixture",
+  "source_overlap_diagnostic": {
+    "dataset_id": {
+      "source_field": "dataset_id",
+      "sources": 2,
+      "normal_cells": 180,
+      "malignant_cells": 180,
+      "normal_sources": 1,
+      "malignant_sources": 1,
+      "shared_sources": 0,
+      "shared_source_ids": [],
+      "normal_cells_in_shared_sources": 0,
+      "malignant_cells_in_shared_sources": 0,
+      "condition_residual_sum_squares_after_source_intercepts": 0.0,
+      "malignancy_coefficient_identifiable_with_source_intercepts": false,
+      "source_intercept_plus_condition_design_rank": 2,
+      "source_intercept_plus_condition_design_columns": 3,
+      "status": "complete_source_separation",
+      "interpretation": "Malignancy and source effects cannot be separately estimated with unrestricted source intercepts in this cohort. Batch correction, cell-count balancing, or more cells cannot supply the missing within-source comparison."
+    },
+    "collection_id": {
+      "source_field": "collection_id",
+      "sources": 2,
+      "normal_cells": 180,
+      "malignant_cells": 180,
+      "normal_sources": 1,
+      "malignant_sources": 1,
+      "shared_sources": 0,
+      "shared_source_ids": [],
+      "normal_cells_in_shared_sources": 0,
+      "malignant_cells_in_shared_sources": 0,
+      "condition_residual_sum_squares_after_source_intercepts": 0.0,
+      "malignancy_coefficient_identifiable_with_source_intercepts": false,
+      "source_intercept_plus_condition_design_rank": 2,
+      "source_intercept_plus_condition_design_columns": 3,
+      "status": "complete_source_separation",
+      "interpretation": "Malignancy and source effects cannot be separately estimated with unrestricted source intercepts in this cohort. Batch correction, cell-count balancing, or more cells cannot supply the missing within-source comparison."
+    }
+  },
+  "robustness_first_completed_suites": [
+    "regularization",
+    "null",
+    "fitting_scope",
+    "donor",
+    "heldout",
+    "core_panel"
+  ],
+  "robustness_first_fits": 46,
+  "robustness_resume_new_fits": 0,
+  "matched_panel_completed_arms": 8,
+  "matched_panel_resume_preserved_fit_manifests": true,
+  "review_archive": {
+    "archive_integrity": "verified",
+    "archive_uncompressed_bytes": 883225,
+    "complete_run_verified": false,
+    "completion_manifests_included": 62,
+    "completion_manifests_without_output_hashes": [],
+    "evidence_kind": "partial_review_evidence",
+    "included_files": 327,
+    "limitations": [
+      "Partial review evidence: omitted source files have not been byte-verified.",
+      "Included completion manifests retain their original declared output hashes.",
+      "Archive hashes establish internal byte integrity, not authenticated provenance.",
+      "This archive does not establish complete execution, reproduction, or biological validation."
+    ],
+    "omission_counts": {
+      "extension_excluded": 186
+    },
+    "omitted_completion_manifests": [],
+    "omitted_files": 186,
+    "original_completion_reference_counts": {
+      "included_bytes_match_original_completion_hash": 474,
+      "omitted_original_hash_declared_not_byte_verified": 326
+    },
+    "schema_version": 1,
+    "detailed_reference_records": 800,
+    "full_verification_report_sha256": "2f2497005b3d2feaaf2883562ac8e2054307a865b280bddba5cfec9bad633592"
+  },
+  "scientific_code_fingerprint": {
+    "model.py": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+    "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+    "cohort.py": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+    "aggregation.py": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+    "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+    "pipeline.py": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "commands": [
+    {
+      "label": "cohort_audit",
+      "module": "census_cyclops.cohort_audit",
+      "arguments": [
+        "--frozen",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/frozen_synthetic",
+        "--config",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/synthetic_config.json",
+        "--allow-synthetic",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/cohort_audit"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "robustness_first",
+      "module": "census_cyclops.robustness",
+      "arguments": [
+        "--frozen",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/frozen_synthetic",
+        "--config",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/synthetic_config.json",
+        "--allow-synthetic",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/robustness",
+        "--quick",
+        "--resume"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "robustness_resume",
+      "module": "census_cyclops.robustness",
+      "arguments": [
+        "--frozen",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/frozen_synthetic",
+        "--config",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/synthetic_config.json",
+        "--allow-synthetic",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/robustness",
+        "--quick",
+        "--resume"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "matched_panel_first",
+      "module": "census_cyclops.matched_panel",
+      "arguments": [
+        "--frozen",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/frozen_synthetic",
+        "--config",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/synthetic_config.json",
+        "--allow-synthetic",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/matched_panel",
+        "--quick",
+        "--resume"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "matched_panel_resume",
+      "module": "census_cyclops.matched_panel",
+      "arguments": [
+        "--frozen",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/frozen_synthetic",
+        "--config",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/synthetic_config.json",
+        "--allow-synthetic",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/matched_panel",
+        "--quick",
+        "--resume"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "review_bundle_create",
+      "module": "census_cyclops.review_bundle",
+      "arguments": [
+        "create",
+        "--source",
+        "audit=/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/cohort_audit",
+        "--source",
+        "robustness=/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/robustness",
+        "--source",
+        "matched=/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/matched_panel",
+        "--out",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/review.zip"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "review_bundle_verify",
+      "module": "census_cyclops.review_bundle",
+      "arguments": [
+        "verify",
+        "/workspace/scratch/925175973aaa/audit_tmp/validation_next_final/synthetic_workspace/review.zip"
+      ],
+      "returncode": 0
+    }
+  ]
+}

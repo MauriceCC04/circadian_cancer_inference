@@ -1,8 +1,13 @@
 # Reproduction of the Buffa circadian-transcriptomics presentation
 
-**Current continuation:** see [CONTINUATION.md](CONTINUATION.md) for the later Mac biological execution status and [the Colab GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb). The status below is the historical initial execution snapshot; local biological outputs have not been uploaded or independently verified.
+**Validation continuation (2026-12-08):** see [VALIDATION_NEXT_STEPS.md](VALIDATION_NEXT_STEPS.md)
+for the implemented controls, evidence boundaries, and commands for the existing
+frozen cohort. The sections below and [CONTINUATION.md](CONTINUATION.md) retain the
+earlier execution record; they are not a current inventory of the user's local runs.
+The [Colab GPU notebook](Circadian_CYCLOPS_GPU_Continuation.ipynb) includes the
+reconnect working-directory fix; live CUDA validation remains separate.
 
-**Current scientific status (2026-12-03): paired TCGA-BRCA and printed-statistic
+**Historical scientific status (2026-12-03): paired TCGA-BRCA and printed-statistic
 checks executed; the actual Census biological reproduction remains blocked by
 missing locally available Census data and this execution environment's network
 restrictions.** The new implementation contains a learned circular-bottleneck
