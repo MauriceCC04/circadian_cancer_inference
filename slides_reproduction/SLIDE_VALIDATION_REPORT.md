@@ -16,7 +16,7 @@ Evidence labels:
 | Label | Meaning |
 |---|---|
 | **Executed** | Rerun from committed inputs in this branch. |
-| **Recorded** | Aggregate output of earlier biological runs, committed under `reproduction_results/review_evidence_20261208/`. Not refit here. |
+| **Recorded** | Aggregate output of the biological Mac and HPC runs published on main in commits `5ece1f8` and `2ae5050` (2026-12-08): 30 main fits, 72 regularisation fits and 63 HPC control fits (fitting scope 3, matched panel 8, permutation null 24, donor 22, held-out 6), under `reproduction_results/review_evidence_20261208/`. Summarised here, not refit. |
 | **Transcribed** | Read from the slide images. |
 | **Not done** | Says what would be needed. |
 
