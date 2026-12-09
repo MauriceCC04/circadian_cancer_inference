@@ -39,7 +39,7 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 | 17–19 | KNN minibulk k=50 | Implemented and run | Minibulks overlap, so n=10,000 is not a sample size. The contrast survives gene permutation, so it does not come from clock co-expression |
 | 20–21 | 50-gene panel | **No.** 40 names visible; 38 usable | Expanding the gene set changes results with strong graph × model interaction |
 | 22 | Max-density gradient | **No.** Rank agreement ρ = 0.32–0.52 | Gradient not reproduced. Table disagrees with the slide's own histograms |
-| 23 | Kuiper deviation from uniformity | Malignant ranks first (as printed); values differ | **p-values computed with the wrong formula.** n counts overlapping minibulks. Malignant R ≈ 0.009, so cells do not cluster at a single phase |
+| 23 | Kuiper deviation from uniformity | Malignant ranks first (as printed). V values match within ~10–30% only after tuning the uniformity weight to 0.15; R never matches | **p-values computed with the wrong formula.** n counts overlapping minibulks. Malignant R ≈ 0.009, so cells do not cluster at a single phase |
 | 24–25 | Expression along phase; gene peaks | Implemented; human windows not compared numerically | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude |
 | 26 | Summary claims | n/a | None of the three conclusions is supported as stated. The listed validation steps are future work |
 
@@ -223,7 +223,17 @@ These are one seed and one weight. The "improvement" after expansion depends on 
 
 **Reproduction:**
 - **Recorded:** malignant has the largest V in our fits, which agrees with the printed ranking (Spearman ρ with printed V = 0.53–0.58 over 10 populations).
-- **Not matching:** the absolute values differ. Malignant V is 0.14–0.44 here against 0.096 printed. The level is set by the uniformity weight, since our weight-1 fits give 0.02–0.07.
+- **Not matching at our default weight (0.1):** malignant V is 0.14–0.44 here against 0.096 printed.
+- **Uniformity-weight sweep (executed 2026-12-09, HPC, 144 fits, `validation_summary/outputs/uniformity_weight_calibration.tsv`):**
+  - V depends strongly on the undocumented weight. Malignant core single-cell V falls from 0.143 at weight 0.1 to 0.043 at weight 1.0.
+  - The pre-registered rule selects **weight 0.15** for both core stages and **0.2** for expanded minibulk. At 0.15, core single-cell gives malignant 0.086 and pooled normal 0.051 (printed 0.096 and 0.047). Core minibulk gives 0.093 and 0.062.
+  - So a single setting near 0.15 brings both printed values within about 10–30%. That is consistent with the slides having used a weight somewhat above our default. It is chosen to match, so it is not evidence for the biological claim.
+  - **R is not reproduced at any weight.** At the calibrated weight, malignant R is 0.09–0.14 against 0.0086 printed. R only reaches about 0.01 at weight 1.0, where V is too low (0.04–0.07). Some other unreported setting (temperature, scaling, cohort) must also differ.
+  - **The cancer–normal gap is a tuning outcome.** The malignant-minus-normal V gap is 0.075 at weight 0.1, 0.03–0.035 at the calibrated weight and 0.02 at weight 1.0 (core stages). The printed gap is 0.049. Malignant stays above pooled normal at every weight and stage, but the HPC gene-permutation null shows that this ordering survives destroying gene–gene co-expression.
+  - **The loss imposes uniformity.** R falls towards zero in both populations as the weight rises. The distribution that slides 10 and 22–23 read as a functional clock is therefore partly set by the regulariser.
+  - Expanded minibulk is unstable across seeds near the calibrated range: malignant V is 0.20–0.33 at weight 0.15.
+  - Maximum histogram density barely tracks the weight. Malignant core-minibulk density stays at 0.48–0.55 from weight 0.1 to 1.0, while V halves. Slide 22's metric and slide 23's metric therefore do not measure the same thing.
+  - Engine note: the sweep ran on the HPC GPU backend (`gpu_gate.json` passed; `model.py`, `aggregation.py` and `pipeline.py` hashes differ from `main` because of the backend wrapper). Weight-0.1 seed-20261203 values equal the earlier HPC observed values (malignant core-minibulk V 0.1668).
 
 **Wrong in slides (executed, `reproduction_specification/SLIDE23_FORMULA_CHECK.md`):**
 1. **P-values use the wrong tail formula.**
@@ -313,7 +323,13 @@ subset of dataset × disease × assay × suspension × primary strata for each c
   removed by the UMI filter, which confirms the freeze. Numerical agreement with slides 13–23 is therefore limited to rankings
   and qualitative patterns, unless the authors provide their cell list.
 
-### 2. Calibrate the uniformity weight (slides 12, 22–23). HPC, current cohort now
+### 2. Calibrate the uniformity weight (slides 12, 22–23). **Sweep done 2026-12-09**
+
+**Result:** the rule selects weight **0.15** (core single-cell and core minibulk) and **0.2** (expanded minibulk).
+Results are in the slide 23 section and `validation_summary/outputs/uniformity_weight_calibration.tsv`
+(`python validation_summary/uniformity_weight_calibration.py`). Outputs: `reproduction_results/sweep_20261209/`.
+**Still to run:** the 10-population pipeline at the calibrated weights (the "Then" item below). The original commands follow for the record.
+
 
 From `~/buffa_hpc` after `git pull` of this branch into the package directory (copy `buffa_gpu_hpc/run_sweep.slurm`):
 
