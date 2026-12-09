@@ -1,0 +1,53 @@
+{
+  "assay_policy": {
+    "allowed_prefixes": [
+      "10x 3'",
+      "10x 5'"
+    ],
+    "kind": "explicit_umi_label_families",
+    "reason": "Raw count / whole-transcriptome raw_sum normalization is restricted to these documented UMI assay families. Full-length read assays require length-aware preprocessing and a separately declared sensitivity analysis."
+  },
+  "cell_type_to_population": {
+    "basal cell": "basal",
+    "basal-myoepithelial cell of mammary gland": "basal_myoepithelial",
+    "lactocyte": "lactocyte",
+    "luminal adaptive secretory precursor cell of mammary gland": "luminal_secretory",
+    "luminal epithelial cell of mammary gland": "luminal_epithelial",
+    "luminal hormone-sensing cell of mammary gland": "luminal_hormone_sensing",
+    "malignant cell": "malignant",
+    "mammary gland epithelial cell": "mammary_epithelial",
+    "progenitor cell of mammary luminal epithelium": "luminal_progenitor"
+  },
+  "census_version": "2025-11-08",
+  "count_matching_or_subsampling": false,
+  "donor_identity_scope": "collection_id_and_reported_donor_id",
+  "healthy_disease_labels": [
+    "normal"
+  ],
+  "malignant_label": "malignant cell",
+  "measurement": "RNA",
+  "modality": "census_data",
+  "normal_disease_policy": "exact_token_set_only",
+  "organism": "homo_sapiens",
+  "original_cohort_recovered": false,
+  "pool_definition": "epithelial_all is the union of included healthy-normal cells in the eight nonmalignant labels; do not duplicate observations",
+  "primary_data_only": true,
+  "reconstruction_status": "approximate_reconstruction_prespecified_before_expression_fitting",
+  "sample_identity_policy": "unknown_unless_verified_external_crosswalk",
+  "specification_version": 1,
+  "tissue_filter_fields": [
+    "tissue_general",
+    "tissue"
+  ],
+  "tissue_labels": [
+    "breast",
+    "mammary gland"
+  ],
+  "unresolved_original_information": [
+    "Original Census release and observation membership",
+    "Original disease, assay, tissue and primary-data inclusion rules",
+    "Donor and sample identity reconciliation across source datasets",
+    "Ontology descendants or other original cell-type labels",
+    "Original preprocessing and zero-panel-cell filtering"
+  ]
+}

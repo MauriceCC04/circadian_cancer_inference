@@ -1,0 +1,8 @@
+{
+  "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+  "current_job": "donor/donor_refit_20",
+  "status": "completed",
+  "fits_executed_this_invocation": 22,
+  "fits_resumed_this_invocation": 0,
+  "updated_utc": "2026-12-08T21:34:12.243037+00:00"
+}

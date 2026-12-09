@@ -1,0 +1,506 @@
+[
+  {
+    "path": "hpc/donor/donor/donor_refit_-1/fit_checkpoint.json",
+    "original_manifest_sha256": "4f83c9a43c90e2ac2800652104a892dbcba43a4423e60771fdcb716357a1a1ef",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "11b90e823cac3da9282824e6758762925af5d3c79caae7a935ce426247215b67",
+    "completed_utc": "2026-12-08T21:29:40.022719+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_0/fit_checkpoint.json",
+    "original_manifest_sha256": "b8e3288d7514a83daa2e6e143fe902ce8f106b89ee2e1e7a60bbd68ca1429b98",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "fbd693d33efcff3e546c50ebdf4c84624a01b483c6903d7f3d2787716593b3de",
+    "completed_utc": "2026-12-08T21:29:59.043013+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_1/fit_checkpoint.json",
+    "original_manifest_sha256": "14b8546756fc33040d4268319d0547ffb119476f70190330b61094a80e97c24c",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "2e539f85036b653e237d38533ae297d8115ae49d0d773f1857c861433d439990",
+    "completed_utc": "2026-12-08T21:30:11.377144+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_10/fit_checkpoint.json",
+    "original_manifest_sha256": "948ea797b89fc8d452f0759ceb3a3f461389a0006cd9072305e6b1049c5663a6",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "0312efb67836fe21c28bb1e6a42af802e5a63534186fffd118495a349f1bcbf1",
+    "completed_utc": "2026-12-08T21:32:06.864650+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_11/fit_checkpoint.json",
+    "original_manifest_sha256": "f3cdae4d2b90e2a3823042fc277b05ee974c4ce78d8b6074e4ee77c67ed954a5",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "1cfd040e1f15f0248b4747f589a0abd72053ab1b22fe2edfd731a5b85e7afa4c",
+    "completed_utc": "2026-12-08T21:32:19.024432+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_12/fit_checkpoint.json",
+    "original_manifest_sha256": "416947ee3c7dcb455990763185a20975a50ecd1cb30535da2811f58d0dd2e67f",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "08ec5538d35c046ee98227b1e7f8fac1f6c2b4957a0cb5d8f76e8f7d39787861",
+    "completed_utc": "2026-12-08T21:32:31.832882+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_13/fit_checkpoint.json",
+    "original_manifest_sha256": "253bcdd30dee9de421b5e698ebb7628121ab2d256c63ab74e0468b8a93314f9c",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "e7f025e3a043fb0efe9fa6aa9df63a045304e040d65c0b64d0e5891bb9f1537a",
+    "completed_utc": "2026-12-08T21:32:44.036087+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_14/fit_checkpoint.json",
+    "original_manifest_sha256": "7fe1999f764f583e3a9e9e52498bcdb474be8b9f6dc44e4c61039265cf2cbc8a",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "8b0cfe46d7c4b11b62a6bf43aee4f706250eaadbde7e8bf003f715fce916a185",
+    "completed_utc": "2026-12-08T21:32:56.233961+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_15/fit_checkpoint.json",
+    "original_manifest_sha256": "063839d1d17f91c79d550efcf96704ac5f629f7f098990046e18e5dce787ee17",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "3599fca933de59d16db50bef08aae94d63ffb08c9692898171818ae993dde54e",
+    "completed_utc": "2026-12-08T21:33:08.298472+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_16/fit_checkpoint.json",
+    "original_manifest_sha256": "7d0c36731ca7a81f47158940d6d52c26e2c4f16a53b504159e45c69c206a7279",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "28cd745386ec685dcf5e76ec7114317defd071eeff956f210a87e915e59ec443",
+    "completed_utc": "2026-12-08T21:33:20.678614+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_17/fit_checkpoint.json",
+    "original_manifest_sha256": "b9070241433f765059380facb9341563193e980efeacc210e002a937261ffecb",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "6b349f3c9c7e1d0f764f145ecdb7cc3b41682b4f3e22c0b4b74410fc9a83089a",
+    "completed_utc": "2026-12-08T21:33:33.633185+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_18/fit_checkpoint.json",
+    "original_manifest_sha256": "d88ca27421fb5b8e527de496576a57c3b2e4e98c0d9f307783946dbf2945a5a6",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "56959557249b55e3db58d2b7b22385c4f42efcce38bae16418761a5667216f1a",
+    "completed_utc": "2026-12-08T21:33:45.917905+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_19/fit_checkpoint.json",
+    "original_manifest_sha256": "9cfd3ca68dba76e272755020e68b43ceb42bcbe71e98fd4e96b0b7c7515281e3",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "7fd352e9119cef622694aef7c48191d24a6179bc22f93a560a39174aa8ea8bd3",
+    "completed_utc": "2026-12-08T21:33:58.863652+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_2/fit_checkpoint.json",
+    "original_manifest_sha256": "5d4b32814676a6ded9c7cf2012238cab62dfe5d5f747360067391d3ffe54e8ce",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "7fafb48f0340334450fb57ad5ecce979ab6790a102069e90ca16314e673a7a93",
+    "completed_utc": "2026-12-08T21:30:24.418376+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_20/fit_checkpoint.json",
+    "original_manifest_sha256": "62bfca0cf155ad3d6f5206385b2086e7dc45a625431a7cb0bea7fc0dd412f465",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "4b07ba7f78694478b53d8f5127f04513c452364f17d450372243bd8552d8fcf0",
+    "completed_utc": "2026-12-08T21:34:12.227719+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_3/fit_checkpoint.json",
+    "original_manifest_sha256": "4752df16a959d59e8da2faa9dcad710fab49e53f13e4687190ae8110751c7b3e",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "cc496323c4693f6fdb8012e9a5626c3960ae156f8c5e914393efe48835d2d38e",
+    "completed_utc": "2026-12-08T21:30:37.623712+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_4/fit_checkpoint.json",
+    "original_manifest_sha256": "2d32426c245b3ee86a3542ff72e528352be63203e6dd19f2dfdb3b341b6ceb80",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "62ee283b190ba6005c0e2ec9ddc88385425e0ccf8c6f71376a1c0e47dea83fe7",
+    "completed_utc": "2026-12-08T21:30:51.266315+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_5/fit_checkpoint.json",
+    "original_manifest_sha256": "f67fb7446476b85ce20db8884ce1b11d886a2ee0713010e4b4d08b416bb2bbcb",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "736a4efb32dfe807cf60fade3c2be3f1c9e96179031d4b6c1afce00c3ce3d6f9",
+    "completed_utc": "2026-12-08T21:31:03.070764+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_6/fit_checkpoint.json",
+    "original_manifest_sha256": "fa248f5d843d704adc5854aaab2bddbb2c733f320e678cba03ab5d8d11d29cd1",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "cf233addff217ba0f7395b830c488e3f10c56f2230ca070370c7421e9c5aa3e5",
+    "completed_utc": "2026-12-08T21:31:15.908429+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_7/fit_checkpoint.json",
+    "original_manifest_sha256": "80ab32c6410501c87b8c3e009c8ea7a7ff9c7d46185ae58a580ab97c2c8f4b18",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "729d3f4984e06b93a129bab918722b7740cbb188f581cd7cc7381ea76d4f3bb7",
+    "completed_utc": "2026-12-08T21:31:28.542314+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_8/fit_checkpoint.json",
+    "original_manifest_sha256": "b1af3f9924712e80849a16ad3b09cbf3e6f3b6b196ff24ec4766cd089e27fcae",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "e080940a4765da394b387a785afb94be27f51291b4a8d9d71dd60fd843ff3d65",
+    "completed_utc": "2026-12-08T21:31:42.294458+00:00"
+  },
+  {
+    "path": "hpc/donor/donor/donor_refit_9/fit_checkpoint.json",
+    "original_manifest_sha256": "99b956666c2f515f158d24396c423ba15e1c6a084cf7e1099047b16cead117c9",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "63674fbf88419a33ad834fadcb533f5161a1164ffa6d36d3d45af7e6de861d5e",
+    "completed_utc": "2026-12-08T21:31:53.871777+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_0_donors_0/fit_checkpoint.json",
+    "original_manifest_sha256": "038d2d74d12b78b384552307859063165630975b569b5b5ba51fbae965f8df40",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "ba7655b1dfec960cf83a3ae520c0df8441a0abae42b8ad9cbb6164ef14ddaf43",
+    "completed_utc": "2026-12-08T22:29:20.685915+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_0_donors_1/fit_checkpoint.json",
+    "original_manifest_sha256": "c6fd18a64f967204b4a14c5584898698dc68b0edbb0ace59e50915ee6893be64",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "9e99002f7d38e4d2c7030932d155c084e808bf04165cc4575cab11a2c2f9a4c8",
+    "completed_utc": "2026-12-08T22:29:57.225595+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_0_donors_2/fit_checkpoint.json",
+    "original_manifest_sha256": "c9636650fdea9f6337330f691efd6d605b1a2abc54605bbe91505d8b02278d41",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "73a69126fa3b1f37188af84b375bf20ee649169bf9df7fe58a6030f692ce4693",
+    "completed_utc": "2026-12-08T22:30:33.929322+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_1_donors_0/fit_checkpoint.json",
+    "original_manifest_sha256": "64256a667138ecf83da6030eb6848fac44d335b346ffd8294cac4a17fcfcb691",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "eab6ac45c08a5ca5610cb1604aa9c406bde371b4a8a56c03dbdfb3a2bf7658ab",
+    "completed_utc": "2026-12-08T22:31:10.706049+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_1_donors_1/fit_checkpoint.json",
+    "original_manifest_sha256": "556509f5076308123d6fe47db42f12a7b9784c76871ceae9516853078f456cd5",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "86822eb5139c75644308a365bb2d8b25ff8fd08379e29f051ca6fd93af3ffd89",
+    "completed_utc": "2026-12-08T22:31:47.562009+00:00"
+  },
+  {
+    "path": "hpc/heldout/heldout/genes_1_donors_2/fit_checkpoint.json",
+    "original_manifest_sha256": "f5bd14e2c821b39f6de19499c5b41da481f8b32ac7c5efb1064170a0ef87d300",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "2ecc6f857dc5d2fe96c1c91f30091b604e001b2a6e8732ef1f0605e9197dd779",
+    "completed_utc": "2026-12-08T22:32:24.485473+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/core_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "03656f2b6f7162f634892ff39626f39715da8c4b43b44bc597d04b635de034a9",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "86f3d2fc9c3eb1f48436de8553677b0d05b8fbdf7c3c0f4ee6b3075378d15e98",
+    "completed_utc": "2026-12-08T21:29:30.570004+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/core_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "82527ab9dadbf801e182caecc47d68f0f85d59f8741038001c8d42c483fdf215",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "17308b0a204bf83761b7f76ca1b1b689ce071a84144048fb4c3f716ac1e9600e",
+    "completed_utc": "2026-12-08T21:29:07.302374+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/core_single_cell/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "e757b6b87d7f15d50816d1cd3e46ec77aad6df4966f214849f660a65cec27686",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "d01be39058a35c4d8b37820ba8820f5f2892f6a3b37b802a0fd22ddbe0679aab",
+    "completed_utc": "2026-12-08T21:28:45.610599+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/core_single_cell/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "a9a352f323b9bec47e2cef57605f641113c817930906dfa59e3d3762878efcf1",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "e905a5d56d7414ecbdfb7f751ee14267c3b0b985e79fcb66c04bfc5253ad52bc",
+    "completed_utc": "2026-12-08T21:15:24.531370+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/expanded_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "a965f5045d12a54efd3e2925c5caaaa1d19f2f12d607bbe3de0fdd147b1e0041",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "c8c3da46b6838abf8f88365e5d4f5e176d60b35bf7b08378ce380b8a961f7052",
+    "completed_utc": "2026-12-08T21:30:12.202342+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_0/expanded_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "f653c64291d55fbd93c3eaa1c5889ece718ad4b78605a8c78662335f859e7d36",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "4966430271e9a323046b0b69cf9397322e3fa07ac18b72f6b35d5a1ba66e77ef",
+    "completed_utc": "2026-12-08T21:29:47.559011+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/core_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "080b7688f25e09fc538ae2e4b42a2bab530e50d1185f34126f6a9eab384742e5",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "816a5b3cc91fe337953e7f2a6a032bdabea96419d39bfe8d13ed7102a2f0bb61",
+    "completed_utc": "2026-12-08T21:48:26.507066+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/core_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "feb57bf2deb69a8583ba363ad482d5f21a380242b1b73fb07b47433e93a513b8",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "4ce12a91e2876d121b09feafabc608f08e55364d4368ba4290e45ecc4b5aef88",
+    "completed_utc": "2026-12-08T21:48:03.232757+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/core_single_cell/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "9209916688dfba33980e44fe3ba64792721ce7ade501ea8384e927bae497a05a",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "e2cfda8b22c591a77892ef575c040bc62f837150d29dbc3e0baf470ea6d63e95",
+    "completed_utc": "2026-12-08T21:47:41.362845+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/core_single_cell/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "b05243c3613213e7a6c099d0b2ab64884893115cbbebc5a87375927a9a4f4a09",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "8c65479cd5fd744832673b2c549ca1172b4eafc814429edf3c63534abea07403",
+    "completed_utc": "2026-12-08T21:34:01.331931+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/expanded_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "a1ac88154340773130c3055f228a9d4e016388411f3a21edf61b35d60d81fc29",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "3e74d1bc2642e5d01e49fa7ec7c69533d24caf2c28b1c71a39c558dee0177961",
+    "completed_utc": "2026-12-08T21:49:07.142466+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_1/expanded_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "5ae44c45f109a7e658b83d23ad53abab15c52048f92b4e6881bcc5a82c4b592e",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "fcd6e74ff654951e00c3c7880dad5c65ec6f594d6627e51a45a3a9048faf5c8a",
+    "completed_utc": "2026-12-08T21:48:42.728201+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/core_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "d5426ace8b9e22d9bfda78cf604f67acffb914879610ec2b5e349b6268b600e2",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "64661fd0f97168649f71423718dbfee54af07e0c6c4e2ef456d9908ef13a7c04",
+    "completed_utc": "2026-12-08T22:07:19.150339+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/core_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "1cebfb7ddbea677ae46d36f5843d7640911c7e98001d97ec35ed516f193d1675",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "670c5c98bebe5c297ec4a9fc0b33c182119a0239e3429f490adcdc32aa1d2dba",
+    "completed_utc": "2026-12-08T22:06:55.984191+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/core_single_cell/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "c4837ff2bf072833a8bb53c2673d653bedd8e8bd77bcc1bf13f935d8f7c0d3a1",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "5ab8bca782c86d13fc0495cbd639a7b1472d446c9142dc8fbb132edc202b3835",
+    "completed_utc": "2026-12-08T22:06:34.417710+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/core_single_cell/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "705a237e8ce4091757c9466bd7ce04a56fd22b99a49dd46ae88f5d194b664b34",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "d2bebce9808269b30e5a554383597d6720bafd0c6297aa08a5c1fe5f49a4610d",
+    "completed_utc": "2026-12-08T21:52:55.944484+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/expanded_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "5a6dd24336f99bfeac7a7596d66c40b7756851f157d08ffce3dbdd487bff5c88",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "9530cdaa22ecada84299b615e6b3040b9ee9680a7bb55c6aefd072d63f839186",
+    "completed_utc": "2026-12-08T22:08:00.438385+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_2/expanded_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "3705f9664901cca931f4c5673d5cf0f1175726f1de5e9a49541ae3b9892dad0e",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "80146a6402574e97c00649c0a9a94dce72702e1addfe9f4ab542e0090321ade9",
+    "completed_utc": "2026-12-08T22:07:35.654650+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/core_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "eca0d7949dd2d1f61c3280908a33599d8bf23367313b3360ee67c8de8fc074ab",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "cfc753380c38824b2d502d232c20d99e03c47892be03ed2700036f4a26bfd5ca",
+    "completed_utc": "2026-12-08T22:26:07.948232+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/core_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "4f8dc50f30e138ab09ecce98c803c552566bc56ded5f2f6355cff280ac5e2427",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "ae1cbc0d466260f45ed71217b980c10443a44f9f4c0642a85b6f8a02f0f2dcde",
+    "completed_utc": "2026-12-08T22:25:44.687548+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/core_single_cell/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "b84692ad5c199757b083472ba57249959343d00cab2d0280a210d1a0d6d2a29a",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "1b567a0d823c20fa1e775691186ceff78e2edb823b42f65a5e204f8dff13ed7c",
+    "completed_utc": "2026-12-08T22:25:22.961527+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/core_single_cell/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "ff57dfc4905fda37e0a6d0ec1ea2e1bdd9768b003c7370ea567153d525b4d4ef",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "a3197fa48d23757d8aa15837cbf7e7ef3e6df131fd5789d481f9cd71c49d19ff",
+    "completed_utc": "2026-12-08T22:11:49.676829+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/expanded_minibulk/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "a681dbb7025c6525d8428e43c2c91fb6f1541b931f78922ffbb2e2f6396d0186",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "1d51b52554e71b906677271a4911afe51b34a36110eb5845d1b142b37d23f610",
+    "completed_utc": "2026-12-08T22:26:49.627864+00:00"
+  },
+  {
+    "path": "hpc/null/null/null_3/expanded_minibulk/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "8ac67ef3e9a6319f6105d5d85857e369c51040935c190dc802eae09901406d63",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "a5fac1874a95ae1a17b2fb1b363fb71a7c826ae57ee9807bd0a3d6422b84b27a",
+    "completed_utc": "2026-12-08T22:26:24.187743+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_core_model_core/fit_checkpoint.json",
+    "original_manifest_sha256": "c5bb18fa41bb474d8b5dd45fbbdcb2040526dcc3184c5f9bcbde297a7a00d7f7",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "907d9ab0b89d4a07a99d7ac4a0b2331a4ecd75597ad9697f12e9eae727329e1b",
+    "completed_utc": "2026-12-08T21:06:27.657525+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_core_model_expanded/fit_checkpoint.json",
+    "original_manifest_sha256": "871be12f23144b596d4d4c533208195fc10dc0d5dc89a8f7a2a24ce023dec4e6",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "45ead7c1bb016540d1b7c90f0e35972a5e2da9d81b59cc1c3fde502816eb3787",
+    "completed_utc": "2026-12-08T21:06:38.348727+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_expanded_model_core/fit_checkpoint.json",
+    "original_manifest_sha256": "98cd0847f05f8360fc16fe211e23c9863f63ff72c6660ca1de344f35dc771a47",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "97bdec3e6ee7421e5ea1f45aa61c46972b444371c0982e4409b6ee14de7b246f",
+    "completed_utc": "2026-12-08T21:06:49.104468+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_expanded_model_expanded/fit_checkpoint.json",
+    "original_manifest_sha256": "0c71988cb3b5ba7cdd662eb81b59ed2879dd31b6794f60e50874afbb765dbb92",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "ef29ae40f54478ac0a61e1c1b1d5213789e005d81cb0cefb2c695e59406a23db",
+    "completed_utc": "2026-12-08T21:06:59.641616+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/malignant/seed_20261203_weight_0.10000000000000001/graph_core_model_core/fit_checkpoint.json",
+    "original_manifest_sha256": "a1d18d66df043f8e3f036dd8ba6e56994c43176bce9cdb1c00a8d88d1e2e26f0",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "d0b33f1feabe4bd8093b4a238136997d6cfea970b1d05e423c19236c4150264e",
+    "completed_utc": "2026-12-08T21:04:26.415599+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/malignant/seed_20261203_weight_0.10000000000000001/graph_core_model_expanded/fit_checkpoint.json",
+    "original_manifest_sha256": "24d7dc64058b22ffdb644e9a3f4066dd7a4ca837238b8b6ab6d54ede93c96719",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "01b7e4adf4944224e29c38640c5c94443495d62bb3c122487d3d2a0ba40b83ee",
+    "completed_utc": "2026-12-08T21:04:37.218842+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/malignant/seed_20261203_weight_0.10000000000000001/graph_expanded_model_core/fit_checkpoint.json",
+    "original_manifest_sha256": "9d0907a82c713b93f764e97965a5e1e6324fd0827592ea230beb47ba221c0386",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "d8110961122a1eb3169790e7665acb778a02a5504009d26ae8056b0aeefccc1d",
+    "completed_utc": "2026-12-08T21:04:47.874296+00:00"
+  },
+  {
+    "path": "hpc/panel/fits/malignant/seed_20261203_weight_0.10000000000000001/graph_expanded_model_expanded/fit_checkpoint.json",
+    "original_manifest_sha256": "00b259b69a487345df00c637a0ae83f14f17b85486e9a4dc68e62167409b46e3",
+    "status": "completed",
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "fit_identity_sha256": "fce891ccf619ff8c79a4c0954152d614d3ed4f36cc5560ecceda03059bbaf884",
+    "completed_utc": "2026-12-08T21:04:58.526250+00:00"
+  },
+  {
+    "path": "hpc/scope/fitting_scope/common/fit_checkpoint.json",
+    "original_manifest_sha256": "b811d61dd905f9363ef25b05e2273fea25fa01c3d07f38c4eb2aa1a97c737f78",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "a88da3d39a2a8325750849c643d868684c684e0483aeb5ceed77ece8651469a7",
+    "completed_utc": "2026-12-08T21:02:23.597611+00:00"
+  },
+  {
+    "path": "hpc/scope/fitting_scope/separate/epithelial_all/fit_checkpoint.json",
+    "original_manifest_sha256": "fcd4e064e62062ba5e258968171b6e3de2ca1d1d22ba9d659ccaa00385c42e6c",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "a7c7ed9977c217da5327d464d9ec10c00fdd55eb17673aac60a3494ed6380cd8",
+    "completed_utc": "2026-12-08T21:02:04.471434+00:00"
+  },
+  {
+    "path": "hpc/scope/fitting_scope/separate/malignant/fit_checkpoint.json",
+    "original_manifest_sha256": "02dc109592d7edde52302378f3bada049cc98b625f1af14da9c71a03596f4fc8",
+    "status": "completed",
+    "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+    "fit_identity_sha256": "841fe312124d9f7ec0799a469a1c957b2be33a8b551f97c24da0d805b62c9dfd",
+    "completed_utc": "2026-12-08T21:01:53.393673+00:00"
+  }
+]

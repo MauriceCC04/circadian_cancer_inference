@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-03T09:40:11.038675+00:00",
+  "analysis_configuration_sha256": "69ba21b26bb8b0f388a4fe86f6a11f7e073f56950bffeee71e3b71552e816ca5",
+  "status": "blocked_before_model_fitting",
+  "evidence_kind": "no_biological_execution",
+  "completed": [],
+  "failed": [],
+  "original_cohort_recovered": false,
+  "original_50_gene_panel_recovered": false,
+  "code_fingerprint": {
+    "model.py": "923e23143b06f6e8ca1031fa0ab2602f37527042f90bb26c054f0f3bc990f056",
+    "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+    "cohort.py": "2fb576fb9abab0e1e2197164968eca0085a70de611491f2e74f954e36566bfae",
+    "aggregation.py": "da0681aebbfce926b8668109189b2363c9afe83e224cc43afeca70e6b47c7fd3",
+    "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+    "pipeline.py": "6fb97d3b983969372e1142179d9d808e5f6373343857cc1d132017e2ef7f72f8"
+  },
+  "resume_requested": true,
+  "previous_run_status": null,
+  "requested_stages": [
+    "core_single_cell",
+    "core_minibulk",
+    "expanded_minibulk"
+  ],
+  "requested_populations": [
+    "malignant",
+    "basal",
+    "basal_myoepithelial",
+    "lactocyte",
+    "luminal_secretory",
+    "luminal_epithelial",
+    "luminal_hormone_sensing",
+    "mammary_epithelial",
+    "luminal_progenitor",
+    "epithelial_all"
+  ],
+  "error": "CohortError: Expression has not been exported; metadata alone cannot support model fitting"
+}

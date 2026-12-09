@@ -1,0 +1,27 @@
+variable	value	comparison_group	cells	donor_labels
+assay	10x 3' v2	malignant	219739	43
+assay	10x 3' v3	malignant	114383	30
+assay	10x 5' transcription profiling	malignant	63536	41
+assay	10x 5' v2	malignant	3829	13
+assay	10x 3' transcription profiling	normal	6711	3
+assay	10x 3' v2	normal	287731	93
+assay	10x 3' v3	normal	734696	210
+suspension_type	cell	malignant	375802	123
+suspension_type	nucleus	malignant	25685	3
+suspension_type	cell	normal	963969	295
+suspension_type	nucleus	normal	65169	23
+tissue	breast	malignant	401487	126
+tissue	breast	normal	979015	292
+tissue	mammary gland	normal	18839	2
+tissue	upper outer quadrant of breast	normal	31284	7
+tissue_type	tissue	malignant	401487	126
+tissue_type	tissue	normal	1029138	301
+disease	HER2 positive breast carcinoma	malignant	3108	4
+disease	breast cancer	malignant	317718	69
+disease	breast mucinous carcinoma	malignant	270	1
+disease	estrogen-receptor positive breast cancer	malignant	27927	19
+disease	invasive ductal breast carcinoma	malignant	16202	13
+disease	invasive lobular breast carcinoma	malignant	1551	1
+disease	invasive tubular breast carcinoma || invasive lobular breast carcinoma	malignant	2210	1
+disease	triple-negative breast carcinoma	malignant	32501	18
+disease	normal	normal	1029138	301

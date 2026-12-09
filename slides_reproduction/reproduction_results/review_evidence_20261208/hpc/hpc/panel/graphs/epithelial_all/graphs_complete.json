@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "population": "epithelial_all"
+  },
+  "output_sha256": {
+    "core/anchors.tsv.gz": "ff6ae63576ffd5d55f4f3893315b4c174c248e23c144ecba0f3f7b17adc7fb12",
+    "core/expression.npz": "899af5f5686d94effe983182472bf888c7d08c464d114953ca6af0d63c816e70",
+    "core/graph_specification.json": "1d4fd67b8350f6b1e2ad1788d29fde5a0e0b7fe664be6b98493a8254979b6870",
+    "core/neighborhood_diagnostics.json": "546b6c80748b4af51d6cd3599ae659a4370dde989e37567e71e23e92788863e7",
+    "core/neighborhoods.npz": "7515513198032440c68491aa612ccc0ec0ea9d083fb0bf164666707fa040cdb5",
+    "core/reference_cells.tsv.gz": "b8d37a639ff23528b896c491016e23a120071acda9073380716533fe05cc1e51",
+    "eligibility.tsv.gz": "b21594bf44b32ec4c17c755f19e93ae30320479dd87b093a0b9304075ed86cae",
+    "eligibility_summary.json": "e1d433aea7ed7f0309047f651b9be2e46cd20da5aa218a04594886c7e62c4d83",
+    "expanded/anchors.tsv.gz": "5916aba8324a9045fb623e12a685853d3c296530688b5534b44671d497ac3e1f",
+    "expanded/expression.npz": "99d4a4f9e3e805beb1b58769dead32f3e01369738a8e4e61252214889679be8b",
+    "expanded/graph_specification.json": "225623b143248dd53c77203a3b849ed0584fdf747f7ac29ffae51e8c171a5ce5",
+    "expanded/neighborhood_diagnostics.json": "bfe81b1410c15e2e339c8c2cd4bfd305cdebc14bc0c78e4b721db55fb4375bd4",
+    "expanded/neighborhoods.npz": "c5119f8e999adb0f5fd507eb8dd34564993010222ee71e0847ba84054ca615e8",
+    "expanded/reference_cells.tsv.gz": "1d9fa031dab756fe61f39fa7937e578ea91642dd9bfb347cafad4dc8f75c1417"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "biological_common_eligible_controls_executed",
+  "analysis_role": "independent_validation",
+  "slide_claims": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "evidence_kind": "biological",
+  "quick": false,
+  "started_at": "2026-12-08T21:03:49.938555+00:00",
+  "completed_arms": [
+    "fits/malignant/seed_20261203_weight_0.10000000000000001/graph_core_model_core",
+    "fits/malignant/seed_20261203_weight_0.10000000000000001/graph_core_model_expanded",
+    "fits/malignant/seed_20261203_weight_0.10000000000000001/graph_expanded_model_core",
+    "fits/malignant/seed_20261203_weight_0.10000000000000001/graph_expanded_model_expanded",
+    "fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_core_model_core",
+    "fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_core_model_expanded",
+    "fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_expanded_model_core",
+    "fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_expanded_model_expanded"
+  ],
+  "availability": {
+    "feature_availability_mode": "common_measured_feature_intersection",
+    "unavailable_features": [
+      "ARNTL",
+      "CIART",
+      "NOCT"
+    ],
+    "unavailable_window_genes": []
+  },
+  "interpretation": "Descriptive common-eligible factorial sensitivity; graph/model effects are conditional on this cohort and setting, not biological causal effects. Phase agreement after rotation/reflection is not clock-time accuracy. Fixed-origin histogram maxima depend on arbitrary rotation; prioritize Kuiper V and resultant length.",
+  "graph_k_unchanged": 50,
+  "planned_fit_count": 8,
+  "prior_arms_awaiting_verification": [],
+  "prior_graphs_awaiting_verification": [],
+  "diagnostic_tables_preserved_pending_verification": false,
+  "updated_at": "2026-12-08T21:06:59.791968+00:00"
+}

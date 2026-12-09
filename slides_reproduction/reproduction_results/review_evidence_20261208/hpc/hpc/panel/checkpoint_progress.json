@@ -1,0 +1,8 @@
+{
+  "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+  "current_job": "fits/epithelial_all/seed_20261203_weight_0.10000000000000001/graph_expanded_model_expanded",
+  "status": "completed",
+  "fits_executed_this_invocation": 8,
+  "fits_resumed_this_invocation": 0,
+  "updated_utc": "2026-12-08T21:06:59.651333+00:00"
+}

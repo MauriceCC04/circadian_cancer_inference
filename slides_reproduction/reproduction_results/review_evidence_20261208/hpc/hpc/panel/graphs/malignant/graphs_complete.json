@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "run_identity_sha256": "a93cd6bf55eca177000a0d9ba7a275b1d033e7ceb7c555a719b80e44a5f8101b",
+    "population": "malignant"
+  },
+  "output_sha256": {
+    "core/anchors.tsv.gz": "73b8c63c80fa9e1ff42e66c91b45339063197c52e1b1e0ed6e6b5ada6f213ac6",
+    "core/expression.npz": "9f7fdebec0e94eac7950e6286a96460c2ee80500162260be7b0e7f5ac7c45753",
+    "core/graph_specification.json": "c3208e3ee17866274df89bab2f319c068953d2a31c16d90f9cb0f3279fb0c7b3",
+    "core/neighborhood_diagnostics.json": "e8bdaa377aabf7e15bc06ec24af2efb08287e618d48f256e5d3b6d51d4c8980b",
+    "core/neighborhoods.npz": "3b183eeabc18b9d3f81d229dafaf5ed891c6a40e562fc1346ea39c235dc72a7a",
+    "core/reference_cells.tsv.gz": "5c216122de10c70674a871ed58a8bd048883b600899658e68264c6b1435943e3",
+    "eligibility.tsv.gz": "0afcf50b699e2c41d0571453153640073412b84fb9f0e4b648debb0ad10fb293",
+    "eligibility_summary.json": "eb321b9ba2895b595152bc0ed2f79d028246c1f74427b3f598a5f5a58140f341",
+    "expanded/anchors.tsv.gz": "88419bb52b6e8f9bd9ed72a55d2a4431c95c54b99d4dcc8e05cd647e69494a74",
+    "expanded/expression.npz": "71386b9d5be58c705378b2ff5d898a4daaa895de01466215d3e85c1960102630",
+    "expanded/graph_specification.json": "07c7d9e538b8ab2a219dea1157b2d7c3553f6b8269f1f25bfe086f14fa6775a7",
+    "expanded/neighborhood_diagnostics.json": "ac1507d015cca904316234a03cbe7f80762ab78652a3c15344d8a9b4e5d20327",
+    "expanded/neighborhoods.npz": "3038053e912cad56b00a34734970d0d31a5fef07a6750a4091933048b8049210",
+    "expanded/reference_cells.tsv.gz": "9e4976a71cd7a91b4eef921e1e6ebceb0d7596183e09e9fcf25d6b61d622e83c"
+  }
+}

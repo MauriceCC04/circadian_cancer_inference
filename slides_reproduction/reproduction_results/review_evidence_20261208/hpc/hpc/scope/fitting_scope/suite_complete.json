@@ -1,0 +1,30 @@
+{
+  "run_identity_sha256": "38aeadba49b9592ec5e00beb95bf4f21fe04f27ac3867cd32fc3b5fddd210697",
+  "output_sha256": {
+    "common/fit_checkpoint.json": "b811d61dd905f9363ef25b05e2273fea25fa01c3d07f38c4eb2aa1a97c737f78",
+    "common/fit_identity.json": "2ce39d94dd2feb3bb49ad67eba24a71b7c5ea2d76e0ebf7261a43da68fe35d3b",
+    "common/latent_phase_diagnostics.npz": "a950895b39d6b64b974b6992771d11d34dbc9522366340f960d7d75f0ebe06ed",
+    "common/model.npz": "80e190d898d2bfa7a8f4d929fdc3311447ca4f45b5a5c57de1869db87fe76829",
+    "common/model_diagnostics.json": "c8125c2608311c8f2d1e9923adf7e25607cfc81a3dd9fdc87f1c03c8269fc6ae",
+    "common/phases.npz": "e8557530c6625ee58662cf09240edccd0bf6b93b512e2ee06c0e2461f8646b11",
+    "common/training_losses.tsv": "2ced1028dcd6464daaefba198e8aeb054f6005c0225094d80777057dd7710a44",
+    "fitting_scope_sensitivity.tsv": "86b389f0f5bbc37b225be13a751cf9ea27384e81f4a1b8d4efa480784fa457ca",
+    "separate/epithelial_all/fit_checkpoint.json": "fcd4e064e62062ba5e258968171b6e3de2ca1d1d22ba9d659ccaa00385c42e6c",
+    "separate/epithelial_all/fit_identity.json": "36337e391e4be857ef4461061e47c3a7bb00175fa93d65ee6791a0d6a51c986d",
+    "separate/epithelial_all/graph_diagnostics.json": "d7573eafd4a8151219ebbcdbcb5448d5911f9b69a87c13b096ae0f60614886a4",
+    "separate/epithelial_all/latent_phase_diagnostics.npz": "22048cd45a551b924b6bb8d3e00b07aea790dc9487fff005ea5a4973c6fa6d85",
+    "separate/epithelial_all/model.npz": "10f68d838f16dac6ec29e8b9e3b2fdcf52c8c7b3b886d2338bc8e8badea49a8c",
+    "separate/epithelial_all/model_diagnostics.json": "d23270000a89f83f54450a7c74ca0412ad75450fb48fc39a4df99bb6f0761521",
+    "separate/epithelial_all/phases.npz": "638697a157cd935e0434ae9f58481dc537177b297253e5acc5a1de6f60e40638",
+    "separate/epithelial_all/training_losses.tsv": "46a45eda8982bc9835e6dfa4fe9f8cef2a0bef564cf2ea0ec85d21138b680dee",
+    "separate/malignant/fit_checkpoint.json": "02dc109592d7edde52302378f3bada049cc98b625f1af14da9c71a03596f4fc8",
+    "separate/malignant/fit_identity.json": "6b142b09d93db4a65666f066553ede78ddf3659423d39138096bbb6f4986a1b0",
+    "separate/malignant/graph_diagnostics.json": "f3e58708b1313e6f7aaf0049bfe4f0ac2b4ad4ec6e4df385c659af0c6f66aefa",
+    "separate/malignant/latent_phase_diagnostics.npz": "635f87c46cc631ae9faceb3853aaf3682e7ad86ab80016550f52d493b30ebb32",
+    "separate/malignant/model.npz": "213d2167a8e7f33dc1d8f65c4915ade82590142dd2b8640777801cfcf5a069f6",
+    "separate/malignant/model_diagnostics.json": "b3a34e630405e8413544200c8fb418b09999de7064d87718abfef3d598a7ca6c",
+    "separate/malignant/phases.npz": "04ddd86fc6fa34bcb71403601c5c7d387cac7513935b4fbcbe78c11b6c2213b1",
+    "separate/malignant/training_losses.tsv": "0dacc413ff3b91680741aac8ccba03ee809210a810f34776122695ded14b5967"
+  },
+  "completed_utc": "2026-12-08T21:02:24.132068+00:00"
+}

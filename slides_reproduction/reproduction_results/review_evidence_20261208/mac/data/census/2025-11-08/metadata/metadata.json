@@ -1,0 +1,75 @@
+{
+  "datasets": 16,
+  "evidence_kind": "biological",
+  "files": {
+    "datasets.tsv": "468d8ceea08e6e219ca5cfe0afaa43ab48816f63db5e9f8616a6b2a347c96f2e",
+    "observations.tsv.gz": "cd4416f7cde33a37d5cc77694f29e632859d9715e9ccba1a1e8a96b831de1291",
+    "spec.json": "8164046d3c9648d97d764306b5b8422665250fceb004c6b5b172ebd482e80b6a"
+  },
+  "format_version": 1,
+  "obs_query": "(tissue_general in [\"breast\", \"mammary gland\"] or tissue in [\"breast\", \"mammary gland\"]) and cell_type in [\"malignant cell\", \"basal cell\", \"basal-myoepithelial cell of mammary gland\", \"lactocyte\", \"luminal adaptive secretory precursor cell of mammary gland\", \"luminal epithelial cell of mammary gland\", \"luminal hormone-sensing cell of mammary gland\", \"mammary gland epithelial cell\", \"progenitor cell of mammary luminal epithelium\"] and is_primary_data == True",
+  "observations": 1492802,
+  "original_cohort_recovered": false,
+  "read_details": {
+    "implementation_sha256": "2fb576fb9abab0e1e2197164968eca0085a70de611491f2e74f954e36566bfae",
+    "obs_columns_fetched": [
+      "soma_joinid",
+      "observation_joinid",
+      "dataset_id",
+      "donor_id",
+      "cell_type",
+      "cell_type_ontology_term_id",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_general",
+      "tissue_general_ontology_term_id",
+      "tissue_type",
+      "disease",
+      "disease_ontology_term_id",
+      "assay",
+      "assay_ontology_term_id",
+      "is_primary_data",
+      "suspension_type",
+      "sex",
+      "sex_ontology_term_id",
+      "development_stage",
+      "development_stage_ontology_term_id",
+      "self_reported_ethnicity",
+      "self_reported_ethnicity_ontology_term_id",
+      "raw_sum",
+      "nnz",
+      "n_measured_vars",
+      "raw_mean_nnz",
+      "raw_variance_nnz"
+    ],
+    "optional_columns_unavailable": [],
+    "package_versions": {
+      "anndata": "0.12.19",
+      "cellxgene-census": "1.17.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pyarrow": "26.0.1",
+      "tiledbsoma": "2.3.0"
+    }
+  },
+  "release_build": "2025-11-08",
+  "release_description": {
+    "flags": {
+      "lts": true
+    },
+    "h5ads": {
+      "relative_uri": "/cell-census/2025-11-08/h5ads/",
+      "s3_region": "us-west-2",
+      "uri": "s3://cellxgene-census-public-us-west-2/cell-census/2025-11-08/h5ads/"
+    },
+    "release_build": "2025-11-08",
+    "release_date": null,
+    "soma": {
+      "relative_uri": "/cell-census/2025-11-08/soma/",
+      "s3_region": "us-west-2",
+      "uri": "s3://cellxgene-census-public-us-west-2/cell-census/2025-11-08/soma/"
+    }
+  },
+  "specification_sha256": "c38f2cb4c6221fdf0c552257e679c440fc1fc54917b12efe097f5a405c7ea2d4",
+  "status": "metadata_recovered_not_frozen"
+}

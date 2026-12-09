@@ -1,0 +1,102 @@
+{
+  "assumptions": [
+    "Cell-type malignant annotation defines the malignant group; collection time is unknown",
+    "Only exact healthy disease token-set normal defines healthy normal comparison cells",
+    "UMI assay restriction and exact tissue labels are reconstructed choices, not original methods",
+    "Collection-scoped donor labels may not resolve cross-dataset identity; sample identity unknown",
+    "No cell-count matching, subsampling, ontology-descendant expansion or phase-based selection"
+  ],
+  "cells_with_cross_dataset_donor_ambiguity": 346872,
+  "cells_without_known_donor": 0,
+  "collections": 10,
+  "datasets": 14,
+  "evidence_kind": "biological",
+  "excluded_by_reason": {
+    "assay_outside_declared_umi_families": 33333,
+    "nonmalignant_cell_not_healthy_normal_disease": 28844
+  },
+  "excluded_observations": 62177,
+  "expression_export_complete": false,
+  "files": {
+    "cohort_counts.tsv": "44fca52200e5feac7f6f2dc24aee8bd4979302b760fa13d36cb28ffb9ca0890e",
+    "cohort_spec.json": "8164046d3c9648d97d764306b5b8422665250fceb004c6b5b172ebd482e80b6a",
+    "excluded_observations.tsv.gz": "3f8bbcb13c5fb50e2ea057b1e3564e27322f6dc9db0fe0ee9d74e4995f1419c4",
+    "obs.tsv.gz": "e03f996f1359deae8031e3985d3a2ecc90c4628a9c80148fe4d62b0a1865ed4b",
+    "source_datasets.tsv": "c58260f6c4044fe2eddc9df255e554491d9489b7628fb8950cdbb6700cd4d920"
+  },
+  "format_version": 1,
+  "known_collection_scoped_donor_labels": 427,
+  "malignant_normal_disease_conflicts": 0,
+  "membership_frozen": true,
+  "membership_sha256": "ee3ccc345c2de9ed3a941008aa6c288cbaed07b9a81b032ab22f464f516ac488",
+  "missing_populations": [],
+  "normal_pool_count": 1029138,
+  "obs_query": "(tissue_general in [\"breast\", \"mammary gland\"] or tissue in [\"breast\", \"mammary gland\"]) and cell_type in [\"malignant cell\", \"basal cell\", \"basal-myoepithelial cell of mammary gland\", \"lactocyte\", \"luminal adaptive secretory precursor cell of mammary gland\", \"luminal epithelial cell of mammary gland\", \"luminal hormone-sensing cell of mammary gland\", \"mammary gland epithelial cell\", \"progenitor cell of mammary luminal epithelium\"] and is_primary_data == True",
+  "observations": 1430625,
+  "original_cohort_recovered": false,
+  "population_counts": {
+    "basal": 127480,
+    "basal_myoepithelial": 146792,
+    "lactocyte": 15973,
+    "luminal_epithelial": 172875,
+    "luminal_hormone_sensing": 202209,
+    "luminal_progenitor": 15396,
+    "luminal_secretory": 309745,
+    "malignant": 401487,
+    "mammary_epithelial": 38668
+  },
+  "reconstruction_status": "approximate_reconstruction_prespecified_before_expression_fitting",
+  "recovered_observations": 1492802,
+  "release_build": "2025-11-08",
+  "sample_identity": "unknown; dataset IDs are not sample IDs",
+  "source_hashes": {
+    "datasets.tsv": "468d8ceea08e6e219ca5cfe0afaa43ab48816f63db5e9f8616a6b2a347c96f2e",
+    "metadata.json": "8d99811c9752c8da3490e56a6c48d14e9c35d6d19647eb95ba0bb9ebb6c8c5d2",
+    "observations.tsv.gz": "cd4416f7cde33a37d5cc77694f29e632859d9715e9ccba1a1e8a96b831de1291",
+    "spec.json": "8164046d3c9648d97d764306b5b8422665250fceb004c6b5b172ebd482e80b6a"
+  },
+  "source_recovery_details": {
+    "implementation_sha256": "2fb576fb9abab0e1e2197164968eca0085a70de611491f2e74f954e36566bfae",
+    "obs_columns_fetched": [
+      "soma_joinid",
+      "observation_joinid",
+      "dataset_id",
+      "donor_id",
+      "cell_type",
+      "cell_type_ontology_term_id",
+      "tissue",
+      "tissue_ontology_term_id",
+      "tissue_general",
+      "tissue_general_ontology_term_id",
+      "tissue_type",
+      "disease",
+      "disease_ontology_term_id",
+      "assay",
+      "assay_ontology_term_id",
+      "is_primary_data",
+      "suspension_type",
+      "sex",
+      "sex_ontology_term_id",
+      "development_stage",
+      "development_stage_ontology_term_id",
+      "self_reported_ethnicity",
+      "self_reported_ethnicity_ontology_term_id",
+      "raw_sum",
+      "nnz",
+      "n_measured_vars",
+      "raw_mean_nnz",
+      "raw_variance_nnz"
+    ],
+    "optional_columns_unavailable": [],
+    "package_versions": {
+      "anndata": "0.12.19",
+      "cellxgene-census": "1.17.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pyarrow": "26.0.1",
+      "tiledbsoma": "2.3.0"
+    }
+  },
+  "specification_sha256": "c38f2cb4c6221fdf0c552257e679c440fc1fc54917b12efe097f5a405c7ea2d4",
+  "status": "membership_frozen"
+}

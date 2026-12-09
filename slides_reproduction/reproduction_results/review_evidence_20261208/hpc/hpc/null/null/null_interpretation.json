@@ -1,0 +1,8 @@
+{
+  "type": "targeted_diagnostic_not_calibrated_biological_null_test",
+  "replicates": 3,
+  "reports_permutation_pvalues": false,
+  "preserves": "per-dataset/donor/cell-type/depth-stratum marginal gene expression and detection counts",
+  "changes": "cross-gene dependence, per-cell panel sum, graph and fitted model",
+  "sampling_depth_matched": "within dataset/donor/cell-type depth quartiles, not exact UMI depth"
+}

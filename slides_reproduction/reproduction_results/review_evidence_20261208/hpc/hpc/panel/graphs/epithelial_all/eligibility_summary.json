@@ -1,0 +1,15 @@
+{
+  "population": "epithelial_all",
+  "input_population_cells": 1029138,
+  "native_core_eligible_cells": 929365,
+  "native_expanded_eligible_cells": 1022303,
+  "common_eligible_cells": 929365,
+  "core_only_eligible_cells": 0,
+  "expanded_only_eligible_cells": 92938,
+  "neither_panel_eligible_cells": 6835,
+  "eligibility_rule": "nonzero norm in both available panels before either graph",
+  "isolated_selection_effect_estimated": false,
+  "reference_ids_sha256": "df4144bf204e9892e9619e2089dbbcefafca9b96582a5e829f9e4f0f7bb99642",
+  "anchor_ids_sha256": "2745b28071f9831baaa634109574746b3b40f5642c0d742d124d54f7b1722201",
+  "anchor_count": 10000
+}

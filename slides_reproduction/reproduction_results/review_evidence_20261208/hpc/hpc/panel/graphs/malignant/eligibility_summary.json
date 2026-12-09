@@ -1,0 +1,15 @@
+{
+  "population": "malignant",
+  "input_population_cells": 401487,
+  "native_core_eligible_cells": 249523,
+  "native_expanded_eligible_cells": 352628,
+  "common_eligible_cells": 249523,
+  "core_only_eligible_cells": 0,
+  "expanded_only_eligible_cells": 103105,
+  "neither_panel_eligible_cells": 48859,
+  "eligibility_rule": "nonzero norm in both available panels before either graph",
+  "isolated_selection_effect_estimated": false,
+  "reference_ids_sha256": "97b2a1be59611cbcb3ec81867f7ebaa0a5d1cde96a4b48fbf89bf0a8c73c29a5",
+  "anchor_ids_sha256": "00c80cf4a2a41e031e128662ea6185cfdf51461fb5e9273cd9a2ae9cf0a6a8ae",
+  "anchor_count": 10000
+}

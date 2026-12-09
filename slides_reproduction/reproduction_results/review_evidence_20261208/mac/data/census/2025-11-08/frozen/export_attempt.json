@@ -1,0 +1,8 @@
+{
+  "evidence_kind": "no_expression_execution",
+  "exception_type": "CohortError",
+  "expression_export_complete": false,
+  "membership_remains_frozen": true,
+  "message": "Genes absent/unavailable in one or more sources: ['ARNTL', 'CIART', 'NOCT']. Do not treat as measured zeros; an explicit --missing-measurement drop-features sensitivity changes the panel for every population.",
+  "status": "blocked_expression_export"
+}
