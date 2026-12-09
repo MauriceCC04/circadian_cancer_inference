@@ -1,0 +1,19 @@
+{
+  "generating_commit": "8008e6e171b064ee925aca61a9dde3228104dedf",
+  "verified_original_sha256": {
+    "gate.py": "057140198433b5c0982120f0874d3b5944c57e8bd2fbc571760386b83e6eae3c",
+    "gpu_backend.py": "c47ad9ee86d2399b0f74f2a3a0ae9d4ce270815ec897cc9771d77e8a97c27705",
+    "install_backend.py": "92e0f8d643bf7431a180cd7730c91606420b045467215739b8873c145bc87c4f"
+  },
+  "recovered_file_sha256": {
+    "install_backend.py": "92e0f8d643bf7431a180cd7730c91606420b045467215739b8873c145bc87c4f",
+    "gpu_backend.py": "c47ad9ee86d2399b0f74f2a3a0ae9d4ce270815ec897cc9771d77e8a97c27705",
+    "gate.py": "057140198433b5c0982120f0874d3b5944c57e8bd2fbc571760386b83e6eae3c",
+    "run_gpu.slurm": "a81bbff653a33625d0770d6be4d7959bf90ba300e3a7e9785d41320acedc8876",
+    "stage_inputs.py": "75f5aa6a427894e1a2160a86becc443f61cd20e66dc2e9761d00dbd0af26b9d5",
+    "submit_gpu.sh": "68ff14a0195e4fb8beea79fc0f4884417f5cbb6c5ba9f6762d2a3a2c9eb46d2c",
+    "test_backend_local.py": "0291aa81d3d5bd51ef0c0b75d331c5473da5cc31cc026de52c5cc7ef67534a37",
+    "filesystem_probe.py": "bcda97b202f84c0e23a956a232d85d2196dfa248574dbf6593cb8e92b14b953b"
+  },
+  "note": "Only three files were authenticated against recorded live HPC hashes. Other recovered scripts must be compared with the original HPC copies. Copy originals into this directory before committing, or explicitly retain recovered status."
+}
