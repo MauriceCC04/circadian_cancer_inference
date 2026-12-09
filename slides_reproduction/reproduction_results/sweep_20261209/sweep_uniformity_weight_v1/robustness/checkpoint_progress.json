@@ -1,0 +1,8 @@
+{
+  "run_identity_sha256": "d81f6476f2e38ad06c257c227d6777ca4fad6ea1d5509ffea2e6da17d8376877",
+  "current_job": "regularization/expanded_minibulk/epithelial_all/lambda_1_seed_20261229",
+  "status": "completed",
+  "fits_executed_this_invocation": 144,
+  "fits_resumed_this_invocation": 0,
+  "updated_utc": "2026-12-09T08:35:44.108870+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "d81f6476f2e38ad06c257c227d6777ca4fad6ea1d5509ffea2e6da17d8376877",
+  "fit_identity": {
+    "job": "regularization/core_single_cell/epithelial_all/lambda_0.15_seed_20261217",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.15,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261217
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "0c6be9b41e3b0813f6b56c874e15d72878bc2c7e31c464ad09b1843b9927172b",
+    "row_ids_sha256": "df4144bf204e9892e9619e2089dbbcefafca9b96582a5e829f9e4f0f7bb99642",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "921328415e2c408007a5ade96fda167a41232a4748e317628ed4c1578f6a8657",
+    "preparation_diagnostics_sha256": "784346e634718ffb10501e5cb6ca9b9554ac6a771f345fc0f6833f2e4a0793b9"
+  },
+  "fit_identity_sha256": "fef22d1761557f45196b4813df73c97b63292b1ba43faebb7c92c932dc61e677",
+  "output_sha256": {
+    "fit_identity.json": "d12509e631335049c796249c81e80afa7d5beb66278ae031c62f9d284c0c4a32",
+    "graph_diagnostics.json": "96d03c214a06f6278bfccdc67c1577b51189718c7764dad8d35ba4d8762131ae",
+    "latent_phase_diagnostics.npz": "ee1719cdc2874baa18d4e492b28a4216794786624e59465b816dd34388804dc4",
+    "model.npz": "36d675e746e36b3ac27e59b2f104ad6a11b080bb755ecd9f4be68886c419b88f",
+    "model_diagnostics.json": "49e32efb20fae13da31790e20d396be3eeecbd9d9f7256d3b6d5c8022d4d1f57",
+    "phases.npz": "d47da1d5819c6aeb8d16248306b263242ff732bb578ea9ae09ad4f5848a2cc5f",
+    "training_losses.tsv": "2f486a0b93080a56f36d39abce1cca6567c66fa25e303660931e7d0218dfad76"
+  },
+  "completed_utc": "2026-12-09T03:59:06.921008+00:00"
+}
