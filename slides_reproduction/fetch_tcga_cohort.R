@@ -1,8 +1,9 @@
 #!/usr/bin/env Rscript
-# Query GDC STAR TPM for all primary tumor and solid tissue normal samples.
-# Output is genes x samples, untransformed TPM. Download requires internet/R packages.
+# Query GDC STAR counts for all primary tumor and solid tissue normal samples.
+# Output is genes x samples for one assay: tpm_unstrand (default) or unstranded (raw counts,
+# the recipe that reproduces slides 6-9; see bulk_raw_counts/). Download requires internet/R packages.
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 2L) stop("Usage: Rscript fetch_tcga_cohort.R OUTPUT_TSV TCGA-BRCA|TCGA-COAD|TCGA-READ")
+if (!length(args) %in% c(2L, 3L)) stop("Usage: Rscript fetch_tcga_cohort.R OUTPUT_TSV TCGA-BRCA|TCGA-COAD|TCGA-READ [tpm_unstrand|unstranded]")
 if (!requireNamespace("TCGAbiolinks", quietly = TRUE) ||
     !requireNamespace("SummarizedExperiment", quietly = TRUE)) {
   stop("Install TCGAbiolinks and SummarizedExperiment with BiocManager::install().")
@@ -24,8 +25,9 @@ TCGAbiolinks::GDCdownload(q, directory = file.path(dirname(out), "GDCdata"),
 se <- TCGAbiolinks::GDCprepare(q, directory = file.path(dirname(out), "GDCdata"))
 assays_available <- SummarizedExperiment::assayNames(se)
 message("Available assays: ", paste(assays_available, collapse = ", "))
-assay_name <- "tpm_unstrand"
-if (!(assay_name %in% assays_available)) stop("Expected 'tpm_unstrand' missing; inspect GDC assay names.")
+assay_name <- if (length(args) == 3L) args[[3]] else "tpm_unstrand"
+if (!assay_name %in% c("tpm_unstrand", "unstranded")) stop("Assay must be tpm_unstrand or unstranded.")
+if (!(assay_name %in% assays_available)) stop("Expected assay '", assay_name, "' missing; inspect GDC assay names.")
 symbols <- SummarizedExperiment::rowData(se)$gene_name
 if (is.null(symbols)) symbols <- SummarizedExperiment::rowData(se)$external_gene_name
 if (is.null(symbols)) stop("Missing rowData gene_name/external_gene_name.")
@@ -40,7 +42,7 @@ if (length(idx) != length(genes) || anyDuplicated(symbols[idx])) {
 tpm <- SummarizedExperiment::assay(se, assay_name)[idx, , drop = FALSE]
 rownames(tpm) <- symbols[idx]
 tpm <- tpm[genes, , drop = FALSE]
-if (anyNA(tpm) || any(!is.finite(tpm)) || any(tpm < 0)) stop("Invalid TPM values.")
+if (anyNA(tpm) || any(!is.finite(tpm)) || any(tpm < 0)) stop("Invalid expression values.")
 if (anyDuplicated(colnames(tpm))) stop("GDC returned duplicate sample barcodes.")
 write.table(data.frame(gene = genes, tpm, check.names = FALSE), file = out,
             quote = FALSE, sep = "\t", row.names = FALSE)

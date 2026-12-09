@@ -175,7 +175,7 @@ The two slides therefore use different correlation methods for the same samples,
 | Core minibulk | 0.167 | 0.129–0.139 |
 | Expanded minibulk | 0.432 | 0.436–0.450 |
 
-- The concentration in malignant cells therefore comes from stratum-level composition (dataset, donor, cell type, depth), not from coordinated clock-gene expression. Three permutations is a diagnostic, not a calibrated test.
+- The concentration in malignant cells therefore comes from stratum-level composition (dataset, donor, cell type, depth), not from coordinated clock-gene expression. Three further shuffles (replicates 4–6, run in a later CPU session) gave malignant V 0.13–0.17, consistent with the HPC result. Six permutations is still a diagnostic, not a calibrated test.
 - **Technical tracking** (`phase_vs_technical_R2.tsv`): the inferred phase tracks detected-gene count with R² up to 0.34 (expanded minibulk), so part of the circle is a technical axis.
 
 ## Slides 20–21: expansion to 50 genes
@@ -215,6 +215,7 @@ These are one seed and one weight. The "improvement" after expansion depends on 
 - The "gradient" ranking of normal subtypes reverses under slide 23's own metric. Basal is 2nd of 6 by density and last of 10 by V; luminal epithelial is last by density and 2nd by V.
 - Luminal epithelial is labelled "functional" on slide 22 but ranks as the second most non-uniform on slide 23.
 - Maximum density from a histogram also depends on bin width and on sample size.
+- **Not reproducible between machines.** Malignant core-minibulk maximum density was 0.48 on the Mac run and 0.56 on a later rerun with identical code, configuration and cohort. Kuiper V barely moved (0.167 vs 0.165). Maximum density is too unstable to support a ranking at the two-decimal precision printed on slide 22.
 
 ## Slide 23: Kuiper deviation from uniformity
 
@@ -274,19 +275,110 @@ Future work listed on the slide (timed datasets, Tempo/scRitmo, other cancers) i
   - Our cohort differs from the authors' (bigger, different filters).
   - Hyperparameters, the 38-gene panel and the Nk interpretation are our choices.
   - Our autoencoder is CYCLOPS-like, not the original code.
-  - Only three permutations, 20 donor refits and one seed for the factorial were run.
+  - Only six permutations, 20 donor refits and one seed for the factorial were run.
 - **Slide transcription:** matrices and bars were read from images with up to ±0.01 reading error.
 
-## Remaining work, and where it must run
+## Remaining work (plan agreed 2026-12-09)
 
-| Item | Slides | Needs |
-|---|---|---|
-| Full BRCA tumors (n≈1,111) and COAD/READ normals and tumors: `fetch_tcga_cohort.R` with `assay_name <- "unstranded"`, then `raw_count_check.py` | 7–9 | GDC access (Cameron's machine) |
-| Narrow the Census filters until per-cell-type N approaches slides 14–16 (e.g. per-dataset subsets, assay, `is_primary_data`, QC) | 13–16, 22–23 | Census access |
-| Single-cell fits at uniformity weights spanning the slide V scale; report the full grid | 12, 22–23 | Census + GPU |
-| ≥ 100 permutation-null refits for a calibrated null; donor-level bootstrap with ≥ 200 refits | 17–23 | HPC |
-| A breast cohort with malignant and normal cells from the same study/donors | 13–23 | New data (independent validation, not reproduction) |
-| Timed validation of the same autoencoder | 26 (future work) | Out of reproduction scope |
+The HPC controls in `2ae5050` (fitting scope, matched panel, permutation null, donor, held-out) already answer the
+validation questions for the current cohort, and the conclusions above do not depend on more controls of that
+cohort. What remains is **reproducing the slide numbers themselves**: matching the cohort and calibrating the
+undocumented uniformity weight. After that, the controls are rerun once on the matched cohort. Nothing in this
+section has been executed yet.
+
+Order: 1 and 4 can run in parallel. 2 can start now on the current cohort. 3 waits for 1.
+
+### 1. Match the slide cohort (slides 14–16). Mac, Census access
+
+Hypothesis: the slide counts come from an older Census release or a stricter filter. No single dataset in 2025-11-08 gives
+the printed counts (`validation_summary/outputs/cohort_vs_slides_13_16.tsv`). `audit_census.py` reports, for each release,
+the counts per cell type, per dataset, and per disease/assay/primary stratum against the six printed numbers:
+
+```bash
+cd slides_reproduction
+sh run_census.sh \
+  --version 2023-07-25 --version 2023-12-15 --version 2024-07-01 \
+  --version 2025-01-30 --version 2025-11-08 \
+  --out results/census_audit_releases
+sh run_census.sh --version 2024-07-01 --version 2025-01-30 --include-non-primary \
+  --out results/census_audit_releases_nonprimary
+```
+
+Read `results/census_audit_releases/<release>/deck_counts.tsv` (difference_from_deck) and `strata.tsv`.
+- **Acceptance rule (fixed now):** a release/filter combination "matches" only if all six cell types land within 1% of the printed counts. A partial match is reported as partial.
+- **If one matches:** freeze and export that cohort with a copy of `census_cyclops/census_cohort.json`. Change only `census_version` and the identified filter. Then run:
+
+```bash
+REL=<matching release>
+python -m census_cyclops.cohort metadata --spec census_cyclops/census_cohort_$REL.json --out data/census/$REL/metadata
+python -m census_cyclops.cohort freeze --spec census_cyclops/census_cohort_$REL.json \
+  --metadata data/census/$REL/metadata --out data/census/$REL/frozen
+python -m census_cyclops.cohort export --frozen data/census/$REL/frozen \
+  --genes census_cyclops/export_genes.json --feature-overrides census_cyclops/feature_overrides.json \
+  --missing-measurement drop-features --out data/census/$REL/frozen_feature_intersection
+python -m census_cyclops.configuration --frozen data/census/$REL/frozen_feature_intersection \
+  --out data/census/$REL/analysis_feature_intersection.json
+python -m census_cyclops.cohort verify --frozen data/census/$REL/frozen_feature_intersection
+```
+
+- **If none matches:** report the closest release and the residual differences. Keep 2025-11-08 as the declared approximation.
+
+### 2. Calibrate the uniformity weight (slides 12, 22–23). HPC, current cohort now
+
+From `~/buffa_hpc` after `git pull` of this branch into the package directory (copy `buffa_gpu_hpc/run_sweep.slurm`):
+
+```bash
+sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=buffa_sweep \
+  --cpus-per-task=6 --mem=48G --time=24:00:00 --gres=gpu:4g.40gb:1 \
+  --output=logs/%x_%j.out --error=logs/%x_%j.err buffa_gpu_hpc/run_sweep.slurm
+```
+
+- **What it runs:** 144 fits (weights 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0 × 3 seeds × 3 stages × malignant/epithelial-all). It writes to a new root, `results/sweep_uniformity_weight_v1/`, with its own GPU gate. The completed results are untouched.
+- **Selection rule (fixed now):** for each stage, choose the weight that minimises |V_malignant − 0.0964| + |V_epithelial_all − 0.0474|, averaged over seeds. Report the whole grid, and label the result "weight calibrated to the slide".
+- **Then:** run the 10-population pipeline at that weight and compare with slides 22–23. The comparison uses `validation_summary/summarise_census_results.py`, pointed at the new outputs.
+- **Caveat:** this is method reproduction. It cannot be used as evidence for the biological claim, because the weight is chosen to match.
+
+### 3. Rerun the existing controls on the matched cohort (slides 17–23). HPC, after step 1
+
+Zip the new `data/census/$REL/frozen_feature_intersection` and `analysis_feature_intersection.json` as the input archive. Set
+`robustness.null_repeats` to 20 and `donor_refits` to 100 in that config before zipping. In a new directory `~/buffa_hpc_$REL`:
+- Copy `buffa_gpu_hpc/`.
+- Update `stage_inputs.py`: the `FROZEN` and `CONFIG` paths, and the `EXPECTED` hashes of `freeze.json`, `export.json` and the config.
+- Run the usual sequence:
+
+```bash
+bash buffa_gpu_hpc/submit_gpu.sh prepare
+bash buffa_gpu_hpc/submit_gpu.sh gate <prepare-job-id>
+for t in scope panel null donor heldout; do bash buffa_gpu_hpc/submit_gpu.sh $t <gate-job-id>; done
+bash buffa_gpu_hpc/submit_gpu.sh review
+```
+
+Add the slide 24–25 comparison (fitted expression windows and peaks against `reproduction_specification/slide25_window_targets_approx.tsv`).
+It has not been run on any cohort yet.
+
+### 4. Full TCGA cohorts (slides 7–9). Mac or any machine with GDC access
+
+```bash
+cd slides_reproduction
+Rscript fetch_tcga_cohort.R data/full/brca_counts.tsv TCGA-BRCA unstranded
+Rscript fetch_tcga_cohort.R data/full/coad_counts.tsv TCGA-COAD unstranded
+Rscript fetch_tcga_cohort.R data/full/read_counts.tsv TCGA-READ unstranded
+```
+
+The per-file STAR TSVs are cached in `data/full/GDCdata/`, so library sizes can be computed from them.
+- **Tests:**
+  - full-cohort tumor matrices (slides 7–8, n=1,113) under the slide recipe (Pearson log2 counts and Spearman counts);
+  - tumor PCA (slide 9: 34.9/14.8);
+  - CRC paired COAD+READ (51 per group, slide 8).
+- **Each one is repeated with size-factor normalisation.**
+- The full-cohort analysis script will be added when these files exist. `raw_count_check.py` covers only the 113 local pairs.
+
+### Out of scope for the reproduction
+
+| Item | Why |
+|---|---|
+| A breast cohort with malignant and normal cells from the same study | Independent validation; it would remove the study confound |
+| Timed validation of the autoencoder, Tempo/scRitmo, other cancers | Slide 26 future work |
 
 ## Side analyses not part of the reproduction
 
