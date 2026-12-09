@@ -35,7 +35,7 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 | 7–8 | Co-expression lost in cancer | Normal matrices **exactly**; tumor (n=1,113) and CRC **not testable here** | Slide values are depth-inflated. After depth normalisation the biologically expected antiphase structure appears in normals and is lost in tumors, so the *direction* of the claim is better supported than the slides show |
 | 9 | PCA agrees with disruption | Normal **yes**; tumor **no** | PC1 is mostly sequencing depth (\|r\| = 0.76–0.79). Not interpretable as clock structure |
 | 10–12 | Uniform phase = functional clock; uniformity loss | Loss implemented | Premise not valid as stated (see slide 10–12 section). The loss sets the concentration level that is later interpreted |
-| 13–16 | Census cohorts | **No.** Our cohort is 3–23× larger per cell type | Malignant and normal cells come from disjoint studies, so cancer status is confounded with study |
+| 13–16 | Census cohorts | **No, and not recoverable.** No Census release or strata selection gives the printed counts; lactocyte/progenitor are ~5% of their only source dataset | Malignant and normal cells come from disjoint studies, so cancer status is confounded with study |
 | 17–19 | KNN minibulk k=50 | Implemented and run | Minibulks overlap, so n=10,000 is not a sample size. The contrast survives gene permutation, so it does not come from clock co-expression |
 | 20–21 | 50-gene panel | **No.** 40 names visible; 38 usable | Expanding the gene set changes results with strong graph × model interaction |
 | 22 | Max-density gradient | **No.** Rank agreement ρ = 0.32–0.52 | Gradient not reproduced. Table disagrees with the slide's own histograms |
@@ -145,6 +145,8 @@ The two slides therefore use different correlation methods for the same samples,
 | Luminal progenitor | 678 | 15,396 | 22.7× |
 | Basal-myoepithelial | 14,493 | 146,792 | 10.1× |
 | Malignant | 134,563 | 401,487 | 3.0× |
+
+**Release audit (executed on Cameron's Mac, 2026-12-09):** no long-term Census release, and no selection of whole datasets, diseases or assays, reproduces the six counts. Details are under Remaining work, step 1.
 
 **Ambiguity:**
 - Census release, dataset list, disease filter, assay filter and QC are all unstated.
@@ -286,42 +288,30 @@ cohort. What remains is **reproducing the slide numbers themselves**: matching t
 undocumented uniformity weight. After that, the controls are rerun once on the matched cohort. Nothing in this
 section has been executed yet.
 
-Order: 1 and 4 can run in parallel. 2 can start now on the current cohort. 3 waits for 1.
+Order: step 1 is finished (the cohort cannot be recovered). Steps 2 and 4 are independent. Step 3 now runs on the current 2025-11-08 cohort.
 
-### 1. Match the slide cohort (slides 14–16). Mac, Census access
+### 1. Match the slide cohort (slides 14–16). **Done 2026-12-09: not recoverable**
 
-Hypothesis: the slide counts come from an older Census release or a stricter filter. No single dataset in 2025-11-08 gives
-the printed counts (`validation_summary/outputs/cohort_vs_slides_13_16.tsv`). `audit_census.py` reports, for each release,
-the counts per cell type, per dataset, and per disease/assay/primary stratum against the six printed numbers:
+`audit_census.py` was run on all five long-term Census releases (2023-07-25 to 2025-11-08), plus a non-primary variant for
+2024-07-01 and 2025-01-30 (`results/census_audit_releases*/`). `validation_summary/census_strata_search.py` then searched every
+subset of dataset × disease × assay × suspension × primary strata for each cell type
+(`validation_summary/outputs/census_strata_search.tsv`).
 
-```bash
-cd slides_reproduction
-sh run_census.sh \
-  --version 2023-07-25 --version 2023-12-15 --version 2024-07-01 \
-  --version 2025-01-30 --version 2025-11-08 \
-  --out results/census_audit_releases
-sh run_census.sh --version 2024-07-01 --version 2025-01-30 --include-non-primary \
-  --out results/census_audit_releases_nonprimary
-```
-
-Read `results/census_audit_releases/<release>/deck_counts.tsv` (difference_from_deck) and `strata.tsv`.
-- **Acceptance rule (fixed now):** a release/filter combination "matches" only if all six cell types land within 1% of the printed counts. A partial match is reported as partial.
-- **If one matches:** freeze and export that cohort with a copy of `census_cyclops/census_cohort.json`. Change only `census_version` and the identified filter. Then run:
-
-```bash
-REL=<matching release>
-python -m census_cyclops.cohort metadata --spec census_cyclops/census_cohort_$REL.json --out data/census/$REL/metadata
-python -m census_cyclops.cohort freeze --spec census_cyclops/census_cohort_$REL.json \
-  --metadata data/census/$REL/metadata --out data/census/$REL/frozen
-python -m census_cyclops.cohort export --frozen data/census/$REL/frozen \
-  --genes census_cyclops/export_genes.json --feature-overrides census_cyclops/feature_overrides.json \
-  --missing-measurement drop-features --out data/census/$REL/frozen_feature_intersection
-python -m census_cyclops.configuration --frozen data/census/$REL/frozen_feature_intersection \
-  --out data/census/$REL/analysis_feature_intersection.json
-python -m census_cyclops.cohort verify --frozen data/census/$REL/frozen_feature_intersection
-```
-
-- **If none matches:** report the closest release and the residual differences. Keep 2025-11-08 as the declared approximation.
+- **Release.** 2023-07-25 and 2023-12-15 contain none of the six labels; 2023-12-15 has only the progenitor label.
+  2024-07-01 has no malignant or basal-myoepithelial breast cells. The slides therefore used **2025-01-30 or later**.
+- **Malignant count.** 2025-01-30 has 91,504 primary malignant cells, fewer than the printed 134,563. 2025-11-08 has 401,872.
+  A weekly build between the two cannot be excluded, but it cannot be retrieved either.
+- **No whole-strata selection fits.** Lactocytes (763) and luminal progenitors (678) each come from a single stratum in every
+  release: dataset `9a64bf99`, 16 donors, 15,973 and 13,702 cells. The slides show **4.8% and 4.9%** of that dataset, nearly the
+  same fraction for both. That fraction points to **within-dataset subsampling or cell-level QC** that the slides do not describe.
+  No dataset, disease or assay choice can produce those counts.
+- **Close sums for malignant and basal-myoepithelial in 2025-11-08 are coincidence.** Malignant 134,562 vs 134,563 is the best
+  of 32,767 subsets, and basal-myoepithelial 14,496 vs 14,493 the best of 8,191. With that many subsets a near-exact total is
+  expected by chance, so it identifies nothing.
+- **Consequence.** The slides' cell-level cohort cannot be reconstructed from Census metadata. 2025-11-08 (primary, 10x UMI)
+  remains the declared approximation. Its malignant count, 401,487, equals the audit's 401,872 minus 385 Smart-seq2 cells
+  removed by the UMI filter, which confirms the freeze. Numerical agreement with slides 13–23 is therefore limited to rankings
+  and qualitative patterns, unless the authors provide their cell list.
 
 ### 2. Calibrate the uniformity weight (slides 12, 22–23). HPC, current cohort now
 
@@ -338,23 +328,15 @@ sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=buffa_sweep 
 - **Then:** run the 10-population pipeline at that weight and compare with slides 22–23. The comparison uses `validation_summary/summarise_census_results.py`, pointed at the new outputs.
 - **Caveat:** this is method reproduction. It cannot be used as evidence for the biological claim, because the weight is chosen to match.
 
-### 3. Rerun the existing controls on the matched cohort (slides 17–23). HPC, after step 1
+### 3. Slide 24–25 comparison and a larger null (slides 17–25). HPC, after step 2
 
-Zip the new `data/census/$REL/frozen_feature_intersection` and `analysis_feature_intersection.json` as the input archive. Set
-`robustness.null_repeats` to 20 and `donor_refits` to 100 in that config before zipping. In a new directory `~/buffa_hpc_$REL`:
-- Copy `buffa_gpu_hpc/`.
-- Update `stage_inputs.py`: the `FROZEN` and `CONFIG` paths, and the `EXPECTED` hashes of `freeze.json`, `export.json` and the config.
-- Run the usual sequence:
+No matched cohort exists (step 1), so the completed HPC controls on 2025-11-08 stand and are not repeated. Two items remain:
 
-```bash
-bash buffa_gpu_hpc/submit_gpu.sh prepare
-bash buffa_gpu_hpc/submit_gpu.sh gate <prepare-job-id>
-for t in scope panel null donor heldout; do bash buffa_gpu_hpc/submit_gpu.sh $t <gate-job-id>; done
-bash buffa_gpu_hpc/submit_gpu.sh review
-```
-
-Add the slide 24–25 comparison (fitted expression windows and peaks against `reproduction_specification/slide25_window_targets_approx.tsv`).
-It has not been run on any cohort yet.
+- **Slide 24–25 comparison.** Compare the fitted windows and peaks with `reproduction_specification/slide25_window_targets_approx.tsv`.
+  Use the calibrated weight from step 2 if one is found, and also weight 0.1. This needs no new fitting beyond step 2 (the
+  window tables are produced with every fit).
+- **Larger null.** A 20-replicate gene-permutation null at the calibrated weight, so the slide 17–23 contrast has a real reference
+  distribution. Exact commands follow once the step 2 weight is known, because the config depends on it.
 
 ### 4. Full TCGA cohorts (slides 7–9). Mac or any machine with GDC access
 
