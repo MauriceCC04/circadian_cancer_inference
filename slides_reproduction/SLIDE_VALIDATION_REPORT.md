@@ -290,6 +290,17 @@ Future work listed on the slide (timed datasets, Tempo/scRitmo, other cancers) i
   - Only six permutations, 20 donor refits and one seed for the factorial were run.
 - **Slide transcription:** matrices and bars were read from images with up to ±0.01 reading error.
 
+**Remaining differences from the slides' method after calibration** (none can be pinned from the slides):
+- **Cohort:** unrecoverable (step 1). Ours has about 3× the printed malignant cells, from different source datasets.
+- **Genes:** ARNTL (BMAL1), CIART and NOCT are absent from Census for some contributing datasets. The core panel is 17 without ARNTL; the expanded panel is 38, not 50.
+- **Model settings still unstated:** uniformity temperature t (we use 2), optimiser, learning rate, epochs, restarts, batch size and input scaling. Only the weight has been calibrated, and only to one number per population.
+- **R does not match at any weight.** Two candidate explanations were checked against the sweep phases, and neither works:
+  - A different temperature would change V and R together; no weight in the sweep gives V ≈ 0.096 with R ≈ 0.009.
+  - Computing R on hours mistaken for radians gives 0.02–0.12, not 0.002–0.013.
+  - The slides' R is undefined, so its computation cannot be identified.
+- **Slide 23 does not match slide 18's own histogram.** Slide 18 (core minibulk, malignant) shows one bin at density ≈ 2 near π/4 and almost no mass from 0 to π/2 elsewhere. Read from the image, that alone implies Kuiper V of roughly 0.2 or more, against 0.096 on slide 23. Slide 23 was probably produced by a different fit or subsample, so no single stage can match both slides.
+- **Phase units:** slide 23's polar plot is in hours. Without timed samples, hours are a relabelling of radians, not clock time.
+
 ## Remaining work (plan agreed 2026-12-09)
 
 The HPC controls in `2ae5050` (fitting scope, matched panel, permutation null, donor, held-out) already answer the
@@ -298,7 +309,7 @@ cohort. What remains is **reproducing the slide numbers themselves**: matching t
 undocumented uniformity weight. After that, the controls are rerun once on the matched cohort. Nothing in this
 section has been executed yet.
 
-Order: step 1 is finished (the cohort cannot be recovered). Steps 2 and 4 are independent. Step 3 now runs on the current 2025-11-08 cohort.
+Order: step 1 is finished (the cohort cannot be recovered). Step 2's sweep is done. Step 3 (calibrated rerun) and step 4 (GDC) are independent. Step 3 runs on the current 2025-11-08 cohort.
 
 ### 1. Match the slide cohort (slides 14–16). **Done 2026-12-09: not recoverable**
 
@@ -341,18 +352,63 @@ sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=buffa_sweep 
 
 - **What it runs:** 144 fits (weights 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0 × 3 seeds × 3 stages × malignant/epithelial-all). It writes to a new root, `results/sweep_uniformity_weight_v1/`, with its own GPU gate. The completed results are untouched.
 - **Selection rule (fixed now):** for each stage, choose the weight that minimises |V_malignant − 0.0964| + |V_epithelial_all − 0.0474|, averaged over seeds. Report the whole grid, and label the result "weight calibrated to the slide".
-- **Then:** run the 10-population pipeline at that weight and compare with slides 22–23. The comparison uses `validation_summary/summarise_census_results.py`, pointed at the new outputs.
+- **Then:** step 3A below.
 - **Caveat:** this is method reproduction. It cannot be used as evidence for the biological claim, because the weight is chosen to match.
 
-### 3. Slide 24–25 comparison and a larger null (slides 17–25). HPC, after step 2
+### 3. Calibrated rerun: reproduction (3A) and control (3B), kept separate. HPC, not yet run
 
-No matched cohort exists (step 1), so the completed HPC controls on 2025-11-08 stand and are not repeated. Two items remain:
+Script: `hpc/buffa_gpu_hpc/run_calibrated.slurm`. Each weight gets its own root, config and GPU gate under
+`results/calibrated_weight_<w>_v1/`. Nothing already completed is touched.
 
-- **Slide 24–25 comparison.** Compare the fitted windows and peaks with `reproduction_specification/slide25_window_targets_approx.tsv`.
-  Use the calibrated weight from step 2 if one is found, and also weight 0.1. This needs no new fitting beyond step 2 (the
-  window tables are produced with every fit).
-- **Larger null.** A 20-replicate gene-permutation null at the calibrated weight, so the slide 17–23 contrast has a real reference
-  distribution. Exact commands follow once the step 2 weight is known, because the config depends on it.
+**3A. Slides-faithful reproduction (`main`).** The repo pipeline for all 10 populations at the calibrated weight:
+0.15 for core single-cell and core minibulk, 0.2 for expanded minibulk. Seed 20261203, 3 restarts.
+- **Produces:** slide 13–21 histograms, slide 22 densities, slide 23 V and R, and the slide 24–25 trajectories and 21-gene windows.
+- **Compared with:** printed slide values only (`summarise_census_results.py`, and `slide25_window_targets_approx.tsv` for windows).
+- **Label in results:** "reproduction, uniformity weight calibrated to slide 23".
+
+**3B. Control, not reproduction (`null`).** A 20-replicate gene-permutation null at each calibrated weight
+(observed plus 20 permutations × 3 stages × malignant / pooled normal, 126 fits per weight). It answers whether the
+calibrated malignant–normal contrast exceeds what dataset/donor/depth composition alone produces. The other-stage fits
+in each null run are a neighbouring-weight sensitivity.
+
+Estimated GPU time, from the earlier runs (24 null fits in 75 min; 144 sweep fits in 7.2 h): 3A about 2–4 h per weight,
+3B about 6–7 h per weight. Resubmitting after a timeout resumes.
+
+On the Mac:
+
+```bash
+cd ~/circadian_cancer_inference_publish
+git fetch origin && git checkout claude/project-thread-ynb1g4 && git pull
+scp slides_reproduction/hpc/buffa_gpu_hpc/run_calibrated.slurm bocconi-hpc:~/buffa_hpc/buffa_gpu_hpc/
+```
+
+On the cluster (`ssh bocconi-hpc`). The reproduction jobs go first, and each null waits for its reproduction job:
+
+```bash
+cd ~/buffa_hpc
+S=(--account="$(whoami)" --partition=stud --qos=stud --cpus-per-task=6 --mem=48G --time=24:00:00 \
+   --gres=gpu:4g.40gb:1 --output=logs/%x_%j.out --error=logs/%x_%j.err)
+M15=$(sbatch --parsable "${S[@]}" --job-name=buffa_cal_main_0.15 buffa_gpu_hpc/run_calibrated.slurm main 0.15)
+M20=$(sbatch --parsable "${S[@]}" --job-name=buffa_cal_main_0.2 --dependency=afterok:$M15 buffa_gpu_hpc/run_calibrated.slurm main 0.2)
+N15=$(sbatch --parsable "${S[@]}" --job-name=buffa_cal_null_0.15 --dependency=afterok:$M20 buffa_gpu_hpc/run_calibrated.slurm null 0.15)
+sbatch --parsable "${S[@]}" --job-name=buffa_cal_null_0.2 --dependency=afterok:$N15 buffa_gpu_hpc/run_calibrated.slurm null 0.2
+squeue -u "$(whoami)"
+```
+
+If a job times out, resubmit the same `sbatch` line without `--dependency`.
+
+Bring back aggregate outputs only. Per-cell tables and donor labels stay on the cluster:
+
+```bash
+cd ~/circadian_cancer_inference_publish/slides_reproduction
+for W in 0.15 0.2; do
+  rsync -a --include 'expression_trajectories.tsv.gz' --exclude 'inputs/' --exclude '*.tsv.gz' --exclude 'null_strata_*' \
+    --exclude 'population_dataset_donor_counts.tsv' --exclude 'donor_descriptive_metrics.tsv' \
+    bocconi-hpc:~/buffa_hpc/results/calibrated_weight_${W}_v1/ \
+    reproduction_results/calibrated_20261209/weight_${W}/
+done
+git add -f reproduction_results/calibrated_20261209 && git commit -m "Add calibrated-weight reproduction and null outputs" && git push
+```
 
 ### 4. Full TCGA cohorts (slides 7–9). Mac or any machine with GDC access
 
