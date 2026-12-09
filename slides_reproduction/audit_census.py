@@ -46,12 +46,14 @@ def audit_release(client, requested, output, tissues, include_non_primary):
         query += " and is_primary_data == True"
     with client.open_soma(census_version=release) as census:
         cells = client.get_obs(census, "homo_sapiens", value_filter=query, column_names=COLUMNS)
-        datasets = (
-            census["census_info"]["datasets"]
-            .read(column_names=["dataset_id", "dataset_title", "collection_id", "dataset_version_id"])
-            .concat()
-            .to_pandas()
-        )
+        # Older releases (e.g. 2023-07-25) lack some columns such as dataset_version_id; read what exists.
+        table = census["census_info"]["datasets"]
+        wanted = ["dataset_id", "dataset_title", "collection_id", "dataset_version_id"]
+        present = [name for name in wanted if name in table.schema.names]
+        datasets = table.read(column_names=present).concat().to_pandas()
+        for name in wanted:
+            if name not in datasets:
+                datasets[name] = pd.NA
     donor = cells["donor_id"].astype("string").str.strip()
     known = donor.notna() & ~donor.str.lower().isin(UNKNOWN_DONOR)
     cells["donor_key"] = (cells["dataset_id"].astype("string") + "/" + donor).where(known)
