@@ -1,0 +1,21 @@
+{
+  "requested_version": "2023-07-25",
+  "release_build": "2023-07-25",
+  "client_version": "1.18.0",
+  "organism": "homo_sapiens",
+  "obs_filter": "tissue_general in [\"breast\", \"mammary gland\"] and cell_type in [\"luminal adaptive secretory precursor cell of mammary gland\", \"luminal hormone-sensing cell of mammary gland\", \"lactocyte\", \"progenitor cell of mammary luminal epithelium\", \"basal-myoepithelial cell of mammary gland\", \"malignant cell\"] and is_primary_data == True",
+  "observations": 0,
+  "datasets": 0,
+  "donor_unit": "(dataset_id, donor_id); reuse across datasets is unresolved",
+  "unknown_donor_labels": [
+    "",
+    "n/a",
+    "na",
+    "nan",
+    "none",
+    "not applicable",
+    "not available",
+    "redacted",
+    "unknown"
+  ]
+}

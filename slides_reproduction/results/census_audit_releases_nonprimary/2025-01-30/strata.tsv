@@ -1,0 +1,41 @@
+cell_type	dataset_id	cell_type_ontology_term_id	tissue_general	tissue	disease	assay	suspension_type	is_primary_data	cells	dataset_scoped_donors	cells_without_donor
+basal-myoepithelial cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	CL:0002324	breast	breast	normal	10x 3' v3	cell	True	32355	55	0
+basal-myoepithelial cell of mammary gland	4ed927e9-c099-49af-b8ce-a2652d069333	CL:0002324	breast	breast	normal	10x 3' v2	nucleus	True	399	3	0
+basal-myoepithelial cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:0002324	breast	breast	normal	10x 3' transcription profiling	cell	True	765	3	0
+basal-myoepithelial cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:0002324	breast	breast	normal	10x 3' v2	cell	False	20299	35	0
+basal-myoepithelial cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:0002324	breast	breast	normal	10x 3' v2	cell	True	82769	47	0
+basal-myoepithelial cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:0002324	breast	breast	normal	10x 3' v3	cell	False	116418	161	0
+basal-myoepithelial cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:0002324	breast	breast	normal	10x 3' v3	cell	True	23464	43	0
+basal-myoepithelial cell of mammary gland	975e13b6-bec1-4eed-b46a-9be1f1357373	CL:0002324	breast	breast	normal	10x 3' v3	cell	False	31545	55	0
+basal-myoepithelial cell of mammary gland	9fddb063-056d-4202-8b8a-4b0ee531d3ce	CL:0002324	breast	breast	invasive ductal breast carcinoma	10x 3' v2	cell	True	64	3	0
+basal-myoepithelial cell of mammary gland	9fddb063-056d-4202-8b8a-4b0ee531d3ce	CL:0002324	breast	breast	invasive ductal breast carcinoma	10x 5' v1	cell	True	375	6	0
+basal-myoepithelial cell of mammary gland	9fddb063-056d-4202-8b8a-4b0ee531d3ce	CL:0002324	breast	breast	invasive lobular breast carcinoma	10x 3' v2	cell	True	2	1	0
+basal-myoepithelial cell of mammary gland	9fddb063-056d-4202-8b8a-4b0ee531d3ce	CL:0002324	breast	breast	invasive lobular breast carcinoma	10x 5' v1	cell	True	657	1	0
+basal-myoepithelial cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:0002324	breast	upper outer quadrant of breast	normal	10x 3' v2	cell	True	1375	5	0
+basal-myoepithelial cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:0002324	breast	upper outer quadrant of breast	normal	10x 3' v3	cell	True	5665	2	0
+lactocyte	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	CL:0002325	breast	breast	normal	10x 3' v2	cell	True	15973	16	0
+luminal adaptive secretory precursor cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	CL:4033057	breast	breast	normal	10x 3' v3	cell	True	186627	55	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' transcription profiling	cell	True	4302	3	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v2	cell	False	26624	35	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v2	cell	True	54167	47	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v3	cell	False	232342	162	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v3	cell	True	44662	43	0
+luminal adaptive secretory precursor cell of mammary gland	975e13b6-bec1-4eed-b46a-9be1f1357373	CL:4033057	breast	breast	normal	10x 3' v3	cell	False	186627	55	0
+luminal adaptive secretory precursor cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:4033057	breast	upper outer quadrant of breast	normal	10x 3' v2	cell	True	4868	5	0
+luminal adaptive secretory precursor cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:4033057	breast	upper outer quadrant of breast	normal	10x 3' v3	cell	True	15119	2	0
+luminal hormone-sensing cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	CL:4033058	breast	breast	normal	10x 3' v3	cell	True	124423	55	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' transcription profiling	cell	True	1616	3	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v2	cell	False	27366	35	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v2	cell	True	46304	47	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v3	cell	False	180344	162	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v3	cell	True	25609	43	0
+luminal hormone-sensing cell of mammary gland	975e13b6-bec1-4eed-b46a-9be1f1357373	CL:4033058	breast	breast	normal	10x 3' v3	cell	False	124423	55	0
+luminal hormone-sensing cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:4033058	breast	upper outer quadrant of breast	normal	10x 3' v2	cell	True	3378	5	0
+luminal hormone-sensing cell of mammary gland	de985818-285f-4f59-9dbd-d74968fddba3	CL:4033058	breast	upper outer quadrant of breast	normal	10x 3' v3	cell	True	879	2	0
+malignant cell	34f5307e-7b4d-4a48-b68f-2ba844c6414b	CL:0001064	breast	breast	breast cancer	10x 3' v3	nucleus	True	25685	3	0
+malignant cell	44941fdb-8a6f-42d5-9b34-da48c2a3f774	CL:0001064	breast	breast	breast cancer	10x 3' v2	cell	False	1152	1	0
+malignant cell	6c87755e-a671-41a8-9c7e-4e43b850a57b	CL:0001064	breast	breast	breast cancer	10x 3' v2	cell	True	2283	2	0
+malignant cell	7b20c613-9add-43d1-87e9-defd3d9b9f8c	CL:0001064	breast	breast	HER2 positive breast carcinoma	10x 5' transcription profiling	cell	True	3108	4	0
+malignant cell	7b20c613-9add-43d1-87e9-defd3d9b9f8c	CL:0001064	breast	breast	estrogen-receptor positive breast cancer	10x 5' transcription profiling	cell	True	27927	19	0
+malignant cell	7b20c613-9add-43d1-87e9-defd3d9b9f8c	CL:0001064	breast	breast	triple-negative breast carcinoma	10x 5' transcription profiling	cell	True	32501	18	0
+progenitor cell of mammary luminal epithelium	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	CL:0009116	breast	breast	normal	10x 3' v2	cell	True	13702	16	0

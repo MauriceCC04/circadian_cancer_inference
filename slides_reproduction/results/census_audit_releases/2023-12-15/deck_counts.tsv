@@ -1,0 +1,7 @@
+cell_type	slide	deck_cells	cells	dataset_scoped_donors	cells_without_donor	difference_from_deck
+luminal adaptive secretory precursor cell of mammary gland	14	34284	0	0	0	-34284
+luminal hormone-sensing cell of mammary gland	14	24923	0	0	0	-24923
+lactocyte	15	763	0	0	0	-763
+progenitor cell of mammary luminal epithelium	15	678	27953	64	0	27275
+basal-myoepithelial cell of mammary gland	16	14493	0	0	0	-14493
+malignant cell	16	134563	0	0	0	-134563
