@@ -1,0 +1,25 @@
+             assay transform   method   n      mae   maxerr  within_rounding
+        unstranded    log2p1  pearson 113 0.002198 0.004924         1.000000
+    stranded_first    log2p1  pearson 113 0.016266 0.093873         0.286765
+   stranded_second    log2p1  pearson 113 0.017725 0.088021         0.235294
+    stranded_first       raw spearman 113 0.029254 0.104898         0.102941
+        unstranded       raw spearman 113 0.030679 0.112420         0.095588
+   stranded_second       raw spearman 113 0.034412 0.126415         0.051471
+    stranded_first       raw  pearson 113 0.054108 0.217933         0.058824
+        unstranded       raw  pearson 113 0.055572 0.237522         0.036765
+   stranded_second       raw  pearson 113 0.055587 0.216315         0.066176
+    tpm_unstranded    log2p1  pearson 113 0.107968 0.341052         0.036765
+    tpm_unstranded       raw spearman 113 0.113293 0.462243         0.014706
+    tpm_unstranded       raw  pearson 113 0.123426 0.433216         0.029412
+            cpm_pc    log2p1  pearson 113 0.180371 0.497689         0.007353
+   fpkm_unstranded    log2p1  pearson 113 0.184206 0.505673         0.007353
+   fpkm_unstranded       raw spearman 113 0.186840 0.570555         0.000000
+            cpm_pc       raw spearman 113 0.186841 0.570767         0.000000
+   fpkm_unstranded       raw  pearson 113 0.210589 0.546220         0.007353
+            cpm_pc       raw  pearson 113 0.210589 0.546223         0.007353
+        deseq_norm       raw  pearson 113 0.248627 0.814689         0.014706
+        deseq_norm    log2p1  pearson 113 0.249208 0.824293         0.022059
+fpkm_uq_unstranded    log2p1  pearson 113 0.259509 0.857916         0.000000
+fpkm_uq_unstranded       raw  pearson 113 0.263964 0.896885         0.000000
+        deseq_norm       raw spearman 113 0.264443 0.813101         0.007353
+fpkm_uq_unstranded       raw spearman 113 0.265326 0.864851         0.000000

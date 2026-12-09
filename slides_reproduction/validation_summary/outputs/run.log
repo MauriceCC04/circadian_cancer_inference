@@ -1,0 +1,70 @@
+                         slide  n_printed   cells  datasets  collections  ratio_repo_to_slide
+population                                                                                   
+basal                      NaN        NaN  127480         4            3                  NaN
+basal_myoepithelial       16.0    14493.0  146792         4            3                10.13
+lactocyte                 15.0      763.0   15973         1            1                20.93
+luminal_epithelial         NaN        NaN  172875         5            4                  NaN
+luminal_hormone_sensing   14.0    24923.0  202209         3            2                 8.11
+luminal_progenitor        15.0      678.0   15396         2            2                22.71
+luminal_secretory         14.0    34284.0  309745         3            2                 9.03
+malignant                 16.0   134563.0  401487         6            4                 2.98
+mammary_epithelial         NaN        NaN   38668         3            2                  NaN
+
+            stage  spearman_V_vs_slide23  n_V top_by_repo_V  spearman_density_vs_slide22  n_density top_by_repo_density
+    core_minibulk                  0.564   10     malignant                        0.522          6 basal_myoepithelial
+ core_single_cell                  0.527   10     malignant                        0.319          6 basal_myoepithelial
+expanded_minibulk                  0.576   10     malignant                        0.319          6           malignant
+
+            stage  uniformity_weight    mean     min     max
+    core_minibulk               0.00 -0.0226 -0.0516 -0.0066
+    core_minibulk               0.01  0.0674  0.0190  0.0972
+    core_minibulk               0.10  0.0732  0.0530  0.1077
+    core_minibulk               1.00  0.0277  0.0192  0.0374
+ core_single_cell               0.00 -0.0162 -0.0481  0.0157
+ core_single_cell               0.01  0.0256  0.0039  0.0389
+ core_single_cell               0.10  0.0745  0.0725  0.0781
+ core_single_cell               1.00  0.0179  0.0151  0.0224
+expanded_minibulk               0.00  0.1731  0.1675  0.1777
+expanded_minibulk               0.01  0.1604  0.1413  0.1767
+expanded_minibulk               0.10  0.3779  0.3749  0.3814
+expanded_minibulk               1.00  0.0192  0.0158  0.0229
+
+null
+            stage     population             kind   mean    min    max  count
+    core_minibulk epithelial_all gene_permutation 0.0884 0.0575 0.1084      3
+    core_minibulk epithelial_all         observed 0.0664 0.0664 0.0664      1
+    core_minibulk      malignant gene_permutation 0.1322 0.1287 0.1387      3
+    core_minibulk      malignant         observed 0.1668 0.1668 0.1668      1
+ core_single_cell epithelial_all gene_permutation 0.0445 0.0402 0.0525      3
+ core_single_cell epithelial_all         observed 0.0674 0.0674 0.0674      1
+ core_single_cell      malignant gene_permutation 0.1406 0.1360 0.1450      3
+ core_single_cell      malignant         observed 0.1432 0.1432 0.1432      1
+expanded_minibulk epithelial_all gene_permutation 0.0657 0.0639 0.0671      3
+expanded_minibulk epithelial_all         observed 0.0576 0.0576 0.0576      1
+expanded_minibulk      malignant gene_permutation 0.4427 0.4358 0.4500      3
+expanded_minibulk      malignant         observed 0.4318 0.4318 0.4318      1
+
+scope
+    population             stage                fitting_scope graph_scope  observations  kuiper_V  mean_resultant_length_R  histogram_max_density_per_radian
+     malignant expanded_minibulk          separate_population  population         10000    0.4318                   0.5360                            0.4062
+epithelial_all expanded_minibulk          separate_population  population         10000    0.0576                   0.0902                            0.2212
+     malignant expanded_minibulk common_equal_population_mass  population         10000    0.3212                   0.4799                            0.4142
+epithelial_all expanded_minibulk common_equal_population_mass  population         10000    0.2557                   0.3847                            0.4561
+
+donor_refit_summary
+                                                 metric  point_equal_donor_common_model  refit_quantile_025  refit_quantile_975  refits                                                            interpretation
+                        kuiper_V_malignant_minus_normal                          0.0446             -0.0231              0.1687      20 exploratory donor/model sensitivity, not a calibrated confidence interval
+         mean_resultant_length_R_malignant_minus_normal                          0.0452             -0.0189              0.2281      20 exploratory donor/model sensitivity, not a calibrated confidence interval
+von_mises_max_density_per_radian_malignant_minus_normal                         -0.0212             -0.0744              0.0333      20 exploratory donor/model sensitivity, not a calibrated confidence interval
+
+population_contrasts
+    seed  uniformity_weight graph_panel model_panel  malignant_minus_epithelial_all_kuiper_V  malignant_minus_epithelial_all_histogram_max_density_per_radian  malignant_minus_epithelial_all_von_mises_max_density_per_radian  malignant_minus_epithelial_all_mean_resultant_length_R                                                                                interpretation
+20261203                0.1        core        core                                   0.1003                                                           0.2040                                                           0.0428                                                  0.1045 Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203                0.1        core    expanded                                   0.3783                                                           0.4349                                                           0.1936                                                  0.4285 Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203                0.1    expanded        core                                   0.2299                                                           0.1908                                                           0.0814                                                  0.2722 Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203                0.1    expanded    expanded                                   0.3333                                                           0.1627                                                           0.1198                                                  0.3790 Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+
+heldout
+ folds_executed  positive  mean_R2  median_R2  min_R2  max_R2
+             63        56   0.1212     0.0936 -0.0633   0.383
+

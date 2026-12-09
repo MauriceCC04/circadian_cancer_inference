@@ -1,0 +1,4 @@
+stage	spearman_V_vs_slide23	n_V	top_by_repo_V	spearman_density_vs_slide22	n_density	top_by_repo_density
+core_minibulk	0.5636363636363636	10	malignant	0.5217939320872036	6	basal_myoepithelial
+core_single_cell	0.5272727272727272	10	malignant	0.3188740696088466	6	basal_myoepithelial
+expanded_minibulk	0.5757575757575757	10	malignant	0.3188740696088466	6	malignant

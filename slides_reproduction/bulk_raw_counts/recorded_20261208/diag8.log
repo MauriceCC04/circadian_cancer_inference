@@ -1,0 +1,12 @@
+unstranded           spearman      MAE 0.0026 max 0.005 within.0051 1.000 within.015 1.000
+unstranded           pearson_log2  MAE 0.0305 max 0.109 within.0051 0.096 within.015 0.287
+tpm_unstranded       spearman      MAE 0.1101 max 0.542 within.0051 0.015 within.015 0.051
+tpm_unstranded       pearson_log2  MAE 0.1115 max 0.421 within.0051 0.037 within.015 0.066
+fpkm_unstranded      spearman      MAE 0.1886 max 0.651 within.0051 0.007 within.015 0.022
+fpkm_unstranded      pearson_log2  MAE 0.1881 max 0.586 within.0051 0.007 within.015 0.015
+fpkm_uq_unstranded   spearman      MAE 0.2678 max 0.905 within.0051 0.015 within.015 0.015
+fpkm_uq_unstranded   pearson_log2  MAE 0.2640 max 0.909 within.0051 0.007 within.015 0.022
+stranded_first       spearman      MAE 0.0148 max 0.078 within.0051 0.309 within.015 0.676
+stranded_first       pearson_log2  MAE 0.0388 max 0.158 within.0051 0.074 within.015 0.235
+stranded_second      spearman      MAE 0.0147 max 0.068 within.0051 0.301 within.015 0.684
+stranded_second      pearson_log2  MAE 0.0338 max 0.141 within.0051 0.118 within.015 0.324

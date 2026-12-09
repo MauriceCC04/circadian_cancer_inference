@@ -1,5 +1,17 @@
 # Circadian cancer inference
 
+Reproduction and validation of F. Buffa, *AI, single-cell data and circadian rhythmicity*.
+
+**Start here: [slide-by-slide validation report](slides_reproduction/SLIDE_VALIDATION_REPORT.md).** It states for each slide what was reproduced, which method choices were forced by ambiguity, what is wrong in the slides, and whether the biological claim is supported.
+
+- Bulk slides 6–9 from raw counts: [bulk_raw_counts/](slides_reproduction/bulk_raw_counts/README.md)
+- Census fit and control summaries: [validation_summary/](slides_reproduction/validation_summary/)
+- Work outside the reproduction: [SIDE_ANALYSES.md](slides_reproduction/SIDE_ANALYSES.md)
+
+## Historical documents
+
+The documents below predate the report and are marked superseded.
+
 Start with the [next validation steps](slides_reproduction/VALIDATION_NEXT_STEPS.md),
 the [reproduction workflow](slides_reproduction/README.md), and
 [historical continuation record](slides_reproduction/CONTINUATION.md).

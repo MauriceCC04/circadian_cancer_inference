@@ -1,0 +1,17 @@
+brca_tcga: n=1093; MAE(paired-patient subset vs full) 0.082; random-113 vs full MAE mean 0.070 (95% 0.059-0.085)
+   delta with normalised normals, tumors=full: slide top-10 signs kept 10/10; values [0.94, 0.53, 0.75, 0.49, -0.4, -0.34, 0.8, -0.28, 0.51, 0.61]; r(delta vs slide delta) 0.866
+   PCA tumors=full: [21.9, 16.1]
+   delta with normalised normals, tumors=paired subset: slide top-10 signs kept 10/10; values [0.91, 0.45, 0.82, 0.62, -0.49, -0.43, 0.8, -0.15, 0.53, 0.53]; r(delta vs slide delta) 0.815
+   PCA tumors=paired subset: [22.3, 13.3]
+brca_tcga_pan_can_atlas_2018: n=1082; MAE(paired-patient subset vs full) 0.081; random-113 vs full MAE mean 0.072 (95% 0.060-0.085)
+   delta with normalised normals, tumors=full: slide top-10 signs kept 10/10; values [0.94, 0.54, 0.75, 0.5, -0.4, -0.33, 0.8, -0.29, 0.51, 0.61]; r(delta vs slide delta) 0.867
+   PCA tumors=full: [21.9, 16.0]
+   delta with normalised normals, tumors=paired subset: slide top-10 signs kept 10/10; values [0.89, 0.45, 0.81, 0.62, -0.48, -0.41, 0.78, -0.2, 0.51, 0.53]; r(delta vs slide delta) 0.816
+   PCA tumors=paired subset: [22.2, 13.2]
+raw-count paired tumors vs slide7 tumor MAE 0.075
+coadread_tcga: n=379 Spearman vs slide-8 CRC tumor (n=51): MAE 0.192, r 0.548, mean offdiag ours 0.086 vs slide 0.257; random-51 sampling MAE 0.104
+   CRC tumor PCA [20.7, 12.8]
+   CRC vs BRCA tumor Spearman matrices (same pipeline): r 0.661
+coadread_tcga_pan_can_atlas_2018: n=592 Spearman vs slide-8 CRC tumor (n=51): MAE 0.202, r 0.663, mean offdiag ours 0.074 vs slide 0.257; random-51 sampling MAE 0.107
+   CRC tumor PCA [20.9, 17.8]
+   CRC vs BRCA tumor Spearman matrices (same pipeline): r 0.678

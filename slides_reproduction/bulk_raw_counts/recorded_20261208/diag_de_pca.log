@@ -1,0 +1,21 @@
+deseq_norm 17 best sc 17 MAE 0.0131 max 0.022 within_rounding 2/15 | sig t range 12 13 | sig w range 12 14
+deseq_norm 18 best sc 17 MAE 0.0131 max 0.022 within_rounding 2/15 | sig t range 13 14 | sig w range 13 15
+tpm_unstranded 17 best sc 15 MAE 0.0779 max 0.524 within_rounding 0/15 | sig t range 10 12 | sig w range 11 12
+tpm_unstranded 18 best sc 15 MAE 0.0779 max 0.524 within_rounding 0/15 | sig t range 11 13 | sig w range 12 13
+unstranded 17 best sc 29 MAE 0.0019 max 0.005 within_rounding 15/15 | sig t range 11 12 | sig w range 12 12
+unstranded 18 best sc 29 MAE 0.0019 max 0.005 within_rounding 15/15 | sig t range 12 13 | sig w range 13 13
+                                   pc1           pc2       
+                                   min    max    min    max
+assay          scaled condition                            
+deseq_norm     False  normal     37.98  37.98  21.70  21.70
+                      tumor      29.55  31.55  14.38  16.01
+               True   normal     30.21  30.21  18.78  18.78
+                      tumor      21.47  22.69  12.36  15.02
+tpm_unstranded False  normal     35.07  35.07  24.90  24.90
+                      tumor      29.59  32.65  12.12  14.22
+               True   normal     34.29  34.29  22.11  22.11
+                      tumor      30.55  34.08  10.69  13.01
+unstranded     False  normal     33.87  33.87  24.20  24.20
+                      tumor      34.40  36.61  13.10  15.02
+               True   normal     34.46  34.46  21.91  21.91
+                      tumor      35.54  36.95  10.27  12.71

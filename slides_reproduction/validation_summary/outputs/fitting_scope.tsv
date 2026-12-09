@@ -1,0 +1,5 @@
+population	stage	fitting_scope	graph_scope	observations	kuiper_V	mean_resultant_length_R	histogram_max_density_per_radian
+malignant	expanded_minibulk	separate_population	population	10000	0.4317962201345963	0.5360491893788624	0.4062270767477089
+epithelial_all	expanded_minibulk	separate_population	population	10000	0.057626429844122	0.0901949552617791	0.2211617089204734
+malignant	expanded_minibulk	common_equal_population_mass	population	10000	0.3211580529571212	0.4798742712906111	0.4142484858795396
+epithelial_all	expanded_minibulk	common_equal_population_mass	population	10000	0.2557288463111745	0.3846727435546305	0.4560744049240851
