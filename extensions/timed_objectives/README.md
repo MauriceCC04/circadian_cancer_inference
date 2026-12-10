@@ -1,0 +1,94 @@
+# Timed-data objective comparison (exploratory extension)
+
+**Status:** code, unit tests and a synthetic smoke run only. No biological results yet.
+This is slide 26 future work (validation on timed data), not a reproduction of slides 10–25,
+and nothing here is cited as evidence in `slides_reproduction/SLIDE_VALIDATION_REPORT.md`.
+
+## Question
+
+Slides 12 and 22–23 read a uniform inferred phase distribution as a functional clock and
+clustering as disruption. The phases come from a model trained with a uniformity loss.
+The question is whether that loss produces the uniformity it is later used to detect.
+On data where the true collection times are known and deliberately made non-uniform,
+does each objective:
+
+1. recover held-out collection time, and
+2. report phase concentration that follows the truth, not the loss?
+
+## Data
+
+Droin et al. 2021 mouse hepatocytes, [GSE145197](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145197).
+Ten mice, one each sacrificed at ZT0 (3 mice), ZT6 (2), ZT12 (3) and ZT18 (2).
+QC, clock-panel eligibility and the 500-cell-per-mouse sample (seed 321) are the same as in
+`slides_reproduction/validate_timed_hepatocytes.py`, so both benchmarks use the same cells.
+All genes are kept for the seed-free arms.
+
+## Arms
+
+| Factor | Levels | Source of the idea |
+|---|---|---|
+| Objective | `cyclops_uniformity` (λ = 0.1, T = 2, lr = 0.003: the frozen slides reconstruction), `cyclops_plain` (λ = 0), `cosine_l1`, `distance_preserving` | Slides; PROTECT/PENN; DCPR |
+| Genes | `clock` (slides panel minus CSNK1D/E and RORB), `screened` (seed-free, clock genes excluded), `mixed` (both) | Slides; PENN/DCPR |
+| Input | `single` cells; `random` same-mouse pools of k = 50; `knn` same-mouse cosine KNN, k = 50 | Control; slides 17–19 |
+| True times | `balanced` (all mice), `half_cycle` (ZT0 + ZT6 mice only), `dominant` (ZT0 mice keep all cells, others 100) | This design |
+
+All objectives share the reconstruction's encoder: linear to R², normalized onto the unit circle.
+
+- **`cosine_l1`.** PROTECT's final loss fits each feature as `L + A cos(ωφ + ψ)` with absolute
+  error (q = 1, λ = 0). With a fixed 24-hour period, that curve is exactly a linear decoder from
+  the circle, which is what CYCLOPS already uses. So this arm differs from `cyclops_plain` only
+  in using L1 instead of squared error. The test `test_cosine_curve_equals_linear_decoder`
+  records this identity. The papers' real differences are a deep, layer-wise pretrained encoder
+  and (in PROTECT) a learnable period. Neither is implemented here.
+- **`distance_preserving`.** Reconstruction MSE plus the cross-entropy between Gaussian pair
+  affinities in the standardized input and on the circle (DCPR's second loss term). The input
+  bandwidth is the median squared distance; the circle bandwidth is δ = 1. DCPR's exact
+  bandwidths are not recoverable from the paper text.
+- **`screened`.** Rough order from the first two principal components of training cells (DCPR's
+  pre-sort; PENN uses MDE instead). Every candidate gene is cosinor-fitted to that order, and the
+  top 100 by F-test are kept. Candidates are the 2,000 most variable genes detected in ≥ 10% of
+  training cells. Clock-panel genes are excluded, so their fit to the inferred phase
+  (`clock_gene_cosinor_r2`) is an independent check. Selection uses training mice only.
+- **Left out on purpose.** DCPR's cosinor-fitted input, which makes the input periodic by
+  construction; its attention and matrix-factorization modules; and PROTECT's outlier removal.
+
+## Readouts and what they would establish
+
+- **`lomo_mae_hours`, `permutation_p`.** Leave-one-mouse-out error in hours. Rotation and
+  reflection are learned from training mice only. The null permutes whole-mouse times. This tests
+  whether the angle tracks collection time at all (the slides never test this).
+- **`inferred_R_mouse_means` vs `true_R_collection_times`, and their difference.** This is the
+  phase-concentration readout. If `cyclops_uniformity` stays near R = 0 in `half_cycle` and
+  `dominant` (true R ≈ 0.72 and higher), while the other objectives follow the truth, then the
+  slides' uniformity readout is set by the loss.
+- **`kuiper_V_cells_equal_mouse`.** The slides' statistic, on cells.
+- **`knn` vs `random` at equal k.** Does choosing neighbours by expression add accuracy, or only
+  concentration (slides 17–19)?
+- **`clock_gene_cosinor_r2` in the `screened` arm.** Do the held-out clock genes follow a cycle
+  found without them? In liver, the screen may instead pick up zonation; inspect the selected
+  genes before interpreting this.
+
+In `half_cycle` the five mice allow only ten distinct label permutations, so the smallest
+attainable p is about 0.1; that scenario is for the concentration readout, not for testing.
+
+Limits: one tissue in mouse, four scheduled times, ten mice (five in `half_cycle`). Collection
+time is not each cell's own phase. Hepatic zonation and library effects can carry signal.
+Nothing here transfers directly to human breast cancer.
+
+## Run
+
+```bash
+pip install -r slides_reproduction/requirements.txt   # numpy, scipy, pandas, threadpoolctl
+python -m unittest discover -s extensions/timed_objectives/tests -v   # ~30 s
+# synthetic smoke run (no download)
+python extensions/timed_objectives/benchmark.py --source synthetic --epochs 60 --restarts 1 --out /tmp/syn
+# real data: archive at slides_reproduction/data/GSE145197/GSE145197_RAW.tar (see run_array.slurm)
+python extensions/timed_objectives/benchmark.py --source droin --workers 8
+```
+
+The full grid is 3 scenarios × 3 gene sets × 3 inputs × 4 objectives × 1 seed = 108 arms. Each
+arm is 11 fits (10 folds plus a full fit), CPU only. A 3,000-cell synthetic arm took about
+8 CPU-minutes at 200 epochs × 3 restarts, so expect roughly 15 CPU-minutes per arm on the
+5,000 Droin cells and about a day of CPU time for the full grid. Use `run_array.slurm` on the HPC
+and `combine.py` to merge the task outputs. Seeds, versions, the git commit and the arguments are
+written to `run_config*.json`. Outputs are `summary.tsv` (one row per arm) and `per_mouse.tsv`.
