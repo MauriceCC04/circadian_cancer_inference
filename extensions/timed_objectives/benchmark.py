@@ -137,7 +137,8 @@ def run_arm(arm, data=None, *, k=50, permutations=999, fit_overrides=None, n_scr
         cols, x = features(train)
         model, diag = fit(x[train], cfg)
         axes[i] = mouse_means(model.predict(x), mouse, mice)
-        fold_notes.append(dict(held_out=held, n_features=len(cols), collapsed=diag["collapsed_R_above_0_999"]))
+        fold_notes.append(dict(held_out=held, n_features=len(cols), collapsed=diag["collapsed_R_above_0_999"],
+                               late=diag["late_improvement_share"], epoch=diag["selected_epoch"]))
     if not np.isfinite(axes).all():
         lomo = dict(lomo_mae_hours=np.nan, lomo_median_error_hours=np.nan, permutation_p=np.nan)
         errors0 = np.full(len(mice), np.nan)
@@ -173,6 +174,11 @@ def run_arm(arm, data=None, *, k=50, permutations=999, fit_overrides=None, n_scr
         r2 = float(np.mean(1 - np.sum((xs - design @ beta)**2, 0) / np.sum(xs**2, 0)))
     full = dict(
         full_collapsed=diag["collapsed_R_above_0_999"],
+        # Convergence: share of the total objective drop that happened in the last quarter of training.
+        full_late_improvement_share=diag["late_improvement_share"], full_selected_epoch=diag["selected_epoch"],
+        full_gradient_steps_per_restart=diag["gradient_steps_per_restart"], full_objective_trace=diag["objective_trace"],
+        max_fold_late_improvement_share=float(max(f["late"] for f in fold_notes)),
+        median_fold_selected_epoch=float(np.median([f["epoch"] for f in fold_notes])),
         inferred_R_mouse_means=float(abs(np.nanmean(np.exp(1j * means)))),
         true_R_collection_times=float(abs(np.mean(np.exp(1j * true_angles)))),
         inferred_R_cells_equal_mouse=float(abs(np.sum(w * np.exp(1j * phases[ok])))),

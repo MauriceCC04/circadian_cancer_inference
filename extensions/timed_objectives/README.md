@@ -111,6 +111,33 @@ python extensions/timed_objectives/anchored.py --source synthetic --out /tmp/anc
 python extensions/timed_objectives/anchored.py --source droin                               # or run_anchored.slurm
 ```
 
+## More genes, still anchored (`expand.py`)
+
+**Status:** code, tests and a synthetic check. Not yet run on GSE145197.
+
+- **`panel_size`** (DCPR's seed genes from a timed reference, with the rhythms fixed too). Uses the
+  30, 100, 300 or 1,000 most rhythmic genes of the Atger series (`atger_rhythmic_reference.tsv`,
+  1,438 genes with partial R² ≥ 0.5) instead of the ten clock genes. It asks whether more
+  reference genes make pools or single cells usable.
+- **`anchor_expand`** (PENN's two-stage screen, with a real-time first pass). Leave one mouse out.
+  On the other nine: phase from the ten anchored clock genes, then fit every other gene as level +
+  cosine + sine of that phase and keep the best 30, 100 or 300. The held-out mouse's time is then
+  read from those newly found genes alone. Only ten genes need a known rhythm. Checks: random
+  gene sets of the same size, label permutations, the share of selected genes that are rhythmic
+  in the independent reference, and how close their learned peak times are to the reference.
+  Because the clock genes are excluded from the selected set, this is also time evidence that is
+  independent of the anchor panel (the kind slides 24–25 lack).
+
+## Training length
+
+The first runs used the frozen slides-reconstruction budget (200 epochs, 3 restarts, batch 256,
+learning rate 0.003). The Census fits had 10,000 rows, so 8,000 gradient steps per restart. The
+timed fits have 2,000–4,900 rows, so 1,600–4,000 steps. On synthetic cells, the `cyclops_plain`
+and `cosine_l1` arms were not converged at 200 epochs in `half_cycle`
+(`results/synthetic_epochs_check/`). The grid is therefore being re-run at 1,000 epochs
+(`results/droin_epochs1000_v1/`). Until then, treat the `droin_v1` results for those two losses
+as provisional. Summaries now record `full_objective_trace` and the selected epoch.
+
 ## Run
 
 ```bash

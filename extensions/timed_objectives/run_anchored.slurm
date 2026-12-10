@@ -3,7 +3,6 @@
 # Submit from the directory that holds extensions/ and slides_reproduction/, e.g. ~/buffa_timed:
 #   sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=timed_anchor \
 #     --cpus-per-task=2 --mem=8G --time=00:30:00 \
-#     --mail-type=ALL --mail-user=<your address> \
 #     --output=logs/%x_%j.out --error=logs/%x_%j.err extensions/timed_objectives/run_anchored.slurm
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit from the repository root}"

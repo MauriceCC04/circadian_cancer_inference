@@ -52,5 +52,11 @@ if __name__ == "__main__":
     ap.add_argument("table", type=Path, help=f"download from {URL}")
     ap.add_argument("--out", type=Path, default=HERE / "atger_clock_reference.tsv")
     args = ap.parse_args()
-    harmonic_reference(pd.read_csv(args.table, sep="\t"), clock_panel()).to_csv(
-        args.out, sep="\t", index=False, float_format="%.6g")
+    table = pd.read_csv(args.table, sep="\t")
+    harmonic_reference(table, clock_panel()).to_csv(args.out, sep="\t", index=False, float_format="%.6g")
+    # Genome-wide table for the panel-size experiment: every uniquely named gene with partial R^2 >= 0.5.
+    symbols = table.Gene_Symbol.astype(str).str.upper().replace({"BMAL1": "ARNTL"})
+    unique = sorted(g for g, n in symbols.value_counts().items() if n == 1 and g != "NAN")
+    wide = harmonic_reference(table, unique)
+    wide = wide[wide.partial_r2 >= 0.5].sort_values(["partial_r2", "gene"], ascending=[False, True])
+    wide.to_csv(args.out.with_name("atger_rhythmic_reference.tsv"), sep="\t", index=False, float_format="%.6g")

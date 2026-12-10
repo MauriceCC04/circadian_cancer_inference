@@ -186,6 +186,7 @@ def fit(x, cfg: FitConfig):
     evaluation = np.sort(eval_rng.choice(len(train), min(len(train), cfg.evaluation_size), replace=False))
     eval_affinity = input_affinities(train[evaluation]) if cfg.objective == "distance_preserving" else None
     best, best_score, selected = None, np.inf, None
+    history = []
     for restart in range(cfg.restarts):
         rng = np.random.default_rng(np.random.SeedSequence([cfg.seed, restart]))
         params = {
@@ -200,6 +201,7 @@ def fit(x, cfg: FitConfig):
         for epoch in range(cfg.epochs + 1):
             if epoch % cfg.evaluation_every == 0 or epoch == cfg.epochs:
                 score, _, _ = objective_and_gradients(params, train[evaluation], cfg, affinities=eval_affinity)
+                history.append((restart, epoch, float(score)))
                 if np.isfinite(score) and score < best_score:
                     best_score, best = score, {k: v.copy() for k, v in params.items()}
                     selected = (restart, epoch)
@@ -226,7 +228,14 @@ def fit(x, cfg: FitConfig):
     model = PhaseModel(best, mean, scale, active, asdict(cfg))
     phases = model.predict(x)
     r = float(abs(np.nanmean(np.exp(1j * phases))))
-    diagnostics = {"selected_restart": selected[0], "selected_epoch": selected[1],
+    # Convergence of the selected restart: how much the evaluation objective still moved late in training.
+    trace = {e: v for r, e, v in history if r == selected[0]}
+    at = lambda fraction: trace[min(trace, key=lambda e: abs(e - fraction * cfg.epochs))]
+    span = abs(at(0.0) - min(trace.values())) or 1.0
+    diagnostics = {"objective_trace": ";".join(f"{e}:{v:.5g}" for e, v in sorted(trace.items())),
+                   "late_improvement_share": float((at(0.75) - at(1.0)) / span),
+                   "gradient_steps_per_restart": int(cfg.epochs * max(1, int(np.ceil(len(train) / cfg.batch_size)))),
+                   "selected_restart": selected[0], "selected_epoch": selected[1],
                    "selected_objective": float(best_score), "active_features": int(active.sum()),
                    "train_rows": len(x), "train_resultant_R": r, "collapsed_R_above_0_999": r > 0.999}
     return model, diagnostics

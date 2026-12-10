@@ -96,8 +96,13 @@ def synthetic_peaks():
     return peaks
 
 
+def synthetic_rhythmic_peaks(seed, n):
+    """Peak ZT of the optional extra rhythmic genes RHY0..RHY{n-1} (log-rate amplitude 0.8)."""
+    return np.random.default_rng(np.random.SeedSequence([seed, 55])).uniform(0, 24, n)
+
+
 def synthetic(seed=7, cells_per_mouse=300, zts=(0, 0, 0, 6, 6, 12, 12, 12, 18, 18), *,
-              n_noise=400, n_axis=150, desync_hours=2.0, clock_scale=1.0):
+              n_noise=400, n_axis=150, desync_hours=2.0, clock_scale=1.0, n_rhythmic=0):
     """Poisson cells with a 24-h clock, a strong non-circadian axis (zonation-like) and noise genes.
 
     The axis is a continuous cell-state gradient unrelated to time, so seed-free
@@ -110,6 +115,11 @@ def synthetic(seed=7, cells_per_mouse=300, zts=(0, 0, 0, 6, 6, 12, 12, 12, 18, 1
     base = np.concatenate([rng.uniform(0.3, 1.5, len(panel)) * clock_scale,
                            rng.uniform(0.5, 3, n_axis), rng.uniform(0.2, 3, n_noise)])
     axis_load = rng.normal(0, 1.2, n_axis)
+    if n_rhythmic:
+        extra_peaks = synthetic_rhythmic_peaks(seed, n_rhythmic)
+        extra_rng = np.random.default_rng(np.random.SeedSequence([seed, 56]))
+        extra_base = extra_rng.uniform(0.5, 3, n_rhythmic)
+        genes = genes + [f"RHY{i}" for i in range(n_rhythmic)]
     rows, mouse, depth, mice = [], [], [], []
     for i, zt in enumerate(zts):
         name = f"SIM{i:02d}"
@@ -121,7 +131,11 @@ def synthetic(seed=7, cells_per_mouse=300, zts=(0, 0, 0, 6, 6, 12, 12, 12, 18, 1
             log_rate[:, j] += 1.0 * np.cos(2 * np.pi * (hours - peaks[g]) / 24)
         log_rate[:, len(panel):len(panel) + n_axis] += np.outer(axis, axis_load)
         rate = np.exp(log_rate) * (lib / 5000)[:, None]
-        rows.append(rng.poisson(rate))
+        block = rng.poisson(rate)
+        if n_rhythmic:  # separate stream, so the default output is unchanged
+            extra_rate = extra_base * np.exp(0.8 * np.cos(2 * np.pi * (hours[:, None] - extra_peaks[None, :]) / 24))
+            block = np.hstack([block, extra_rng.poisson(extra_rate * (lib / 5000)[:, None])])
+        rows.append(block)
         mouse += [name] * cells_per_mouse
         depth.append(lib)
         mice.append(dict(mouse=name, title=f"ZT{zt:02d}", zt=zt, cells=cells_per_mouse))
