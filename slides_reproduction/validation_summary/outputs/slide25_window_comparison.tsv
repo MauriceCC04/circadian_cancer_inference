@@ -1,0 +1,7 @@
+stage	weight	population	genes	mean_abs_peak_error_h	label_permutation_null_mean_h	label_permutation_p	reflection	peak_spread_R_fitted	peak_spread_R_slide	positive_vs_Ebox_arm_gap_h_fitted	positive_vs_Ebox_arm_gap_h_slide
+core_single_cell	0.15	malignant	21	3.99	4.676	0.01649	True	0.2183	0.8358	4.026	0.21
+core_single_cell	0.15	epithelial_all	21	3.735	4.216	0.1379	True	0.4422	0.5831	3.49	2.085
+core_minibulk	0.15	malignant	21	4.883	4.985	0.3513	True	0.1337	0.8358	5.78	0.21
+core_minibulk	0.15	epithelial_all	21	4.303	4.554	0.2654	False	0.2801	0.5831	6.123	2.085
+expanded_minibulk	0.2	malignant	21	2.362	3.307	0.001499	True	0.5938	0.8358	1.341	0.21
+expanded_minibulk	0.2	epithelial_all	21	3.163	4.035	0.02199	False	0.5253	0.5831	5.082	2.085

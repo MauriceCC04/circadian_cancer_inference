@@ -1,0 +1,9 @@
+cell_type	dataset_id	cells	dataset_scoped_donors	cells_without_donor	dataset_title	collection_id	dataset_version_id	slide	deck_cells	difference_from_deck	absolute_difference
+luminal adaptive secretory precursor cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	186627	55	0	HBCA - global	48259aa8-f168-4bf5-b797-af8e88da6637	6f77d383-7c5c-4d60-8418-03cf0754ce00	14	34284	152343	152343
+luminal adaptive secretory precursor cell of mammary gland	975e13b6-bec1-4eed-b46a-9be1f1357373	186627	55	0	HBCA - epithelial	48259aa8-f168-4bf5-b797-af8e88da6637	ef4170bf-d4b5-4a39-9ef0-2a24de913417	14	34284	152343	152343
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	362097	286	0	Integrated HBCA	48259aa8-f168-4bf5-b797-af8e88da6637	56f8ccc2-eca4-471c-b564-afbc316b1b50	14	34284	327813	327813
+luminal hormone-sensing cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	124423	55	0	HBCA - global	48259aa8-f168-4bf5-b797-af8e88da6637	6f77d383-7c5c-4d60-8418-03cf0754ce00	14	24923	99500	99500
+luminal hormone-sensing cell of mammary gland	975e13b6-bec1-4eed-b46a-9be1f1357373	124423	55	0	HBCA - epithelial	48259aa8-f168-4bf5-b797-af8e88da6637	ef4170bf-d4b5-4a39-9ef0-2a24de913417	14	24923	99500	99500
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	281239	286	0	Integrated HBCA	48259aa8-f168-4bf5-b797-af8e88da6637	56f8ccc2-eca4-471c-b564-afbc316b1b50	14	24923	256316	256316
+lactocyte	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	15973	16	0	Single-Cell RNA Sequencing of Breast Tissues: Cell Subtypes and Cancer Risk Factors	99f1515b-46a2-4bc4-94c3-f62659dc1eb4	380f5dea-b916-41ab-a953-8cdf12b2409c	15	763	15210	15210
+progenitor cell of mammary luminal epithelium	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	13702	16	0	Single-Cell RNA Sequencing of Breast Tissues: Cell Subtypes and Cancer Risk Factors	99f1515b-46a2-4bc4-94c3-f62659dc1eb4	380f5dea-b916-41ab-a953-8cdf12b2409c	15	678	13024	13024

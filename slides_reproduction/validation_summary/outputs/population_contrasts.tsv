@@ -1,0 +1,5 @@
+seed	uniformity_weight	graph_panel	model_panel	malignant_minus_epithelial_all_kuiper_V	malignant_minus_epithelial_all_histogram_max_density_per_radian	malignant_minus_epithelial_all_von_mises_max_density_per_radian	malignant_minus_epithelial_all_mean_resultant_length_R	interpretation
+20261203	0.1	core	core	0.1003489013419276	0.2039729750665506	0.0428043326682685	0.1045491892941526	Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203	0.1	core	expanded	0.3782599740784956	0.4348749665042469	0.1936337119408546	0.4284880485774566	Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203	0.1	expanded	core	0.2298917792647147	0.1907949457785431	0.0813623907139611	0.2722043666550721	Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.
+20261203	0.1	expanded	expanded	0.333311244890224	0.1627200138171358	0.1197644568915324	0.3789576339840657	Separate fitted models; descriptive contrast only; donor/source-study confounding unresolved.

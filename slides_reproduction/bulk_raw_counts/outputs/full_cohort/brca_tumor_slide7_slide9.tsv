@@ -1,0 +1,5 @@
+sample_set	n	slide7_tumor_mae	slide7_tumor_max_abs_err	slide7_tumor_frac_within_0.0051	slide7_tumor_r_with_slide	slide9_pc1_pc2
+all_primary_tumor_samples	1111	0.0047	0.02	0.654	1.0	[36.39, 11.88]
+one_tumor_per_patient	1095	0.0183	0.062	0.235	0.993	[36.51, 11.41]
+all_samples_tumor_plus_normal	1224	0.0387	0.184	0.14	0.961	[35.93, 11.77]
+paired_tumors_one_per_patient	113	0.0667	0.272	0.029	0.908	[35.54, 10.65]

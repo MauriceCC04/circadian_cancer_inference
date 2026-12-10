@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "d81f6476f2e38ad06c257c227d6777ca4fad6ea1d5509ffea2e6da17d8376877",
+  "fit_identity": {
+    "job": "regularization/core_single_cell/epithelial_all/lambda_1_seed_20261203",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 1.0,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "0c6be9b41e3b0813f6b56c874e15d72878bc2c7e31c464ad09b1843b9927172b",
+    "row_ids_sha256": "df4144bf204e9892e9619e2089dbbcefafca9b96582a5e829f9e4f0f7bb99642",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "921328415e2c408007a5ade96fda167a41232a4748e317628ed4c1578f6a8657",
+    "preparation_diagnostics_sha256": "784346e634718ffb10501e5cb6ca9b9554ac6a771f345fc0f6833f2e4a0793b9"
+  },
+  "fit_identity_sha256": "68340aac664478c801058e85a2b0fde6426cffa8fc64a005ff935d321c61c71d",
+  "output_sha256": {
+    "fit_identity.json": "24e65ef52a6f81cfa87911dca2df92711e185a35a57b009a99c11f0ff4486917",
+    "graph_diagnostics.json": "96d03c214a06f6278bfccdc67c1577b51189718c7764dad8d35ba4d8762131ae",
+    "latent_phase_diagnostics.npz": "9baaf63010c745acec4f3d509364683d39ba1d72638901d66e9fb2cf8755e195",
+    "model.npz": "2741bc8a36c7612a236030b974ca57444d04df1608fbad973fdad7ddf4ce0b09",
+    "model_diagnostics.json": "9b9a86c0d37c655da07f1612c939cbf8838491e9c584c6def079fb064c33ae7b",
+    "phases.npz": "b801ee06c231d3c26dab0ed1bb6beb382a66344f9aa849a368c36473f7d4b9f5",
+    "training_losses.tsv": "e8883c7e8ce7f79d12a3a8d38f31e7bcf198b4c0eb3333018bea1eb5a2576e44"
+  },
+  "completed_utc": "2026-12-09T07:49:22.790979+00:00"
+}

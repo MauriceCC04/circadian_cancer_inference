@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "aaf3b5c8108ec94c561c021e1a5476d6fad21a78b12d5791018f6b52f1ed40ff",
+  "fit_identity": {
+    "job": "null/null_2/core_single_cell/epithelial_all",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.2,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "fd1ea6894385ebc42461d94693526f169708fcb6d878818ba8414d817b61b9f3",
+    "row_ids_sha256": "4266e8dfacd8be845256dccb1dfacaf255f2cf16cf4940f1d8c89a99d86d5e83",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "348885f9be632d5b5fa4d0b57678588500bcc1d1c49e458eb43bb1b9b6a34746",
+    "preparation_diagnostics_sha256": "1bceabc76f0ba23ba5a6c38cfb7047392da81c7f2a8ac638a3f49b6024abf9b8"
+  },
+  "fit_identity_sha256": "86222d89d885c114ad1877cb90f731ec6ba9f4b832a0f9440fa9a3bb58f54ab7",
+  "output_sha256": {
+    "fit_identity.json": "59b3684c8266b79dffc0ce426f52f43dfbbd80bfc0cb5fd54f745a0fc84e8978",
+    "graph_diagnostics.json": "a3aa651436abca2469d93cd2c6e2e5a87c0c5526138ca2d8c3a19570639d8353",
+    "latent_phase_diagnostics.npz": "742a908637cf7b58d383f259104f27fc86b5ebaf4e5388fe4cc5366152284830",
+    "model.npz": "43d426c86449a0b91b7e7bea27c061a1771f689f53c3035f9123ee53faac99f4",
+    "model_diagnostics.json": "5b8bd212ce4b0488b133e2f9f7f88cf1c7857a8824b2e66c8c3bdb3f0ef5d05e",
+    "phases.npz": "3ef4324bdd2750bd222592b045012d31fd8a49425a960d0455f79f29647af233",
+    "training_losses.tsv": "97ec18c521b69605e474e24ff55fdd92b159884d1e7a318adf81f17560524ecc"
+  },
+  "completed_utc": "2026-12-09T19:11:50.780913+00:00"
+}

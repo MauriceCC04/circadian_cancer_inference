@@ -1,3 +1,5 @@
+> **Superseded (2026-12-09).** The current status is in [SLIDE_VALIDATION_REPORT.md](SLIDE_VALIDATION_REPORT.md). This file is kept unchanged below as a historical record. Known outdated statements: (1) bulk slides 6–9 *are* reproduced exactly from raw STAR counts (see `bulk_raw_counts/`); the TPM-based discrepancies listed here are explained by that preprocessing difference; (2) biological Census fits *were* executed (30 main, 72 regularisation, 63 HPC control fits; `reproduction_results/review_evidence_20261208/`); (3) Pal, mouse-liver and kinase-peak work exists in the repository and is listed in [SIDE_ANALYSES.md](SIDE_ANALYSES.md).
+
 # Slide-by-slide reproduction checklist
 
 **Latest status:** [current continuation checklist](reproduction_results/continuation_20261203/SLIDE_CHECKLIST.tsv) and [execution report](EXECUTION_20261203.md). This detailed initial checklist is retained as historical documentation; the new attached PDF has been independently inspected on every page.

@@ -1,0 +1,244 @@
+{
+  "status": "passed",
+  "identity": {
+    "source_manifest_sha256": "9efa96d1ca542c499106e90b78ac9c544789c160f9416c78444f7202d20968f1",
+    "scientific_fingerprint": {
+      "model.py": "efd3fd5ad4a0465084687f6bd52dc981fbfe686daf272dec33371ce3097fb81f",
+      "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+      "cohort.py": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+      "aggregation.py": "7b0b75f3ddb4fea0249dfb08bf93cc80f0c44950b0e721ce85779824998bd912",
+      "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+      "pipeline.py": "b17d6b21d4bcc890c2baa2444c244761190f0233a909077553b5b48085e9e328",
+      "gpu_backend.py": "c47ad9ee86d2399b0f74f2a3a0ae9d4ce270815ec897cc9771d77e8a97c27705"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "platform": "Linux-5.14.0-687.5.3.el9_8.x86_64-x86_64-with-glibc2.34",
+      "machine": "x86_64",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.6.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "cuda_backend": {
+        "backend": "torch_cuda_fp64_v1",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "driver": [
+          "610.43.02"
+        ],
+        "device_name": "NVIDIA A100 80GB PCIe MIG 4g.40gb",
+        "capability": [
+          8,
+          0
+        ],
+        "memory_bytes": 42144366592,
+        "multiprocessors": 56,
+        "dtype": "float64",
+        "tf32": false,
+        "deterministic": true,
+        "cublas_workspace": ":4096:8",
+        "torch_build": "PyTorch built with:\n  - GCC 11.2\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - CUDA Runtime 12.8\n  - NVCC architecture flags: -gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120;-gencode;arch=compute_120,code=compute_120\n  - CuDNN 90.7.1\n  - Magma 2.6.1\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=e2d141dbde55c2a4370fac5165b0561b6af4798b, CUDA_VERSION=12.8, CUDNN_VERSION=9.7.1, CXX_COMPILER=/opt/rh/gcc-toolset-11/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=1 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.7.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+        "threads": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    "config_sha256": "56d73fcd38bc846b30e95c3905895a63fcf0296b9c35c666f98536dd6a0b9dd3",
+    "freeze_sha256": "b97fdf3920ab3a08439f29ab848d72edb89f8c88abe9b0283a1a874b084cd8c4",
+    "export_sha256": "fc64ac1dbb49b64b2936743283a2c662ebbf1cbc9783a59c34ecd7dffc867da1",
+    "gate_sha256": "057140198433b5c0982120f0874d3b5944c57e8bd2fbc571760386b83e6eae3c"
+  },
+  "results": {
+    "random_knn": {
+      "queries": 4,
+      "references": 133,
+      "k": 10,
+      "cpu_seconds": 0.004331424832344055,
+      "gpu_seconds": 0.25303072412498295,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0
+    },
+    "tied_knn": {
+      "queries": 2,
+      "references": 104,
+      "k": 50,
+      "cpu_seconds": 0.00022756005637347698,
+      "gpu_seconds": 0.0015554821584373713,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0
+    },
+    "cross_tile_ties": {
+      "queries": 2,
+      "references": 33100,
+      "k": 50,
+      "cpu_seconds": 0.0014016369823366404,
+      "gpu_seconds": 0.0030707749538123608,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0
+    },
+    "synthetic_integration": {
+      "evidence_kind": "synthetic_software_test",
+      "cells": 360,
+      "robustness_fits": 46,
+      "robustness_resume_new_fits": 0,
+      "factorial_arms": 8,
+      "factorial_manifests_preserved": true
+    },
+    "synthetic_fit": {
+      "cpu_seconds": 0.007858149008825421,
+      "gpu_seconds": 0.18224502983503044,
+      "phase_alignment": 1.0,
+      "cpu_kuiper": 0.19700882849110685,
+      "gpu_kuiper": 0.19700882849110685,
+      "cpu_objective": 0.7410424440891401,
+      "gpu_objective": 0.7410424440891401,
+      "cpu_reconstruction": 0.9100922777936923,
+      "gpu_reconstruction": 0.9100922777936923,
+      "cpu_selected": [
+        0,
+        3
+      ],
+      "gpu_selected": [
+        0,
+        3
+      ]
+    },
+    "malignant_core_panel_knn": {
+      "queries": 64,
+      "references": 249523,
+      "k": 50,
+      "cpu_seconds": 0.22512962785549462,
+      "gpu_seconds": 0.014791609952226281,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0,
+      "max_averaged_expression_difference": 0.0,
+      "mean_averaged_expression_difference": 0.0
+    },
+    "malignant_short_fit": {
+      "cpu_seconds": 0.34434521896764636,
+      "gpu_seconds": 0.24979559192433953,
+      "phase_alignment": 1.0,
+      "cpu_kuiper": 0.052647333449379774,
+      "gpu_kuiper": 0.052647333449379774,
+      "cpu_objective": 0.7178853443311417,
+      "gpu_objective": 0.7178853443311417,
+      "cpu_reconstruction": 0.9556142799080171,
+      "gpu_reconstruction": 0.9556142799080171,
+      "cpu_selected": [
+        0,
+        3
+      ],
+      "gpu_selected": [
+        0,
+        3
+      ]
+    },
+    "malignant_full_setting_subset_fit": {
+      "cpu_seconds": 14.220085023902357,
+      "gpu_seconds": 2.3763377948198467,
+      "phase_alignment": 0.9999999998758717,
+      "cpu_kuiper": 0.1505594527855008,
+      "gpu_kuiper": 0.15055946545950244,
+      "cpu_objective": 0.6743710584589134,
+      "gpu_objective": 0.6743710417173211,
+      "cpu_reconstruction": 0.8711198324292062,
+      "gpu_reconstruction": 0.8711198363440197,
+      "cpu_selected": [
+        2,
+        200
+      ],
+      "gpu_selected": [
+        2,
+        200
+      ]
+    },
+    "malignant_expanded_panel_knn": {
+      "queries": 64,
+      "references": 352628,
+      "k": 50,
+      "cpu_seconds": 0.3387701620813459,
+      "gpu_seconds": 0.04407272697426379,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0,
+      "max_averaged_expression_difference": 0.0,
+      "mean_averaged_expression_difference": 0.0
+    },
+    "epithelial_all_core_panel_knn": {
+      "queries": 64,
+      "references": 929365,
+      "k": 50,
+      "cpu_seconds": 0.8725462560541928,
+      "gpu_seconds": 0.03735218499787152,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0,
+      "max_averaged_expression_difference": 0.0,
+      "mean_averaged_expression_difference": 0.0
+    },
+    "epithelial_all_short_fit": {
+      "cpu_seconds": 0.33614979102276266,
+      "gpu_seconds": 0.20389980101026595,
+      "phase_alignment": 1.0,
+      "cpu_kuiper": 0.035596879500419676,
+      "gpu_kuiper": 0.035596879500419676,
+      "cpu_objective": 0.7394557201374793,
+      "gpu_objective": 0.7394557201374793,
+      "cpu_reconstruction": 0.9588236913758472,
+      "gpu_reconstruction": 0.958823691375847,
+      "cpu_selected": [
+        0,
+        3
+      ],
+      "gpu_selected": [
+        0,
+        3
+      ]
+    },
+    "epithelial_all_full_setting_subset_fit": {
+      "cpu_seconds": 14.007134385872632,
+      "gpu_seconds": 2.3698004479520023,
+      "phase_alignment": 1.0,
+      "cpu_kuiper": 0.09084439462427452,
+      "gpu_kuiper": 0.09084439462472021,
+      "cpu_objective": 0.6751669688992874,
+      "gpu_objective": 0.6751669688993059,
+      "cpu_reconstruction": 0.8788218348740785,
+      "gpu_reconstruction": 0.8788218348740893,
+      "cpu_selected": [
+        2,
+        200
+      ],
+      "gpu_selected": [
+        2,
+        200
+      ]
+    },
+    "epithelial_all_expanded_panel_knn": {
+      "queries": 64,
+      "references": 1022303,
+      "k": 50,
+      "cpu_seconds": 1.0302985219750553,
+      "gpu_seconds": 0.058238829020410776,
+      "order_changed_rows": 0,
+      "membership_changed_rows": 0,
+      "max_distance_error": 0.0,
+      "max_averaged_expression_difference": 0.0,
+      "mean_averaged_expression_difference": 0.0
+    }
+  },
+  "pilot_only": true,
+  "cells": 1430625,
+  "genes": 38,
+  "peak_cuda_allocated_bytes": 1468901888,
+  "peak_cuda_reserved_bytes": 1478492160
+}

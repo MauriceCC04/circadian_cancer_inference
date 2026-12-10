@@ -1,0 +1,13 @@
+normal: log2 library size SD 0.340; range 28.5-97.0 M protein-coding reads
+  raw_counts         mean gene~depth r +0.440 | mean off-diag Pearson 0.276 | PC1/PC2 34.5/21.9 | |r(PC1,depth)| 0.76
+  deseq_size_factor  mean gene~depth r +0.016 | mean off-diag Pearson 0.028 | PC1/PC2 30.2/18.8 | |r(PC1,depth)| 0.34
+  tpm                mean gene~depth r -0.046 | mean off-diag Pearson 0.212 | PC1/PC2 34.3/22.1 | |r(PC1,depth)| 0.17
+tumor: log2 library size SD 0.414; range 16.2-97.4 M protein-coding reads
+  raw_counts         mean gene~depth r +0.472 | mean off-diag Pearson 0.295 | PC1/PC2 36.2/12.7 | |r(PC1,depth)| 0.79
+  deseq_size_factor  mean gene~depth r +0.024 | mean off-diag Pearson 0.057 | PC1/PC2 21.9/15.0 | |r(PC1,depth)| 0.03
+  tpm                mean gene~depth r +0.073 | mean off-diag Pearson 0.245 | PC1/PC2 32.4/13.0 | |r(PC1,depth)| 0.14
+
+Delta(T-N) under each recipe, paired 113 (sc29):
+  raw_counts         r(delta, slide delta) 0.925; slide top10 signs kept 10/10; values [np.float64(0.697), np.float64(0.522), np.float64(0.61), np.float64(0.565), np.float64(-0.626), np.float64(-0.598), np.float64(0.455), np.float64(-0.443), np.float64(0.427), np.float64(0.425)]; overlap with own top10 8/10; pairs |d|>0.3: +16 / -10
+  deseq_size_factor  r(delta, slide delta) 0.842; slide top10 signs kept 10/10; values [np.float64(0.92), np.float64(0.434), np.float64(0.805), np.float64(0.513), np.float64(-0.492), np.float64(-0.441), np.float64(0.729), np.float64(-0.2), np.float64(0.433), np.float64(0.51)]; overlap with own top10 6/10; pairs |d|>0.3: +26 / -12
+  tpm                r(delta, slide delta) 0.875; slide top10 signs kept 10/10; values [np.float64(0.802), np.float64(0.702), np.float64(0.597), np.float64(0.584), np.float64(-0.892), np.float64(-0.775), np.float64(0.423), np.float64(-0.6), np.float64(0.666), np.float64(0.408)]; overlap with own top10 8/10; pairs |d|>0.3: +28 / -15

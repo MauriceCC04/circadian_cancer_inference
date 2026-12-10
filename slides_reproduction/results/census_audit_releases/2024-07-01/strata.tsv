@@ -1,0 +1,11 @@
+cell_type	dataset_id	cell_type_ontology_term_id	tissue_general	tissue	disease	assay	suspension_type	is_primary_data	cells	dataset_scoped_donors	cells_without_donor
+lactocyte	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	CL:0002325	breast	breast	normal	10x 3' v2	cell	True	15973	16	0
+luminal adaptive secretory precursor cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	CL:4033057	breast	breast	normal	10x 3' v3	cell	True	186627	55	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' transcription profiling	cell	True	4302	3	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v2	cell	True	54167	47	0
+luminal adaptive secretory precursor cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033057	breast	breast	normal	10x 3' v3	cell	True	44662	43	0
+luminal hormone-sensing cell of mammary gland	0ba636a1-4754-4786-a8be-7ab3cf760fd6	CL:4033058	breast	breast	normal	10x 3' v3	cell	True	124423	55	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' transcription profiling	cell	True	1616	3	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v2	cell	True	46304	47	0
+luminal hormone-sensing cell of mammary gland	55003f67-c494-46f1-83fb-902745646379	CL:4033058	breast	breast	normal	10x 3' v3	cell	True	25609	43	0
+progenitor cell of mammary luminal epithelium	9a64bf99-ebe5-4276-93a8-bee9dff1cd47	CL:0009116	breast	breast	normal	10x 3' v2	cell	True	13702	16	0

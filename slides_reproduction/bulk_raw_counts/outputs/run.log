@@ -1,0 +1,76 @@
+{
+  "scenario": 29,
+  "n_pairs": 113,
+  "slide6": {
+    "raw_counts": {
+      "best_scenario": 29,
+      "best_within_rounding_of_15": 15,
+      "n_sig_wilcoxon_range": [
+        12,
+        12
+      ],
+      "n_sig_t_range": [
+        11,
+        12
+      ]
+    },
+    "size_factor": {
+      "best_scenario": 17,
+      "best_within_rounding_of_15": 3,
+      "n_sig_wilcoxon_range": [
+        12,
+        14
+      ],
+      "n_sig_t_range": [
+        12,
+        13
+      ]
+    },
+    "tpm": {
+      "best_scenario": 15,
+      "best_within_rounding_of_15": 1,
+      "n_sig_wilcoxon_range": [
+        11,
+        12
+      ],
+      "n_sig_t_range": [
+        10,
+        12
+      ]
+    },
+    "raw_counts_scenario29": {
+      "n_sig_t": 12,
+      "n_sig_w": 12
+    }
+  },
+  "slide7_normal_pearson_log2_counts": {
+    "mae": 0.0021978164845805385,
+    "max_abs_err": 0.004923802534968824,
+    "within_0.0051": 1.0
+  },
+  "slide8_normal_spearman_counts": {
+    "mae": 0.002627836805708905,
+    "max_abs_err": 0.004988293417282519,
+    "within_0.0051": 1.0
+  },
+  "antiphase_ARNTL_vs_negative_limb_mean_spearman": {
+    "raw_counts_normal": -0.1843671225087025,
+    "raw_counts_tumor": 0.3520888336876841,
+    "size_factor_normal": -0.5534529077117573,
+    "size_factor_tumor": 0.09569623727460243,
+    "tpm_normal": -0.24730520992747357,
+    "tpm_tumor": 0.3244581309468361
+  },
+  "note": "Tumor matrices on slides 7-8 are labelled n=1,113 and are not reproducible from the 113 local pairs; slide-9 tumor PCA is not reproduced. Full cohorts need GDC raw counts."
+}
+ group      recipe  mean_gene_depth_r  mean_offdiag_pearson  pc1_pct  pc2_pct  abs_r_pc1_depth
+normal  raw_counts              0.440                 0.276   34.460   21.914            0.756
+normal size_factor              0.016                 0.028   30.205   18.781            0.340
+normal         tpm             -0.046                 0.212   34.286   22.106            0.172
+ tumor  raw_counts              0.472                 0.295   36.192   12.713            0.790
+ tumor size_factor              0.024                 0.057   21.947   14.963            0.031
+ tumor         tpm              0.073                 0.245   32.443   13.013            0.138
+     recipe  r_with_slide_delta  top10_signs_kept
+ raw_counts               0.925                10
+size_factor               0.842                10
+        tpm               0.875                10

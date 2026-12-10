@@ -1,0 +1,10 @@
+stage	weight	metric	observed_malignant	null_malignant_mean	p_malignant	observed_gap	null_gap_mean	null_gap_min	null_gap_max	p_gap	null_replicates
+core_single_cell	0.15	kuiper_V	0.08743	0.08366	0.1429	0.03507	0.04529	0.03165	0.05272	0.9524	20
+core_single_cell	0.15	histogram_max_density_per_radian	0.3296	0.4005	0.8095	0.03699	0.1345	-0.01364	0.2296	0.9048	20
+core_single_cell	0.15	mean_resultant_length_R	0.1136	0.1014	0.04762	0.04073	0.06266	0.04452	0.09059	1	20
+core_minibulk	0.15	kuiper_V	0.09604	0.0991	0.619	0.03806	0.04272	0.006426	0.07016	0.7619	20
+core_minibulk	0.15	histogram_max_density_per_radian	0.5426	0.5222	0.1905	0.1908	0.1754	0.0573	0.2343	0.4286	20
+core_minibulk	0.15	mean_resultant_length_R	0.09544	0.07967	0.04762	0.04932	0.05106	0.03588	0.06952	0.5714	20
+expanded_minibulk	0.2	kuiper_V	0.1164	0.1084	0.1429	0.07978	0.0678	0.05444	0.07723	0.04762	20
+expanded_minibulk	0.2	histogram_max_density_per_radian	0.3592	0.3164	0.1905	0.1524	0.1115	0.0573	0.1908	0.1905	20
+expanded_minibulk	0.2	mean_resultant_length_R	0.1414	0.127	0.04762	0.09502	0.0959	0.08452	0.1031	0.619	20

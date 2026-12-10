@@ -1,0 +1,4 @@
+recipe	n_tumor	n_normal	r_with_slide_delta	mean_delta	top10_signs_kept
+slide_raw_counts	1111	113	0.9996	0.01533	10
+size_factor	1111	113	0.8956	0.03473	10
+cpm	1111	113	0.9454	0.01188	10

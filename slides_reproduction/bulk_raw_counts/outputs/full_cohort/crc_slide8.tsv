@@ -1,0 +1,4 @@
+sample_set	n	spearman_mae	spearman_max_abs_err	spearman_frac_within_0.0051	spearman_r_with_slide	pearson_log2_mae	pearson_log2_max_abs_err	pearson_log2_frac_within_0.0051	pearson_log2_r_with_slide
+paired_tumors_one_per_patient	50	0.3497	0.72	0.0	0.444	0.3699	0.753	0.0	0.476
+all_primary_tumors	647	0.3266	0.687	0.0	0.543	0.3262	0.718	0.007	0.547
+normals_51	51	0.2119	0.878	0.029	0.342	0.2175	0.937	0.007	0.361

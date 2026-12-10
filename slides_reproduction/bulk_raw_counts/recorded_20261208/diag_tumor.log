@@ -1,0 +1,8 @@
+slide7 tumor mean offdiag 0.291 | slide7 normal 0.276
+STAR raw counts, 113 paired tumors (sc29), Pearson log2: MAE 0.075 max 0.237 within_round 0.03 r(vs slide) 0.884 mean_offdiag 0.295 PCA [36.19 12.71]
+STAR raw counts, all 119 local tumors: MAE 0.082 max 0.242 within_round 0.04 r(vs slide) 0.862 mean_offdiag 0.291 PCA [35.78 13.5 ]
+STAR depth-normalised, 113 paired tumors: MAE 0.239 max 0.689 within_round 0.00 r(vs slide) 0.742 mean_offdiag 0.057
+brca_tcga RSEM all 1093 tumors: MAE 0.209 max 0.512 within_round 0.00 r(vs slide) 0.847 mean_offdiag 0.083 PCA [21.87 16.05]
+brca_tcga RSEM paired-patient subset n=112: MAE 0.214 max 0.559 within_round 0.00 r(vs slide) 0.743 mean_offdiag 0.086 PCA [22.33 13.28]
+brca_tcga_pan_can_atlas_2018 RSEM all 1082 tumors: MAE 0.209 max 0.521 within_round 0.00 r(vs slide) 0.845 mean_offdiag 0.083 PCA [21.88 15.99]
+brca_tcga_pan_can_atlas_2018 RSEM paired-patient subset n=113: MAE 0.211 max 0.558 within_round 0.01 r(vs slide) 0.747 mean_offdiag 0.086 PCA [22.23 13.17]

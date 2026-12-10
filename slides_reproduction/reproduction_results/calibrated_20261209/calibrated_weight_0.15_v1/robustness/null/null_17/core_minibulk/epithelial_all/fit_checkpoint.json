@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "80b408dc97c930a40bbcf8e2cf93efbfc701217ba20bf915b1d07e45634ebbc6",
+  "fit_identity": {
+    "job": "null/null_17/core_minibulk/epithelial_all",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.15,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "d8c6b88dfc993c4a77256f52e61510fb6dbdcea8e744bdb2fcd07e0b9e5396ca",
+    "row_ids_sha256": "b0be8cab697c8c0cc74cd76ff1d3df8f344a3785f78915a9aad7085422ff9dca",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "43733ef0b8b5fc3c7dce6fe7e40a740ce9264efe6877bf4703c1f7bd10cf51cf",
+    "preparation_diagnostics_sha256": "25c800f6a781ca34bdcbc4fdac7157a066d7048777373a7684c0792be069798e",
+    "neighbor_indices_sha256": "a24061ab0c523357a444a560b2c36d4c19918c6ce6744ce4517d469722d9193c",
+    "neighbor_distances_sha256": "fa7ba089867dcd5464ab4665068f14ff057f6b255a5ec5bf4bf54ca07251e86f",
+    "graph_reference_ids_sha256": "66444c8f0dd0b15c7334959e0488ece74036fe90c0cc2bfe612d6087fbb94a56"
+  },
+  "fit_identity_sha256": "6f673ef2312243cde2b0d58f0fbe2563ede175f410ec100048aed32dbf252775",
+  "output_sha256": {
+    "fit_identity.json": "578c2d224bfe63d7ca6ad6bea407598d32f89de33d99cf337c8005388c170cf1",
+    "graph_diagnostics.json": "59c87410f412f0ac7b789d5a1553b3cc0d0d1e350d51ee23bd0e0422581db5f5",
+    "latent_phase_diagnostics.npz": "a8a318267c3d27cb3d33bb6d6d60e2822d1e9717f7db6cb820d7b029f0b80603",
+    "model.npz": "ad6a9955d918061404ab08488a414eb20e87c27a6331102a82cbead53bbfcb2d",
+    "model_diagnostics.json": "552e82d9baa7f30064a67ba579669cc3a56cf61445241cdb356b0425ab0871e7",
+    "phases.npz": "4df9b2ee963e52cd9540da7a78b1cd65b0aaec5263ecc11f25ed3e0753b82730",
+    "training_losses.tsv": "b4444604f728ff2a38753fd772727c1d5ed843d415acc3f6751774602735fef9"
+  },
+  "completed_utc": "2026-12-09T17:19:09.828101+00:00"
+}

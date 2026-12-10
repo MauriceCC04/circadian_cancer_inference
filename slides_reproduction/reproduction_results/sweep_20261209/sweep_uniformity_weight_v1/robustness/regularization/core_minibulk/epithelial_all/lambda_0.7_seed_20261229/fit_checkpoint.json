@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "d81f6476f2e38ad06c257c227d6777ca4fad6ea1d5509ffea2e6da17d8376877",
+  "fit_identity": {
+    "job": "regularization/core_minibulk/epithelial_all/lambda_0.7_seed_20261229",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.7,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261229
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "02442557b6ee938366d5f0f7c6a289182e934e4167b0f54394edf452ab79b2ca",
+    "row_ids_sha256": "2745b28071f9831baaa634109574746b3b40f5642c0d742d124d54f7b1722201",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "ffc0ba3269c3031d91f4d818bda28f5049fbd9274abdbd412807edc13a6024fe",
+    "preparation_diagnostics_sha256": "3c4b4ff6317601c83106bb97245b1d307ec1bdb5965024616e92aa5a61b41d56",
+    "neighbor_indices_sha256": "9398964d1a659f7b5c5526cc178232cc9b35ba674d41dd90239ad7a52a3efb96",
+    "neighbor_distances_sha256": "a6cbbbc0a0fca972b7965d605b2734905c847ed2a3043423e02e8edac6cbc2fe",
+    "graph_reference_ids_sha256": "df4144bf204e9892e9619e2089dbbcefafca9b96582a5e829f9e4f0f7bb99642"
+  },
+  "fit_identity_sha256": "7c70cc19b6ed618fcdb9310c4c51a1c2411cb7151ad1327b046e359e53b92650",
+  "output_sha256": {
+    "fit_identity.json": "7af6daa12929cca4ea32cffa7a3c8a6f285cc23b14817e4e45b0248cfb228538",
+    "graph_diagnostics.json": "a638d7dff0e6ff167e2a10247384ef22963a63f9ac27965c90d7def52d60a0f4",
+    "latent_phase_diagnostics.npz": "621f1a1c08a9ada0e6dd17384a98f7f11be6baa26e89c1b33bf89baf225e5413",
+    "model.npz": "823deec19e8e32d97aa83d059c1d6e4f513051736c6c0ed76b59c2d147c781c8",
+    "model_diagnostics.json": "8bbccfd9be31c62efe0fabd102c444ba3f80837cbaf93e709ae88afff5eba106",
+    "phases.npz": "83a329cc0f331ed5a101a4dfb5705a4b4a7b1cdba700a038c5aec752d8756918",
+    "training_losses.tsv": "9045566a6a512b8ca252555b2daab0ba6ddc06d284ce3b184b74f3dc2962895b"
+  },
+  "completed_utc": "2026-12-09T08:25:27.343883+00:00"
+}

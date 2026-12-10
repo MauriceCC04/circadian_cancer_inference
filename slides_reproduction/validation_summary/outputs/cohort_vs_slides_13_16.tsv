@@ -1,0 +1,10 @@
+population	slide	n_printed	cells	datasets	collections	ratio_repo_to_slide
+basal			127480	4	3	
+basal_myoepithelial	16.0	14493.0	146792	4	3	10.128475815911129
+lactocyte	15.0	763.0	15973	1	1	20.934469200524248
+luminal_epithelial			172875	5	4	
+luminal_hormone_sensing	14.0	24923.0	202209	3	2	8.113349115275048
+luminal_progenitor	15.0	678.0	15396	2	2	22.707964601769913
+luminal_secretory	14.0	34284.0	309745	3	2	9.034680900711702
+malignant	16.0	134563.0	401487	6	4	2.983635917748564
+mammary_epithelial			38668	3	2	

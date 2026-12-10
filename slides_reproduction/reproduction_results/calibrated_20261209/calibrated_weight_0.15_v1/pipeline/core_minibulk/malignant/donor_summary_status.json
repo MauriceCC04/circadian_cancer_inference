@@ -1,0 +1,5 @@
+{
+  "status": "not_assigned",
+  "reason": "Cross-donor or unknown-donor neighborhoods cannot be attributed to their anchor donor for biological inference.",
+  "required_check": "within-donor graph and complete model refits in robustness workflow"
+}

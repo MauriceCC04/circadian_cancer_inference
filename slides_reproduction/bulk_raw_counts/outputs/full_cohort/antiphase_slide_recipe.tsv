@@ -1,0 +1,5 @@
+project	group	n	mean_spearman_ARNTL_vs_negative_limb	mean_offdiag_spearman
+BRCA	normal	113	-0.184	0.279
+BRCA	tumor	1095	0.352	0.278
+CRC	normal	51	-0.235	0.292
+CRC	tumor	624	0.62	0.613
