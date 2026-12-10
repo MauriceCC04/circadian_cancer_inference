@@ -1,8 +1,8 @@
 """Slides 4 and 7-9 on the full TCGA cohorts (GDC STAR unstranded counts, 18 clock genes).
 
 Inputs: data/full/{brca,coad,read}_counts.tsv (fetch_tcga_cohort.R, GDC download 2026-12-09).
-Only the slide recipe can be run: the files hold the clock genes only, so no library sizes and no
-size-factor normalisation (that needs every gene; see the report for the command that adds it).
+This script is the faithful reproduction (slide recipes only). The depth-normalised validation is
+separate: bulk_raw_counts/full_cohort_depth.py.
 
 Recipes as identified on the 113 normals (raw_count_check.py):
   slide 7 = Pearson on log2(count + 1); slide 8 = Spearman on counts; slide 9 = PCA of standardised log2(count + 1).
@@ -118,33 +118,6 @@ for proj, d, m in [("BRCA", brca, bm), ("CRC", crc, crm)]:
 adf = pd.DataFrame(arows)
 adf.to_csv(OUT / "antiphase_slide_recipe.tsv", sep="\t", index=False)
 res["antiphase_slide_recipe"] = adf.to_dict("records")
-# ---- depth-normalised checks, only if fetch_tcga_libsizes.R outputs exist
-libs = {proj: ROOT / f"data/full/{proj.lower()}_libsizes.tsv" for proj in ["BRCA", "COAD", "READ"]}
-if all(f.exists() for f in libs.values()):
-    L = pd.concat([pd.read_csv(f, sep="\t", index_col="barcode") for f in libs.values()])
-    drows = []
-    for proj, d, m in [("BRCA", brca, bm), ("CRC", crc, crm)]:
-        for grp, t in [("normal", "11"), ("tumor", "01")]:
-            bcs = list(one_per_patient(m[m.type == t]) if grp == "tumor" else m[m.type == t].barcode)
-            depth = np.log2(L.loc[bcs, "pc_library"])
-            for recipe, x in [("slide_raw_counts", np.log2(d.loc[G, bcs] + 1)),
-                              ("size_factor", np.log2(d.loc[G, bcs] / L.loc[bcs, "size_factor"].values + 1))]:
-                xt = x.T
-                r = xt.corr(method="spearman")
-                z = StandardScaler().fit_transform(xt.values)
-                pc = PCA(2, svd_solver="full").fit(z)
-                drows.append(dict(project=proj, group=grp, recipe=recipe, n=len(bcs),
-                                  mean_gene_depth_r=round(float(xt.apply(lambda c: np.corrcoef(c, depth)[0, 1]).mean()), 3),
-                                  mean_offdiag_spearman=round(float(r.values[IU].mean()), 3),
-                                  mean_spearman_ARNTL_vs_negative_limb=round(float(np.mean([r.loc[a, b] for a, b in ap])), 3),
-                                  pc1_pc2=[round(float(v), 2) for v in pc.explained_variance_ratio_ * 100],
-                                  abs_r_pc1_depth=round(float(abs(np.corrcoef(pc.transform(z)[:, 0], depth)[0, 1])), 3)))
-    ddf = pd.DataFrame(drows)
-    ddf.to_csv(OUT / "depth_normalised.tsv", sep="\t", index=False)
-    res["depth_normalised"] = ddf.to_dict("records")
-    print(ddf.to_string(index=False))
-else:
-    res["depth_normalised"] = "not run: data/full/*_libsizes.tsv missing (Rscript fetch_tcga_libsizes.R)"
 (OUT / "summary.json").write_text(json.dumps(res, indent=2))
 pd.set_option("display.width", 250)
 print(json.dumps(res["slide4_counts"], indent=1))

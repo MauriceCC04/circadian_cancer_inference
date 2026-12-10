@@ -464,23 +464,43 @@ done
 git add -f reproduction_results/calibrated_20261209 && git commit -m "Add calibrated-weight reproduction and null outputs" && git push
 ```
 
-### 4. Full TCGA cohorts (slides 4, 7–9). **Slide-recipe part done 2026-12-10**; depth-normalised part needs library sizes
+### 4. Full TCGA cohorts (slides 4, 7–9)
 
-The clock-gene counts for all BRCA, COAD and READ samples were downloaded on 2026-12-09 (`data/full/`). `bulk_raw_counts/full_cohort_check.py` runs the slide recipes; results are in the slides 4, 7–8 and 9 sections.
+**4A. Reproduction: done 2026-12-10.** `bulk_raw_counts/full_cohort_check.py` runs the slide recipes on the full GDC clock-gene counts (`data/full/`, downloaded 2026-12-09). Results are in the slides 4, 7–8 and 9 sections.
 
-**Still to run (Mac, from the GDC cache, no new download if complete):** library sizes and size factors, so that the depth checks and the antiphase result can be repeated on the full cohorts.
+**4B. Validation, depth-normalised: implemented, waiting on library sizes.** `bulk_raw_counts/full_cohort_depth.py` is kept separate from 4A because it changes the slides' recipe on purpose. It asks whether the co-expression and PCA picture survives removal of sequencing depth on the full cohorts.
+- **Why library sizes are needed:** the clock-gene files cannot be depth-normalised on their own, because size factors need every gene. GDC is blocked from the cloud session, so the library sizes come from the Mac's GDC cache via `fetch_tcga_libsizes.R`.
+  - It writes `data/full/brca_libsizes.tsv` and `crc_libsizes.tsv`.
+  - CRC is COAD + READ pooled, so it shares one size-factor reference.
+  - It uses the same size-factor rule as the 113-pair analysis.
+- **Recipes:** slide raw counts (for contrast), DESeq2-style size factors (primary), and CPM on the protein-coding library (sensitivity).
+- **Analyses,** for BRCA and CRC, normals and tumors with one sample per patient:
+  1. Depth dependence: gene–depth correlation, mean off-diagonal Spearman, PC1/PC2 % and |r(PC1, depth)|.
+  2. Antiphase score: mean Spearman of ARNTL with NR1D1, NR1D2, DBP and PER3, with a patient bootstrap 95% interval.
+  3. Paired test on patients with both samples (113 BRCA, 50 CRC):
+     - Tumor-minus-normal change in the antiphase score, and the whole-matrix distance.
+     - The null swaps tumor and normal labels within patients, with 5,000 draws, so the patient is the unit.
+     - This is the statistical test the slides lack for "co-expression lost in cancer".
+  4. Slide 7 tumor-minus-normal delta under each recipe: correlation with the printed delta and how many of the 10 highlighted pairs keep their sign.
+  5. Check: the downloaded library sizes must equal the 232 locally recomputed BRCA samples exactly.
+- **Tested** end to end on placeholder library sizes (not reported); runtime is under a minute.
+- **What it can establish:** whether the depth-normalised antiphase loss in tumors, so far shown on 113 BRCA pairs, holds on the full BRCA and CRC cohorts with patient-level inference.
+- **What it cannot establish:** bulk data still cannot separate a disrupted clock in tumor cells from a different cell mixture or a different time-of-day sampling distribution.
+
+Mac commands (the GDC cache from the 2026-12-09 download is reused; only missing files are fetched):
 
 ```bash
-cd ~/circadian_cancer_inference_publish/slides_reproduction
-for P in BRCA COAD READ; do
-  Rscript fetch_tcga_libsizes.R data/full/$(echo $P | tr A-Z a-z)_libsizes.tsv TCGA-$P
-done
-python bulk_raw_counts/full_cohort_check.py      # now also writes outputs/full_cohort/depth_normalised.tsv
-git add -f data/full/*_libsizes.tsv* bulk_raw_counts/outputs/full_cohort
-git commit -m "Add TCGA library sizes and depth-normalised full-cohort checks" && git push
+cd ~/circadian_cancer_inference_publish
+git checkout claude/project-thread-ynb1g4 && git pull
+cd slides_reproduction
+Rscript fetch_tcga_libsizes.R data/full
+python bulk_raw_counts/full_cohort_depth.py
+git add -f data/full/brca_libsizes.tsv* data/full/crc_libsizes.tsv* bulk_raw_counts/outputs/full_cohort_depth
+git commit -m "Add TCGA library sizes and depth-normalised full-cohort validation"
+git push origin claude/project-thread-ynb1g4
 ```
 
-Under the slide recipe alone, the full cohorts repeat the 113-pair result. The mean Spearman correlation of ARNTL with NR1D1, NR1D2, DBP and PER3 is −0.18 in BRCA normals and +0.35 in 1,095 BRCA tumors; in CRC it is −0.24 in normals and +0.62 in tumors (`antiphase_slide_recipe.tsv`). These are depth-confounded until the size-factor run is done.
+If Python lacks scikit-learn on the Mac, push only the two `*_libsizes.tsv*` files; the analysis is run here.
 
 ### Out of scope for the reproduction
 
