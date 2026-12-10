@@ -32,15 +32,15 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 |---|---|---|---|
 | 4–5 | 17-gene panel; TCGA cohorts | Panel listed (18 names) | Panel is mislabelled: 17 stated, 18 listed |
 | 6 | 12/17 clock genes DE in BRCA | **Yes, exactly** (raw counts, 15/15 visible effects, every printed q) | DE is real and robust to normalisation. Does not show clock disruption on its own (time of day, cell composition) |
-| 7–8 | Co-expression lost in cancer | Normal matrices **exactly**; tumor (n=1,113) and CRC **not testable here** | Slide values are depth-inflated. After depth normalisation the biologically expected antiphase structure appears in normals and is lost in tumors, so the *direction* of the claim is better supported than the slides show |
-| 9 | PCA agrees with disruption | Normal **yes**; tumor **no** | PC1 is mostly sequencing depth (\|r\| = 0.76–0.79). Not interpretable as clock structure |
+| 7–8 | Co-expression lost in cancer | Normal matrices **exactly**; BRCA tumor **exactly** (all 1,111 tumor samples, MAE 0.005); CRC tumor **no** (no TCGA sample set or recipe fits) | Slide values are depth-inflated. After depth normalisation the biologically expected antiphase structure appears in normals and is lost in tumors, so the *direction* of the claim is better supported than the slides show |
+| 9 | PCA agrees with disruption | Normal **yes**; tumor **no**, even on all 1,111 tumors (36.4/11.9 vs 34.9/14.8) | PC1 is mostly sequencing depth (\|r\| = 0.76–0.79). Not interpretable as clock structure |
 | 10–12 | Uniform phase = functional clock; uniformity loss | Loss implemented | Premise not valid as stated (see slide 10–12 section). The loss sets the concentration level that is later interpreted |
 | 13–16 | Census cohorts | **No, and not recoverable.** No Census release or strata selection gives the printed counts; lactocyte/progenitor are ~5% of their only source dataset | Malignant and normal cells come from disjoint studies, so cancer status is confounded with study |
 | 17–19 | KNN minibulk k=50 | Implemented and run | Minibulks overlap, so n=10,000 is not a sample size. The contrast survives gene permutation, so it does not come from clock co-expression |
 | 20–21 | 50-gene panel | **No.** 40 names visible; 38 usable | Expanding the gene set changes results with strong graph × model interaction |
-| 22 | Max-density gradient | **No.** Rank agreement ρ = 0.32–0.52 | Gradient not reproduced. Table disagrees with the slide's own histograms |
-| 23 | Kuiper deviation from uniformity | Malignant ranks first (as printed). V values match within ~10–30% only after tuning the uniformity weight to 0.15; R never matches | **p-values computed with the wrong formula.** n counts overlapping minibulks. Malignant R ≈ 0.009, so cells do not cluster at a single phase |
-| 24–25 | Expression along phase; gene peaks | Implemented; human windows not compared numerically | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude |
+| 22 | Max-density gradient | At weight 0.1, **no** (ρ = 0.32–0.52). At the slide-calibrated weight, **approximately** in core minibulk (ρ = 0.84; malignant 0.54 vs 0.58) | Gradient not reproduced. Table disagrees with the slide's own histograms |
+| 23 | Kuiper deviation from uniformity | After tuning the weight to 0.15, malignant V **matches** (0.096 core minibulk) and pooled normal is close (0.058 vs 0.047). Other populations match only in rank (ρ 0.5–0.65). R ranks agree, but magnitudes are 3–13× the printed values | **p-values computed with the wrong formula.** n counts overlapping minibulks. At the calibrated weight, a 20-replicate gene shuffle reproduces the malignant–normal gap (p = 0.76–0.95 in core stages), so the contrast is composition, not clock |
+| 24–25 | Expression along phase; gene peaks | Peak order partly reproduced in expanded minibulk only (2.4 h error, p = 0.001). The malignant 'bunched peaks' pattern is not reproduced in the core stages | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude. The slide's own normal panel lacks the expected RORE–E-box antiphase | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude |
 | 26 | Summary claims | n/a | None of the three conclusions is supported as stated. The listed validation steps are future work |
 
 ---
@@ -48,6 +48,10 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 ## Slides 4–5: cohorts and gene panel
 
 - **Reproduction:** transcribed. BRCA 1,111 tumors / 113 normals; COAD 41 and READ 10 normals.
+- **Executed on the full GDC cohorts (2026-12-09 download, `bulk_raw_counts/full_cohort_check.py`):**
+  - BRCA: 1,111 primary-tumor samples from 1,095 patients, plus 113 normals, all paired. This matches slide 4's 1,111.
+  - READ: 166 tumors and 10 normals, matching the slide. Only 9 normals have a matching tumor.
+  - COAD: 41 normals match, but there are **481** primary-tumor samples (458 patients) against 473 printed. The 8-sample gap is unexplained.
 - **Wrong in slides:**
   - Slide 5 says "17 core circadian genes" but lists **18**: ARNTL, CLOCK, NPAS2, PER1–3, CRY1–2, NR1D1–2, RORA, RORB, CSNK1D, CSNK1E, TIMELESS, TIPIN, DBP, NFIL3. The bulk figures (slides 7, 9) plot 17 genes without TIPIN. The single-cell legends plot 17 genes without ARNTL and with TIPIN.
   - Slide 4 says 1,111 tumors; slides 7–8 say 1,113.
@@ -85,9 +89,12 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 
 The two slides therefore use different correlation methods for the same samples, and slide 7 does not say which.
 
-**Not reproduced here:**
-- The tumor matrices are labelled n=1,113 (full cohort). Our 113 paired tumors differ by MAE 0.075, which is consistent with the sampling difference expected between 113 and about 1,100 tumors. That is not proof.
-- The CRC matrices (51 per group, probably paired COAD+READ) need GDC raw counts. GDC was unreachable from this environment (see `bulk_raw_counts/recorded_20261208/`).
+**Full cohorts (executed 2026-12-10, `bulk_raw_counts/outputs/full_cohort/`):**
+- **Slide 7 BRCA tumor matrix: reproduced.** Pearson on log2(raw count + 1) over all 1,111 primary-tumor samples gives MAE 0.0047 and r = 1.000 with the printed matrix. 65% of pairs are within rounding, and the largest error is 0.02. The slide therefore used every tumor sample, including second aliquots of the same patient: one tumor per patient (n = 1,095) fits worse (MAE 0.018). The label n = 1,113 is two more than GDC returns.
+- **Slide 8 CRC tumor matrix: not reproduced.** No sample definition comes close: paired tumors (n = 50), all 647 tumors, COAD or READ alone, or the 51 normals. Spearman, Pearson and Kendall all give MAE 0.18–0.37 and r 0.34–0.60. Random sets of 51 tumors give at best MAE 0.22.
+  - The printed matrix has mean off-diagonal 0.26, against 0.58 for TCGA CRC tumors under the same recipe.
+  - The CRC matrix was therefore built from different data or a different recipe, which the slides do not state. A transcription error cannot be excluded either.
+  - The "51 per group" label also cannot be paired tumor–normal: only 50 CRC patients have both.
 
 **Wrong in slides:** sequencing depth inflates the correlations. Under the slide recipe every gene correlates with library size (mean r = +0.44 normal, +0.47 tumor), and the mean pairwise correlation is 0.28. After DESeq2 size-factor normalisation it is 0.03 (normal) and 0.06 (tumor) (`depth_dependence.tsv`).
 
@@ -109,7 +116,8 @@ The two slides therefore use different correlation methods for the same samples,
 
 - **Reproduction (executed):**
   - Normal PC1/PC2 = 34.46/21.91 (slide 34.5/21.9): standardised PCA on log2 raw counts.
-  - Tumor 34.9/14.8 is **not reproduced**. The paired tumors give 35.5–37.0 / 10.3–12.7, probably because the slide used the full cohort despite the "n=113" label (not testable here).
+  - Tumor 34.9/14.8 is **not reproduced, even on the full cohort**. The same standardised recipe on all 1,111 tumors gives 36.4/11.9; paired tumors give 35.5–37.0 / 10.3–12.7.
+  - The closest variant is PCA on centred, unscaled log2 counts: 34.2/15.1 (17 genes) or 33.5/14.8 (18 genes). That is a different recipe from the one that reproduces the normal PCA exactly, so no single recipe matches both panels.
 - **Wrong in slides:** PC1 correlates with log library size at |r| = 0.76 (normal) and 0.79 (tumor). The printed variance fractions mostly describe sequencing depth. After normalisation, normal PC1 is 30.2%, tumor PC1 is 21.9%, and |r(PC1, depth)| = 0.34 and 0.03.
 - **Biology:** "PCA agrees with disruption" is not supported. The PC structure under the slide recipe is technical, and PCA shape alone cannot identify a clock state.
 
@@ -251,9 +259,37 @@ These are one seed and one weight. The "improvement" after expansion depends on 
 - Equal donor weighting: contrast 0.045, with exploratory 20-refit donor interval −0.023 to 0.169, which **includes zero**.
 - The max-density contrast reverses sign (−0.02).
 
-## Slide 24: expression along inferred phase
+## Slides 22–23 at the calibrated weight (executed on HPC 2026-12-09)
 
-- **Reproduction:** row-normalised trajectories are produced for every fit; a pixel-level comparison has not been made.
+**3A. Reproduction** (`validation_summary/outputs/calibrated_slides22_23_*.tsv`). This is the repo pipeline on all 10 populations at weight 0.15 for the core stages and 0.2 for expanded minibulk. The weight was chosen to match slide 23, so agreement here is a method-reproduction result only.
+
+| Stage | Malignant V (printed 0.0964) | Pooled normal V (0.0474) | Malignant V rank of 10 | Rank agreement with printed V (ρ) | Rank agreement with printed R (ρ) | Slide 22 density rank agreement (ρ, 6 types) |
+|---|---|---|---|---|---|---|
+| Core single-cell | 0.087 | 0.052 | 1 | 0.61 | 0.95 | 0.67 |
+| Core minibulk | **0.096** | 0.058 | 2 (basal-myoepithelial 0.104) | 0.52 | 0.85 | **0.84** |
+| Expanded minibulk | 0.116 | 0.037 | 1 | 0.65 | 0.49 | 0.12 |
+
+- **Closest match: core minibulk.** Malignant V is 0.0960 against 0.0964 printed. Max density is malignant 0.54, basal 0.37 and basal-myoepithelial 0.46, against printed 0.58, 0.36 and 0.35.
+- **What still differs:**
+  - Luminal epithelial V is 0.08 against 0.061, and basal-myoepithelial V is 0.104 against 0.048. In core minibulk, malignant is not the most non-uniform population.
+  - The density ranking is not monotone in the slide's "arrested > partial > functional" order: luminal epithelial (0.34) ties hormone-sensing.
+  - R ranks agree well (ρ 0.85–0.95 in the core stages), but our R values are 3–13 times the printed ones. So the slides' R is probably a rescaled or differently computed quantity.
+- **Conclusion for reproduction:** with one undocumented setting tuned, the slide 22–23 pattern is approximately reproduced, closest in core minibulk. It is not reproduced exactly, and different slides match different stages best.
+
+**3B. Control: 20-replicate gene-permutation null at the same weights** (`calibrated_null_20.tsv`). Each gene is permuted within dataset × donor × cell type × depth quartile, which destroys gene–gene co-expression and keeps composition. The graph and model are then refitted.
+
+| Stage | Observed malignant − normal V gap | Null gap: mean (range) | Empirical p (gap ≥ observed) |
+|---|---|---|---|
+| Core single-cell | 0.035 | 0.045 (0.032–0.053) | 0.95 |
+| Core minibulk | 0.038 | 0.043 (0.006–0.070) | 0.76 |
+| Expanded minibulk | 0.080 | 0.068 (0.054–0.077) | 0.048 |
+
+- In both core stages, including the one that best reproduces the slides, **shuffled data give the same or a larger malignant–normal gap.** Malignant V alone is also inside its null range (p = 0.14 and 0.62). The same holds for max density (p = 0.43–0.90).
+- In expanded minibulk the observed gap exceeds all 20 shuffles, but only by 0.012. About 85% of the gap is reproduced by composition alone. Nine stage × metric tests were run, so a single p = 0.048 (the smallest attainable with 20 draws) is weak evidence.
+- **Conclusion:** at the slide-calibrated setting, the cancer–normal difference on slides 22–23 is what dataset, donor, cell-type and depth composition produce without any coordinated clock-gene expression. It cannot be read as clock disruption.
+
+
+- **Reproduction:** row-normalised trajectories and heatmaps exist for every calibrated fit (`reproduction_results/calibrated_20261209/*/pipeline/*/*/all_gene_row_normalized_heatmap.png`). The slide heatmaps have no numeric scale beyond 0–1 per row, so only the slide 25 windows were compared numerically.
 - **Wrong in slides:**
   - Row min-max normalisation removes absolute level and amplitude, so between-population amplitude cannot be read from the colours.
   - The genes shown are the genes used to infer the phase, so smooth "waves" along that phase are expected by construction.
@@ -266,6 +302,24 @@ These are one seed and one weight. The "improvement" after expansion depends on 
 
 - **Reproduction:** printed windows are transcribed for all 21 genes in both populations (`reproduction_specification/slide25_window_targets_approx.tsv`). Generated windows exist for each fit.
 - **Wrong in slides:** threshold, smoothing and phase origin are unstated. Phases from separately fitted populations share no common origin, so peak shifts between malignant and normal are not interpretable.
+- **Calibrated-weight comparison (executed, `validation_summary/slide25_window_comparison.py`):**
+  - Each population's 21 fitted peaks were aligned to the slide's window midpoints by the best rotation and reflection. A gene-label permutation null applies the same alignment, so its flexibility is accounted for.
+
+    | Stage | Population | Mean peak error (h) | Shuffled-label null (h) | p | Peak spread R, fitted vs slide |
+    |---|---|---|---|---|---|
+    | Core single-cell | malignant | 4.0 | 4.7 | 0.016 | 0.22 vs 0.84 |
+    | Core single-cell | pooled normal | 3.7 | 4.2 | 0.14 | 0.44 vs 0.58 |
+    | Core minibulk | malignant | 4.9 | 5.0 | 0.35 | 0.13 vs 0.84 |
+    | Core minibulk | pooled normal | 4.3 | 4.6 | 0.27 | 0.28 vs 0.58 |
+    | Expanded minibulk | malignant | **2.4** | 3.3 | **0.001** | 0.59 vs 0.84 |
+    | Expanded minibulk | pooled normal | 3.2 | 4.0 | 0.022 | 0.53 vs 0.58 |
+
+  - **Gene order:** partly reproduced in expanded minibulk, which is the stage the window genes (TEF, HLF, BHLHE40/41) were trained in. It is not reproduced in the core stages. Typical errors are 2–5 hours on a 24-hour axis.
+  - **The slide's key pattern is not reproduced.** Slide 25 shows malignant peaks bunched together (R = 0.84 across 21 genes) and normal peaks spread (0.58). In the core stages our malignant peaks are *more* spread than normal (0.22 vs 0.44, 0.13 vs 0.28). Only expanded minibulk has the slide's direction, and much more weakly (0.59 vs 0.53).
+  - **The slide's own normal panel lacks the expected clock order.** In a working clock the CLOCK/NPAS2/NFIL3/CRY1 (RORE) arm peaks roughly opposite the PER/NR1D/DBP/TEF (E-box) arm, about 8–12 h apart.
+    - On slide 25 the two arms are 2.1 h apart in normal cells and 0.2 h apart in malignant cells. Our fits give 1.3–6.1 h.
+    - The "functional" normal clock on slide 25 therefore does not show the antiphase that defines a functional clock.
+  - These genes were also used to infer the phase, so agreement would still not be independent evidence.
 - **Recorded held-out test** (genes withheld from both graph and model; donors held out): 56/63 folds have positive R² for predicting expression from phase (mean 0.12, median 0.09). Phase carries generalisable co-expression information. That is not the same as circadian timing.
 
 ## Slide 26: conclusions and future work
@@ -355,7 +409,7 @@ sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=buffa_sweep 
 - **Then:** step 3A below.
 - **Caveat:** this is method reproduction. It cannot be used as evidence for the biological claim, because the weight is chosen to match.
 
-### 3. Calibrated rerun: reproduction (3A) and control (3B), kept separate. HPC, not yet run
+### 3. Calibrated rerun: reproduction (3A) and control (3B), kept separate. **Done 2026-12-09**, results in the slides 22–25 sections
 
 Script: `hpc/buffa_gpu_hpc/run_calibrated.slurm`. Each weight gets its own root, config and GPU gate under
 `results/calibrated_weight_<w>_v1/`. Nothing already completed is touched.
@@ -410,22 +464,23 @@ done
 git add -f reproduction_results/calibrated_20261209 && git commit -m "Add calibrated-weight reproduction and null outputs" && git push
 ```
 
-### 4. Full TCGA cohorts (slides 7–9). Mac or any machine with GDC access
+### 4. Full TCGA cohorts (slides 4, 7–9). **Slide-recipe part done 2026-12-10**; depth-normalised part needs library sizes
+
+The clock-gene counts for all BRCA, COAD and READ samples were downloaded on 2026-12-09 (`data/full/`). `bulk_raw_counts/full_cohort_check.py` runs the slide recipes; results are in the slides 4, 7–8 and 9 sections.
+
+**Still to run (Mac, from the GDC cache, no new download if complete):** library sizes and size factors, so that the depth checks and the antiphase result can be repeated on the full cohorts.
 
 ```bash
-cd slides_reproduction
-Rscript fetch_tcga_cohort.R data/full/brca_counts.tsv TCGA-BRCA unstranded
-Rscript fetch_tcga_cohort.R data/full/coad_counts.tsv TCGA-COAD unstranded
-Rscript fetch_tcga_cohort.R data/full/read_counts.tsv TCGA-READ unstranded
+cd ~/circadian_cancer_inference_publish/slides_reproduction
+for P in BRCA COAD READ; do
+  Rscript fetch_tcga_libsizes.R data/full/$(echo $P | tr A-Z a-z)_libsizes.tsv TCGA-$P
+done
+python bulk_raw_counts/full_cohort_check.py      # now also writes outputs/full_cohort/depth_normalised.tsv
+git add -f data/full/*_libsizes.tsv* bulk_raw_counts/outputs/full_cohort
+git commit -m "Add TCGA library sizes and depth-normalised full-cohort checks" && git push
 ```
 
-The per-file STAR TSVs are cached in `data/full/GDCdata/`, so library sizes can be computed from them.
-- **Tests:**
-  - full-cohort tumor matrices (slides 7–8, n=1,113) under the slide recipe (Pearson log2 counts and Spearman counts);
-  - tumor PCA (slide 9: 34.9/14.8);
-  - CRC paired COAD+READ (51 per group, slide 8).
-- **Each one is repeated with size-factor normalisation.**
-- The full-cohort analysis script will be added when these files exist. `raw_count_check.py` covers only the 113 local pairs.
+Under the slide recipe alone, the full cohorts repeat the 113-pair result. The mean Spearman correlation of ARNTL with NR1D1, NR1D2, DBP and PER3 is −0.18 in BRCA normals and +0.35 in 1,095 BRCA tumors; in CRC it is −0.24 in normals and +0.62 in tumors (`antiphase_slide_recipe.tsv`). These are depth-confounded until the size-factor run is done.
 
 ### Out of scope for the reproduction
 

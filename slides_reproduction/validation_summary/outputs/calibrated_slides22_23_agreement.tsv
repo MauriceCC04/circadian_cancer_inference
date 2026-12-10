@@ -1,0 +1,4 @@
+stage	weight	slide23_V_spearman	slide23_V_mean_abs_error	malignant_V_rank_of_10	slide23_R_spearman	slide22_hist_density_spearman	malignant_hist_density_rank_of_6
+core_single_cell	0.15	0.6121	0.01164	1	0.9544	0.6667	2
+core_minibulk	0.15	0.5152	0.02252	2	0.845	0.8407	1
+expanded_minibulk	0.2	0.6485	0.01287	1	0.4924	0.116	1
