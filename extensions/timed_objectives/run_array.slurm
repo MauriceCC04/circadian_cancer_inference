@@ -10,6 +10,12 @@
 # 108 arms / 36 tasks = 3 arms per task, roughly 15 CPU-minutes per arm at 200 epochs x 3 restarts (estimate from synthetic data).
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit from the repository root}"
+# Activate the cluster conda env if present (override with CONDA_ENV=...); otherwise use the submitting shell's python.
+if [[ -f /software/miniconda3/etc/profile.d/conda.sh ]]; then
+  source /software/miniconda3/etc/profile.d/conda.sh
+  conda activate "${CONDA_ENV:-buffa-gpu}"
+fi
+python -c "import numpy, scipy, pandas, threadpoolctl"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
 python extensions/timed_objectives/benchmark.py --source droin \
   --out extensions/timed_objectives/results/droin_v1 \
