@@ -1,0 +1,39 @@
+{
+  "job": "null/null_16/core_minibulk/malignant",
+  "model_configuration": {
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.003,
+    "uniformity_weight": 0.15,
+    "temperature": 2.0,
+    "restarts": 3,
+    "seed": 20261203
+  },
+  "features_in_order": [
+    "CLOCK",
+    "NPAS2",
+    "PER1",
+    "PER2",
+    "PER3",
+    "CRY1",
+    "CRY2",
+    "NR1D1",
+    "NR1D2",
+    "RORA",
+    "RORB",
+    "CSNK1D",
+    "CSNK1E",
+    "TIMELESS",
+    "TIPIN",
+    "DBP",
+    "NFIL3"
+  ],
+  "training_matrix_sha256": "86252c714bcbdaa51f6591888d347b20e7d74dccffa2dd18a2adcc3fa4ab16a9",
+  "row_ids_sha256": "eac45ef0a64a8c9f0c3364e67e2ac96a06158facf4cb08a3e67eb517145ea365",
+  "sample_weights_sha256": null,
+  "observation_metadata_sha256": "cefde2451731796479d6e8d11583a60b1e05e1db978ff607d0d5a7af9f5d41a3",
+  "preparation_diagnostics_sha256": "8d1ac0acf95ec485a0cd2c7de42822e8588db6f7b40226dfd1ea8f57d56987c3",
+  "neighbor_indices_sha256": "41e626c99ed8fa59da8b0a8f23cc1278d5eb5586d0ea6a2b623d2232fa56600f",
+  "neighbor_distances_sha256": "a5fb5c614e2632d0c85c8d7e548dc172b56c82b22941a554d0c90b18245a7935",
+  "graph_reference_ids_sha256": "4509d848ba7e80b594d41513357a9d1fd2a19887f86ad6510007177013c5575b"
+}

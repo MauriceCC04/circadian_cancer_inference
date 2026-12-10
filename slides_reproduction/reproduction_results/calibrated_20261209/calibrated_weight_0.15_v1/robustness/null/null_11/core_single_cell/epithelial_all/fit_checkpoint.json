@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "80b408dc97c930a40bbcf8e2cf93efbfc701217ba20bf915b1d07e45634ebbc6",
+  "fit_identity": {
+    "job": "null/null_11/core_single_cell/epithelial_all",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.15,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "5601c0b496cb59af61cb4535653e0aa7954784749f0022c68a48cc52c560f5ba",
+    "row_ids_sha256": "905e03e1aa608c3e0f7095ed02b353dc4c6f635f854247ee39e46df625f673bc",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "7500452f9b2b620017478fabad4749a839518ea3c18222a121e07c3d07652dd1",
+    "preparation_diagnostics_sha256": "ca725289a4ac4c8a733328481644d08840e5b9cbe2d9813a24deeb294616c7c4"
+  },
+  "fit_identity_sha256": "4b80c8f80e60236bb6527816211bdd7a464ae19d9857781ee5090692958ea546",
+  "output_sha256": {
+    "fit_identity.json": "4c86903c8218d6d4a87e5cef43418a4488bb6046031fde62a77f94f1d094b8ae",
+    "graph_diagnostics.json": "61a2e9e4f06f537eb554dea63c19cbd132542414884431868c79eacb7e5193f1",
+    "latent_phase_diagnostics.npz": "c6355dc0834e510f1c39c0aa6a2a84686079f899aa9135261994176957a981e1",
+    "model.npz": "126f9a3d0d9aeac5dd2402eb09db706bd51c4b7ba47407f0ba498cec4ca79576",
+    "model_diagnostics.json": "6d7509912500d426fffcb08be0361211cc0ebb9880cef50226302f0e857d9434",
+    "phases.npz": "63ef0fcc7d9c8f95ecc5a8f80f75dbb3740b233bc0b5f9a420d93d2d215cff03",
+    "training_losses.tsv": "1a5ac2fa6cc9476da1f542cb1d3713d520e432da15893cb4493e2da8f11bb569"
+  },
+  "completed_utc": "2026-12-09T15:25:25.289888+00:00"
+}

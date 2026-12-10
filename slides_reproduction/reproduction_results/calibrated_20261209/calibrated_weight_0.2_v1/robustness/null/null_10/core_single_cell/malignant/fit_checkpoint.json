@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "aaf3b5c8108ec94c561c021e1a5476d6fad21a78b12d5791018f6b52f1ed40ff",
+  "fit_identity": {
+    "job": "null/null_10/core_single_cell/malignant",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.2,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "98193f093a0c13fe3b96599f1936a4c800673b37309b842eb12a3442e876ff14",
+    "row_ids_sha256": "e7b219db5c8af540c5f133ef2e8c2fa0fb570651e7124c117f379e6f404ffc1f",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "4118a20f4a0a6d139cf6f6dfe66e930d97e39ccb94292b30a015a75d87ebd0fc",
+    "preparation_diagnostics_sha256": "46cb73c7807a3dcddc8ae0f7968880fa49e07a54508dd93b0de0ff6d78a287b8"
+  },
+  "fit_identity_sha256": "06f7befc880cafadfb3f29312c6ce5d2caa9ef2269aaea9b827c0c28c51608fd",
+  "output_sha256": {
+    "fit_identity.json": "56e02f1fa241a2bc3489779c2ed729f16fbaea9f8842c2700818e30eec55b745",
+    "graph_diagnostics.json": "f2ab7af9cc24dcf02aa98ec535fcbb117cabeb3d7a558c3e4a9a4b5d9cdae0f0",
+    "latent_phase_diagnostics.npz": "7280f3c7616c79cf4a38231b25d8f9b51228aa432658e4dbd9d0c76dd414bb24",
+    "model.npz": "f82527448a464aab6cad69be6cfc8ba4c2b29334bead888b89ed5da827ede77b",
+    "model_diagnostics.json": "4348f0eda73cff845bd746002f650f383d984440e0b97abfeb4d5eaa58cbd91d",
+    "phases.npz": "13628d20c09c20f76abc6a27d5cf747117d1ae2902f618725d33c77bddd8241d",
+    "training_losses.tsv": "ccd7d29bad15f0a4d6e603b215db9c2f14be124fb17e12079f83e399fd956e11"
+  },
+  "completed_utc": "2026-12-09T21:28:05.786453+00:00"
+}
