@@ -1,6 +1,7 @@
 # Timed-data objective comparison (exploratory extension)
 
-**Status:** code, unit tests and a synthetic smoke run only. No biological results yet.
+**Status:** full 108-arm run on GSE145197 completed 2026-12-10. Results and their interpretation are in
+[results/droin_v1/RESULTS.md](results/droin_v1/RESULTS.md). It used a single seed and needs replication.
 This is slide 26 future work (validation on timed data), not a reproduction of slides 10–25,
 and nothing here is cited as evidence in `slides_reproduction/SLIDE_VALIDATION_REPORT.md`.
 

@@ -184,6 +184,12 @@ def run_arm(arm, data=None, *, k=50, permutations=999, fit_overrides=None, n_scr
         invalid_phase_fraction=float(1 - ok.mean()),
     )
     full["inferred_minus_true_R"] = full["inferred_R_mouse_means"] - full["true_R_collection_times"]
+    # Cell-count weighting of mouse means: the scale on which `dominant` differs from `balanced`.
+    n_cells = np.array([np.sum(mouse == m) for m in mice], float)
+    full["true_R_cell_weighted"] = float(abs(np.sum(n_cells * np.exp(1j * true_angles))) / n_cells.sum())
+    full["inferred_R_mouse_means_cell_weighted"] = (
+        float(abs(np.nansum(n_cells * np.exp(1j * means))) / n_cells.sum()) if np.isfinite(means).all() else np.nan)
+    full["full_fit_genes"] = ",".join(data.genes[cols]) if gene_set != "clock" else ""
     summary = dict(scenario=scenario, gene_set=gene_set, pooling=pooling, objective=objective, seed=int(seed),
                    k=k if pooling != "single" else 1, mice=len(mice), cells=len(rows),
                    lomo_collapsed_folds=int(sum(f["collapsed"] for f in fold_notes)),
