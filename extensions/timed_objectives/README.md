@@ -78,7 +78,8 @@ Nothing here transfers directly to human breast cancer.
 
 ## Reference-anchored phase (`anchored.py`)
 
-**Status:** code, tests and a synthetic check. Not yet run on GSE145197.
+**Status:** run on GSE145197 on 2026-12-10. Results:
+[results/droin_anchored_v1/RESULTS.md](results/droin_anchored_v1/RESULTS.md).
 
 The first run showed that models which learn the gene rhythms from the untimed cells cannot
 measure how spread out the phases are. In `half_cycle` the ZT0 and ZT6 mice are 6 h apart; over
