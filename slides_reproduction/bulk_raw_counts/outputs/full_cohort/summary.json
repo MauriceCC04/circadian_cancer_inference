@@ -145,6 +145,5 @@
       "mean_spearman_ARNTL_vs_negative_limb": 0.62,
       "mean_offdiag_spearman": 0.613
     }
-  ],
-  "depth_normalised": "not run: data/full/*_libsizes.tsv missing (Rscript fetch_tcga_libsizes.R)"
+  ]
 }
