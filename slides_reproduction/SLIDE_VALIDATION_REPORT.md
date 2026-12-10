@@ -1,7 +1,7 @@
 # Slide-by-slide reproduction and validation report
 
 **Presentation:** Francesca Buffa, *AI, single-cell data and circadian rhythmicity* (`CronoConfMilanoBuffa.pdf`, 28 pages).
-**Status date:** 2026-12-09. **This file supersedes** the status statements in `REPRODUCTION_REPORT.md`,
+**Status date:** 2026-12-09. **Summary verdict:** [FINAL_VALIDATION_REPORT.md](FINAL_VALIDATION_REPORT.md) (2026-12-10). **This file supersedes** the status statements in `REPRODUCTION_REPORT.md`,
 `EXECUTION_20261203.md`, `CONTINUATION.md`, `SLIDE_CHECKLIST.md` and `VALIDATION_NEXT_STEPS.md`. Those files are kept unchanged as history.
 
 Each slide has four parts:
@@ -40,7 +40,7 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 | 20–21 | 50-gene panel | **No.** 40 names visible; 38 usable | Expanding the gene set changes results with strong graph × model interaction |
 | 22 | Max-density gradient | At weight 0.1, **no** (ρ = 0.32–0.52). At the slide-calibrated weight, **approximately** in core minibulk (ρ = 0.84; malignant 0.54 vs 0.58) | Gradient not reproduced. Table disagrees with the slide's own histograms |
 | 23 | Kuiper deviation from uniformity | After tuning the weight to 0.15, malignant V **matches** (0.096 core minibulk) and pooled normal is close (0.058 vs 0.047). Other populations match only in rank (ρ 0.5–0.65). R ranks agree, but magnitudes are 3–13× the printed values | **p-values computed with the wrong formula.** n counts overlapping minibulks. At the calibrated weight, a 20-replicate gene shuffle reproduces the malignant–normal gap (p = 0.76–0.95 in core stages), so the contrast is composition, not clock |
-| 24–25 | Expression along phase; gene peaks | Peak order partly reproduced in expanded minibulk only (2.4 h error, p = 0.001). The malignant 'bunched peaks' pattern is not reproduced in the core stages | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude. The slide's own normal panel lacks the expected RORE–E-box antiphase | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude |
+| 24–25 | Expression along phase; gene peaks | Peak order partly reproduced in expanded minibulk only (2.4 h error, p = 0.001). The malignant 'bunched peaks' pattern is not reproduced in the core stages | Circular: the same genes define phase and then "confirm" it. Row normalisation removes amplitude. The slide's own normal panel lacks the expected RORE–E-box antiphase
 | 26 | Summary claims | n/a | None of the three conclusions is supported as stated. The listed validation steps are future work |
 
 ---
@@ -312,6 +312,7 @@ These are one seed and one weight. The "improvement" after expansion depends on 
 - In expanded minibulk the observed gap exceeds all 20 shuffles, but only by 0.012. About 85% of the gap is reproduced by composition alone. Nine stage × metric tests were run, so a single p = 0.048 (the smallest attainable with 20 draws) is weak evidence.
 - **Conclusion:** at the slide-calibrated setting, the cancer–normal difference on slides 22–23 is what dataset, donor, cell-type and depth composition produce without any coordinated clock-gene expression. It cannot be read as clock disruption.
 
+## Slide 24: expression along inferred phase
 
 - **Reproduction:** row-normalised trajectories and heatmaps exist for every calibrated fit (`reproduction_results/calibrated_20261209/*/pipeline/*/*/all_gene_row_normalized_heatmap.png`). The slide heatmaps have no numeric scale beyond 0–1 per row, so only the slide 25 windows were compared numerically.
 - **Wrong in slides:**
@@ -360,7 +361,7 @@ Future work listed on the slide (timed datasets, Tempo/scRitmo, other cancers) i
 
 ## Our own departures and known weaknesses
 
-- **Bulk:** reproduced on the 113 local pairs only; full tumor cohort and CRC need GDC raw counts. The aliquot choice for four patients is inferred.
+- **Bulk:** full GDC cohorts were run on 2026-12-10 (slides 4, 7–9 sections). The CRC tumor matrix and the slide 9 tumor PCA remain unreproduced. The aliquot choice for four patients is inferred.
 - **Single cell:**
   - Our cohort differs from the authors' (bigger, different filters).
   - Hyperparameters, the 38-gene panel and the Nk interpretation are our choices.
