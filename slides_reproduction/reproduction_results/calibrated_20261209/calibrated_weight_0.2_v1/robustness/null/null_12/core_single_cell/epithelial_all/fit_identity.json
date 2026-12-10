@@ -1,0 +1,36 @@
+{
+  "job": "null/null_12/core_single_cell/epithelial_all",
+  "model_configuration": {
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.003,
+    "uniformity_weight": 0.2,
+    "temperature": 2.0,
+    "restarts": 3,
+    "seed": 20261203
+  },
+  "features_in_order": [
+    "CLOCK",
+    "NPAS2",
+    "PER1",
+    "PER2",
+    "PER3",
+    "CRY1",
+    "CRY2",
+    "NR1D1",
+    "NR1D2",
+    "RORA",
+    "RORB",
+    "CSNK1D",
+    "CSNK1E",
+    "TIMELESS",
+    "TIPIN",
+    "DBP",
+    "NFIL3"
+  ],
+  "training_matrix_sha256": "640e26ad57609588ed32f3ff3092973d2e0c6cfae674e634b626fec5dc063ce3",
+  "row_ids_sha256": "836b2356b55fc66d332d38d429c5788424d7e0f18740fb89db6326714d519ebd",
+  "sample_weights_sha256": null,
+  "observation_metadata_sha256": "9106f70e0688d56f08990f4b257982c3c36bf374024e8001e1f739c210854fba",
+  "preparation_diagnostics_sha256": "aa403edaadab97db436c8681c51d9c60614109ae71b7ca35fa41b797b5f2ac42"
+}

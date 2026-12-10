@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "aaf3b5c8108ec94c561c021e1a5476d6fad21a78b12d5791018f6b52f1ed40ff",
+  "fit_identity": {
+    "job": "null/null_7/core_single_cell/malignant",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.2,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "80e27cb37130aa0111bcbac5c1dee2d1ee65d0ba6c8c1bc1ad513ffcb090d918",
+    "row_ids_sha256": "b3555789c984b6a6482b58e31b07569a40a5f7c44b89be799970af778d8c65ca",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "c2a54d97f62025babbf5866d66347c7379f9ce7b9d293dd3f7d54a189c977edf",
+    "preparation_diagnostics_sha256": "feb35e208b1f3f2157cdec87d695158c7fce1aba51273964d2e146520ac477c1"
+  },
+  "fit_identity_sha256": "a4b982ebcfc79107a184131780f98f73201d1270e38852bda6e12b297e87a127",
+  "output_sha256": {
+    "fit_identity.json": "29266ca1a202c57ef5703a3ed7accf1a8c1a5addd455338f1436fbffd3e2e1dc",
+    "graph_diagnostics.json": "4852eead0aeebb517080b1cb3269e4fa10b2cfe03dbe4ad1a877b70d8f7908c3",
+    "latent_phase_diagnostics.npz": "fed453579d3a339d8b9e2730e9a2c6d6d14162d8a4f8b69c67fb31284433fe71",
+    "model.npz": "4effe3879d3f3c7d2e5f62b1f0704d77da689d04f1e0c477203d82db14fc7176",
+    "model_diagnostics.json": "d07b9eecbdc9653ec48698c1a0e9c2f6692c6869d9b6d247b6505cda27c5a92e",
+    "phases.npz": "3279bdc988ad80d9a00854e7ace31100ce6af10496029be0745078abfa9e83fa",
+    "training_losses.tsv": "724d553f890d9c706c78cd08d1d3fc331fb9b239abd5ecc747516fb41b0cd6eb"
+  },
+  "completed_utc": "2026-12-09T20:31:55.384845+00:00"
+}

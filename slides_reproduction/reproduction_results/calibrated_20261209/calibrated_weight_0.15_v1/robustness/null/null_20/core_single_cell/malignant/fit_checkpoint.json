@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "run_identity_sha256": "80b408dc97c930a40bbcf8e2cf93efbfc701217ba20bf915b1d07e45634ebbc6",
+  "fit_identity": {
+    "job": "null/null_20/core_single_cell/malignant",
+    "model_configuration": {
+      "epochs": 200,
+      "batch_size": 256,
+      "learning_rate": 0.003,
+      "uniformity_weight": 0.15,
+      "temperature": 2.0,
+      "restarts": 3,
+      "seed": 20261203
+    },
+    "features_in_order": [
+      "CLOCK",
+      "NPAS2",
+      "PER1",
+      "PER2",
+      "PER3",
+      "CRY1",
+      "CRY2",
+      "NR1D1",
+      "NR1D2",
+      "RORA",
+      "RORB",
+      "CSNK1D",
+      "CSNK1E",
+      "TIMELESS",
+      "TIPIN",
+      "DBP",
+      "NFIL3"
+    ],
+    "training_matrix_sha256": "14ad1f3560c444b05e5a26fb0c4afb00590e7ac3b659bc45eb0d89a9039cbc6e",
+    "row_ids_sha256": "2d87c8c324f9305d3aa2c76699c49527b01defe0bbb21f8723a6c571662be0e9",
+    "sample_weights_sha256": null,
+    "observation_metadata_sha256": "f12ffd43d650a9c05d04f77b0aac72c8eaf167716afc17ece925d02574cb0995",
+    "preparation_diagnostics_sha256": "002716097c89c11b235cf2673738b403fc543104da2b6da7e6fdfad84ca515af"
+  },
+  "fit_identity_sha256": "1276139d7003c602845c219c5d487b0729715a75a1765e61505be5f2a70cf239",
+  "output_sha256": {
+    "fit_identity.json": "1ee5bfd958fbb23889fc333eac06e00b86a8681b417d2431ea3b5a3bc6f9149e",
+    "graph_diagnostics.json": "d31621dcd3efb854bbe3a73d419c2fb2db92053d5002c363706e9740f5f86b26",
+    "latent_phase_diagnostics.npz": "cc4602487248805434e3b49c015069ec3c1bb1788fd136f452d6a83988c2e568",
+    "model.npz": "f76548b7af503584c4cceac2d9e6ab3d04395c4a1841dd178d6d35c49e35cc69",
+    "model_diagnostics.json": "2ed9775ac6f732a596e997f39ef068d976515fa50db4f778e53536002c807981",
+    "phases.npz": "94c6fd95f3075f4de9b830db33d4a5af6eff14fd9b9e82de0a27d9f7c8d30bf5",
+    "training_losses.tsv": "cfbb0558833bcbe9cb618d30f6fb9bd5fda2140821d2c007ed49cf1a916649f9"
+  },
+  "completed_utc": "2026-12-09T18:01:08.238486+00:00"
+}

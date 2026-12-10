@@ -1,0 +1,36 @@
+{
+  "job": "null/null_18/core_single_cell/malignant",
+  "model_configuration": {
+    "epochs": 200,
+    "batch_size": 256,
+    "learning_rate": 0.003,
+    "uniformity_weight": 0.15,
+    "temperature": 2.0,
+    "restarts": 3,
+    "seed": 20261203
+  },
+  "features_in_order": [
+    "CLOCK",
+    "NPAS2",
+    "PER1",
+    "PER2",
+    "PER3",
+    "CRY1",
+    "CRY2",
+    "NR1D1",
+    "NR1D2",
+    "RORA",
+    "RORB",
+    "CSNK1D",
+    "CSNK1E",
+    "TIMELESS",
+    "TIPIN",
+    "DBP",
+    "NFIL3"
+  ],
+  "training_matrix_sha256": "1e66eb18da7c0681e8014dd152878a16fbad9e38d0b4ce6e4530a644c4a50aef",
+  "row_ids_sha256": "feb56063d222de0fefe70160b549d172c8db1aac79e7799445ed3037c9d028b6",
+  "sample_weights_sha256": null,
+  "observation_metadata_sha256": "5d19cca454a577ae2a6bd2f4eec8ab4fc417f00708714fb998df20be99d5f862",
+  "preparation_diagnostics_sha256": "58d1fc5af0c1f91e6ba29dad91f28782cc662efacd979d7e17f3599ab4b9a7a7"
+}

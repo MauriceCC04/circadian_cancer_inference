@@ -1,0 +1,13 @@
+cohort	group	recipe	n	median_pc_library_millions	mean_gene_depth_r	mean_offdiag_spearman	antiphase_ARNTL_vs_negative_limb	antiphase_boot_lo	antiphase_boot_hi	pc1_pct	pc2_pct	abs_r_pc1_depth
+brca	normal	slide_raw_counts	113	54.23	0.4402	0.2791	-0.1844	-0.3201	-0.03369	34.46	21.91	0.7563
+brca	normal	size_factor	113	54.23	0.01461	0.0132	-0.5634	-0.6652	-0.4548	30.34	18.87	0.3404
+brca	normal	cpm	113	54.23	-0.02625	0.09038	-0.4166	-0.5284	-0.2925	29.12	20.74	0.2987
+brca	tumor	slide_raw_counts	1095	55.91	0.4515	0.2781	0.3519	0.3112	0.3888	36.51	11.41	0.7601
+brca	tumor	size_factor	1095	55.91	0.03262	0.05725	0.08019	0.03781	0.1247	21.39	15.83	0.1677
+brca	tumor	cpm	1095	55.91	0.04418	0.1058	0.1506	0.1067	0.1933	23.87	14.66	0.1685
+crc	normal	slide_raw_counts	51	45.52	0.4883	0.2922	-0.2349	-0.432	0.0006187	39.5	19.85	0.7628
+crc	normal	size_factor	51	45.52	0.03473	0.09111	-0.3859	-0.5559	-0.1851	32.68	16.84	0.05075
+crc	normal	cpm	51	45.52	-0.02564	0.0941	-0.4726	-0.6275	-0.287	31.82	20.09	0.1187
+crc	tumor	slide_raw_counts	624	35.53	0.7539	0.6127	0.6201	0.5855	0.6544	65.08	7.599	0.9456
+crc	tumor	size_factor	624	35.53	0.05326	0.04921	0.102	0.0548	0.1558	22.65	16.3	0.3138
+crc	tumor	cpm	624	35.53	0.1179	0.1085	0.1457	0.09627	0.1963	22.94	17.22	0.3805

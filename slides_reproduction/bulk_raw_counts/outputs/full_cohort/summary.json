@@ -1,0 +1,149 @@
+{
+  "slide4_counts": {
+    "BRCA": {
+      "primary_tumor_samples": 1111,
+      "tumor_patients": 1095,
+      "normal_samples": 113,
+      "paired_patients": 113
+    },
+    "COAD": {
+      "primary_tumor_samples": 481,
+      "tumor_patients": 458,
+      "normal_samples": 41,
+      "paired_patients": 41
+    },
+    "READ": {
+      "primary_tumor_samples": 166,
+      "tumor_patients": 166,
+      "normal_samples": 10,
+      "paired_patients": 9
+    },
+    "printed": {
+      "BRCA": "113 normal / 1,111 tumor (1,113 on slides 7-8)",
+      "COAD": "41 / 473",
+      "READ": "10 / 166"
+    }
+  },
+  "slide7_slide9_brca_tumor": [
+    {
+      "sample_set": "all_primary_tumor_samples",
+      "n": 1111,
+      "slide7_tumor_mae": 0.0047,
+      "slide7_tumor_max_abs_err": 0.02,
+      "slide7_tumor_frac_within_0.0051": 0.654,
+      "slide7_tumor_r_with_slide": 1.0,
+      "slide9_pc1_pc2": [
+        36.39,
+        11.88
+      ]
+    },
+    {
+      "sample_set": "one_tumor_per_patient",
+      "n": 1095,
+      "slide7_tumor_mae": 0.0183,
+      "slide7_tumor_max_abs_err": 0.062,
+      "slide7_tumor_frac_within_0.0051": 0.235,
+      "slide7_tumor_r_with_slide": 0.993,
+      "slide9_pc1_pc2": [
+        36.51,
+        11.41
+      ]
+    },
+    {
+      "sample_set": "all_samples_tumor_plus_normal",
+      "n": 1224,
+      "slide7_tumor_mae": 0.0387,
+      "slide7_tumor_max_abs_err": 0.184,
+      "slide7_tumor_frac_within_0.0051": 0.14,
+      "slide7_tumor_r_with_slide": 0.961,
+      "slide9_pc1_pc2": [
+        35.93,
+        11.77
+      ]
+    },
+    {
+      "sample_set": "paired_tumors_one_per_patient",
+      "n": 113,
+      "slide7_tumor_mae": 0.0667,
+      "slide7_tumor_max_abs_err": 0.272,
+      "slide7_tumor_frac_within_0.0051": 0.029,
+      "slide7_tumor_r_with_slide": 0.908,
+      "slide9_pc1_pc2": [
+        35.54,
+        10.65
+      ]
+    }
+  ],
+  "slide9_printed_tumor": [
+    34.9,
+    14.8
+  ],
+  "slide8_crc_tumor": [
+    {
+      "sample_set": "paired_tumors_one_per_patient",
+      "n": 50,
+      "spearman_mae": 0.3497,
+      "spearman_max_abs_err": 0.72,
+      "spearman_frac_within_0.0051": 0.0,
+      "spearman_r_with_slide": 0.444,
+      "pearson_log2_mae": 0.3699,
+      "pearson_log2_max_abs_err": 0.753,
+      "pearson_log2_frac_within_0.0051": 0.0,
+      "pearson_log2_r_with_slide": 0.476
+    },
+    {
+      "sample_set": "all_primary_tumors",
+      "n": 647,
+      "spearman_mae": 0.3266,
+      "spearman_max_abs_err": 0.687,
+      "spearman_frac_within_0.0051": 0.0,
+      "spearman_r_with_slide": 0.543,
+      "pearson_log2_mae": 0.3262,
+      "pearson_log2_max_abs_err": 0.718,
+      "pearson_log2_frac_within_0.0051": 0.007,
+      "pearson_log2_r_with_slide": 0.547
+    },
+    {
+      "sample_set": "normals_51",
+      "n": 51,
+      "spearman_mae": 0.2119,
+      "spearman_max_abs_err": 0.878,
+      "spearman_frac_within_0.0051": 0.029,
+      "spearman_r_with_slide": 0.342,
+      "pearson_log2_mae": 0.2175,
+      "pearson_log2_max_abs_err": 0.937,
+      "pearson_log2_frac_within_0.0051": 0.007,
+      "pearson_log2_r_with_slide": 0.361
+    }
+  ],
+  "antiphase_slide_recipe": [
+    {
+      "project": "BRCA",
+      "group": "normal",
+      "n": 113,
+      "mean_spearman_ARNTL_vs_negative_limb": -0.184,
+      "mean_offdiag_spearman": 0.279
+    },
+    {
+      "project": "BRCA",
+      "group": "tumor",
+      "n": 1095,
+      "mean_spearman_ARNTL_vs_negative_limb": 0.352,
+      "mean_offdiag_spearman": 0.278
+    },
+    {
+      "project": "CRC",
+      "group": "normal",
+      "n": 51,
+      "mean_spearman_ARNTL_vs_negative_limb": -0.235,
+      "mean_offdiag_spearman": 0.292
+    },
+    {
+      "project": "CRC",
+      "group": "tumor",
+      "n": 624,
+      "mean_spearman_ARNTL_vs_negative_limb": 0.62,
+      "mean_offdiag_spearman": 0.613
+    }
+  ]
+}

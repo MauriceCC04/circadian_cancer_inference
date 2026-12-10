@@ -1,0 +1,8 @@
+{
+  "run_identity_sha256": "aaf3b5c8108ec94c561c021e1a5476d6fad21a78b12d5791018f6b52f1ed40ff",
+  "current_job": "null/null_20/expanded_minibulk/epithelial_all",
+  "status": "completed",
+  "fits_executed_this_invocation": 126,
+  "fits_resumed_this_invocation": 0,
+  "updated_utc": "2026-12-10T00:50:21.978640+00:00"
+}

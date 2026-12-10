@@ -1,0 +1,43 @@
+{
+  "status": "executed",
+  "evidence_kind": "biological",
+  "stage": "core_single_cell",
+  "population": "basal_myoepithelial",
+  "code_fingerprint": {
+    "model.py": "efd3fd5ad4a0465084687f6bd52dc981fbfe686daf272dec33371ce3097fb81f",
+    "circular.py": "03dfdc09367f1dd64c684d29f8f3d2a307ff3457a7522e783fd26663b462b753",
+    "cohort.py": "022f03dd66bbe1598b1481e82c9a679fdc0e6321d4d3220d7d9f899462ad4110",
+    "aggregation.py": "7b0b75f3ddb4fea0249dfb08bf93cc80f0c44950b0e721ce85779824998bd912",
+    "downstream.py": "19fb20bc5507bdfd5b61c3830bdd87330a58553a5ff8c83abbf19ccb52031548",
+    "pipeline.py": "b17d6b21d4bcc890c2baa2444c244761190f0233a909077553b5b48085e9e328",
+    "gpu_backend.py": "c47ad9ee86d2399b0f74f2a3a0ae9d4ce270815ec897cc9771d77e8a97c27705"
+  },
+  "analysis_configuration_sha256": "cf1b65089a3c8cf1159ac1f3c414c5082e7263e0c655ea153b399f4be2435d02",
+  "window_analysis_status": "all_21_genes_available",
+  "unavailable_window_genes": [],
+  "output_sha256": {
+    "all_gene_expression_trajectories.png": "b834aa329294661331a3b35951fa9292f0b800a5298e596799abb129196043a4",
+    "all_gene_row_normalized_heatmap.png": "3177199c782d8392dc56ca9e64be95b49c08daeffe829f8f5b9b3a9db7e4d2ec",
+    "donor_descriptive_metrics.tsv": "084c7d0a47b33085afefc361b0df5d0c5e6487d08d140b6dc83af749ac677fdb",
+    "expression_trajectories.tsv.gz": "fafedf50e267f947368b6031f7b68283ec0d8402d5c8cd6482694642cb667bd2",
+    "fit_specification.json": "c68ca47cae9575761a4c1d3c0ca7dcb81d031f63f37ae999f9358127a635731c",
+    "heatmap_and_21_gene_windows.png": "9926835800b6631975328291efc5facbe45cbfa2240271bcf35f7b123c9db237",
+    "high_expression_windows_21_genes.tsv": "9ae127d7a5a01ed161a4b177e5259cb724448ae0957ca099f0f51d921be7f04a",
+    "histogram_sensitivity.tsv": "bc7d3484903c92e4c39f199c5c1c86131de86bcd8c75e1b045d7b266c5107688",
+    "inputs/expression.npz": "1c4491e2eec869392213964cabf538c36450a7b0178b8faa7a52181063bdf4e5",
+    "inputs/input_cells.tsv.gz": "770ebc5f938514f756d966ed9022947d35ee6218b474b0adc5eab37b1d1795e0",
+    "inputs/input_diagnostics.json": "693fb1674557ef39170f05c688d837e64f005e1da4da801dc5a3141fd4551b93",
+    "inputs/training_genes.json": "517ac86af02aa1681dec1278685738dc4a80576a4b9fed19689e4805cbc8df54",
+    "latent_phase_diagnostics.npz": "5ef9f36c70b7c4ab455cc4b74204cb4e6cde6c8ceb9fed52ac67d614b05a72d8",
+    "model.npz": "06b3de09e89dfeeacd334582d877873aa312a9d043bf3f6f85e1fa4305cf3f53",
+    "model_diagnostics.json": "8e83e1065116e79e42616412fa50ba30bc43e78a25b04f7c3981a45d1cb05191",
+    "phase_density.tsv": "a457e09485f972376aeaf5a19d77c0338facd574f9fa8bc664d39a41c2ee68a0",
+    "phase_distributions.png": "ce3df557e7514b427958e2a8ac8b1425c1cbe16e5d71ca29e044d164070d3849",
+    "phase_histogram.tsv": "743bb74e150f7acf40e6a1b12435605b46c3e16a220478dde1734dbf040ac646",
+    "phase_metrics.json": "8d2eb31dc1e07fbb6a37fc61b98c29243e62fc847f1910c9348f21189a6762a2",
+    "phases.tsv.gz": "ca5cce059f1f9ef699c94abef54f516063e82030fe964ae689f608a63a94b681",
+    "training_losses.tsv": "e3d7fb62eaf21c6b6a8d4219efe92493b8f268dd7c9ed71e06939b324897ce7b"
+  },
+  "circadian_timing_validated": false,
+  "fitted_model": "circular_bottleneck_autoencoder"
+}
