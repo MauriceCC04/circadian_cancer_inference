@@ -76,6 +76,40 @@ Limits: one tissue in mouse, four scheduled times, ten mice (five in `half_cycle
 time is not each cell's own phase. Hepatic zonation and library effects can carry signal.
 Nothing here transfers directly to human breast cancer.
 
+## Reference-anchored phase (`anchored.py`)
+
+**Status:** code, tests and a synthetic check. Not yet run on GSE145197.
+
+The first run showed that models which learn the gene rhythms from the untimed cells cannot
+measure how spread out the phases are. In `half_cycle` the ZT0 and ZT6 mice are 6 h apart; over
+four seeds the uniformity loss put them 10.5–11.9 h apart and the cosine loss with KNN 0.1–2.1 h.
+This arm fixes each clock gene's rhythm (cosine and sine coefficients) from an independent timed
+bulk liver series (Atger et al. 2015, `atger_clock_reference.tsv`, built by `build_reference.py`)
+and estimates only each unit's phase and the gene levels. Consequences: phase is in ZT hours with
+no rotation or reflection to learn, there is no uniformity term, and nothing can collapse.
+
+- **Reference genes.** Clock-panel genes with reference partial R² ≥ 0.5 (fixed before any Droin
+  run): ARNTL, CLOCK, PER1, PER2, CRY1, CRY2, NR1D1, NR1D2, DBP, NFIL3. RORA and TIPIN are not
+  rhythmic in the reference; NPAS2, PER3 and TIMELESS are absent from the Atger table.
+- **`projection`.** Centre genes across units, regress each unit on the reference coefficients.
+  Unbiased when true phases are balanced; pushes bunched phases apart, like the learned models.
+- **`anchored`.** Joint least squares with the reference amplitude trusted. This is what lets
+  bunched phases stay bunched. Two limits: with only two distinct true phases there is a mirror
+  solution with the same gap (`mirror_solution_mae_hours`), and it fails on single cells, where
+  noise dwarfs the unit amplitude.
+- **Readouts.** `abs_mae_hours` (no registration at all, permutation null), `zt0_zt6_gap_hours`
+  (truth 6), `inferred_R_mouse_means` vs `true_R_collection_times`,
+  `median_amplitude_vs_reference` (how strongly the clock genes follow the reference).
+- **What it would establish.** If absolute time is recovered and the ZT0–ZT6 gap stays near 6 h,
+  a fixed reference removes the need for the uniformity loss and makes concentration measurable.
+  Bunched phases and damped rhythms remain confounded unless the amplitude is trusted, and
+  tumours may truly have lower amplitude.
+
+```bash
+python extensions/timed_objectives/anchored.py --source synthetic --out /tmp/anchored_syn   # ~15 s
+python extensions/timed_objectives/anchored.py --source droin                               # or run_anchored.slurm
+```
+
 ## Run
 
 ```bash

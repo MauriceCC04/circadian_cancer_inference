@@ -86,6 +86,16 @@ def read_droin(path, *, cap=500, min_detected_fraction=0.01):
                       np.array(cell_mouse), pd.DataFrame(mice_rows), f"GSE145197 ({path})")
 
 
+def synthetic_peaks():
+    """Peak ZT of each simulated clock gene (log-rate amplitude 1.0)."""
+    panel = clock_panel()
+    peaks = {g: h for g, h in zip(panel, np.linspace(0, 24, len(panel), endpoint=False))}
+    for g, h in {"ARNTL": 23, "CLOCK": 22, "NPAS2": 23, "NFIL3": 22, "PER1": 12, "PER2": 14, "PER3": 10,
+                 "CRY1": 18, "CRY2": 10, "NR1D1": 7, "NR1D2": 8, "DBP": 10, "RORA": 17}.items():
+        peaks[g] = h
+    return peaks
+
+
 def synthetic(seed=7, cells_per_mouse=300, zts=(0, 0, 0, 6, 6, 12, 12, 12, 18, 18), *,
               n_noise=400, n_axis=150, desync_hours=2.0, clock_scale=1.0):
     """Poisson cells with a 24-h clock, a strong non-circadian axis (zonation-like) and noise genes.
@@ -95,10 +105,7 @@ def synthetic(seed=7, cells_per_mouse=300, zts=(0, 0, 0, 6, 6, 12, 12, 12, 18, 1
     """
     rng = np.random.default_rng(seed)
     panel = clock_panel()
-    peaks = {g: h for g, h in zip(panel, np.linspace(0, 24, len(panel), endpoint=False))}
-    for g, h in {"ARNTL": 23, "CLOCK": 22, "NPAS2": 23, "NFIL3": 22, "PER1": 12, "PER2": 14, "PER3": 10,
-                 "CRY1": 18, "CRY2": 10, "NR1D1": 7, "NR1D2": 8, "DBP": 10, "RORA": 17}.items():
-        peaks[g] = h
+    peaks = synthetic_peaks()
     genes = panel + [f"AXIS{i}" for i in range(n_axis)] + [f"NOISE{i}" for i in range(n_noise)]
     base = np.concatenate([rng.uniform(0.3, 1.5, len(panel)) * clock_scale,
                            rng.uniform(0.5, 3, n_axis), rng.uniform(0.2, 3, n_noise)])

@@ -81,10 +81,9 @@ def gene_columns(data, gene_set, train_rows, *, n_select=100):
     raise ValueError(gene_set)
 
 
-def pool(x, mouse, pooling, k, seed):
-    if pooling == "single" or k <= 1:
-        return x.copy()
-    out = np.empty_like(x)
+def pool_members(x, mouse, pooling, k, seed):
+    """Row indices (n x k, all from the row's own mouse; column 0 is the row itself)."""
+    members_all = {}
     for m in np.unique(mouse):
         idx = np.flatnonzero(mouse == m)
         kk = min(k, len(idx))
@@ -105,5 +104,14 @@ def pool(x, mouse, pooling, k, seed):
             members = np.argsort(dist, axis=1, kind="stable")[:, :kk]
         else:
             raise ValueError(pooling)
-        out[idx] = xm[members].mean(axis=1)
+        members_all[m] = idx[members]
+    return members_all
+
+
+def pool(x, mouse, pooling, k, seed):
+    if pooling == "single" or k <= 1:
+        return x.copy()
+    out = np.empty_like(x)
+    for m, members in pool_members(x, mouse, pooling, k, seed).items():
+        out[mouse == m] = x[members].mean(axis=1)
     return out
