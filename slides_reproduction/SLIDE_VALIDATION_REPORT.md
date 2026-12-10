@@ -32,7 +32,7 @@ Outputs are in `bulk_raw_counts/outputs/` and `validation_summary/outputs/`.
 |---|---|---|---|
 | 4–5 | 17-gene panel; TCGA cohorts | Panel listed (18 names) | Panel is mislabelled: 17 stated, 18 listed |
 | 6 | 12/17 clock genes DE in BRCA | **Yes, exactly** (raw counts, 15/15 visible effects, every printed q) | DE is real and robust to normalisation. Does not show clock disruption on its own (time of day, cell composition) |
-| 7–8 | Co-expression lost in cancer | Normal matrices **exactly**; BRCA tumor **exactly** (all 1,111 tumor samples, MAE 0.005); CRC tumor **no** (no TCGA sample set or recipe fits) | Slide values are depth-inflated. After depth normalisation the biologically expected antiphase structure appears in normals and is lost in tumors, so the *direction* of the claim is better supported than the slides show |
+| 7–8 | Co-expression lost in cancer | Normal matrices **exactly**; BRCA tumor **exactly** (all 1,111 tumor samples, MAE 0.005); CRC tumor **no** (no TCGA sample set or recipe fits). **Validated on the full cohorts after depth normalisation:** ARNTL–negative-limb antiphase −0.56/−0.39 in normals vs +0.08/+0.10 in tumors (BRCA/CRC), paired p < 0.001 | Slide values are depth-inflated. After depth normalisation the biologically expected antiphase structure appears in normals and is lost in tumors, so the *direction* of the claim is better supported than the slides show |
 | 9 | PCA agrees with disruption | Normal **yes**; tumor **no**, even on all 1,111 tumors (36.4/11.9 vs 34.9/14.8) | PC1 is mostly sequencing depth (\|r\| = 0.76–0.79). Not interpretable as clock structure |
 | 10–12 | Uniform phase = functional clock; uniformity loss | Loss implemented | Premise not valid as stated (see slide 10–12 section). The loss sets the concentration level that is later interpreted |
 | 13–16 | Census cohorts | **No, and not recoverable.** No Census release or strata selection gives the printed counts; lactocyte/progenitor are ~5% of their only source dataset | Malignant and normal cells come from disjoint studies, so cancer status is confounded with study |
@@ -112,12 +112,36 @@ The two slides therefore use different correlation methods for the same samples,
 - **Conclusion:** the co-expression claim is directionally supported, and more convincingly with correct normalisation. It is consistent with published pan-cancer evidence.
 - **Caveat:** cell-composition differences can also change co-expression. Bulk data cannot separate "disrupted clock in tumor cells" from "different mixture of cells".
 
+**Validation on the full cohorts, depth-normalised (executed 2026-12-10, `bulk_raw_counts/outputs/full_cohort_depth/`).** This is not reproduction; it removes sequencing depth with DESeq2-style size factors computed over all protein-coding genes. Tumors are one sample per patient.
+
+| Cohort | Group | n | Gene–depth r: slide recipe → size factor | Mean off-diagonal Spearman: slide → size factor | ARNTL vs NR1D1/NR1D2/DBP/PER3, size factor (95% patient bootstrap) |
+|---|---|---|---|---|---|
+| BRCA | normal | 113 | 0.44 → 0.02 | 0.28 → 0.01 | **−0.56** (−0.67 to −0.46) |
+| BRCA | tumor | 1,095 | 0.45 → 0.03 | 0.28 → 0.06 | **+0.08** (0.04 to 0.13) |
+| CRC | normal | 51 | 0.49 → 0.04 | 0.29 → 0.09 | **−0.39** (−0.56 to −0.19) |
+| CRC | tumor | 624 | 0.75 → 0.05 | 0.61 → 0.05 | **+0.10** (0.06 to 0.16) |
+
+- **The co-expression claim holds on the full cohorts once depth is removed.**
+  - The expected negative correlation between the ARNTL limb and the PER/NR1D/DBP limb is clear in normal breast and colon.
+  - In tumors it is lost, with a slightly positive correlation.
+  - CPM gives the same direction (`depth_and_antiphase.tsv`).
+- **Paired test** (`paired_label_swap_test.tsv`; 113 BRCA and 50 CRC patients; 5,000 within-patient label swaps):
+  - The tumor-minus-normal change in the antiphase score is +0.66 (BRCA) and +0.49 (CRC) under size factors.
+  - The whole 17-gene matrix also differs more than under any swap: distance 3.40 against a null mean of 1.50 for BRCA, and 3.86 against 2.32 for CRC.
+  - Both give p < 0.001 (the smallest attainable p is 0.0002), and this holds under all three recipes.
+- **Slide 7's specific pattern survives normalisation:** the tumor-minus-normal matrix correlates r = 0.90 (size factor) and 0.95 (CPM) with the printed delta, and all 10 highlighted pairs keep their sign.
+- **What the slide recipe got wrong:**
+  - The overall *level* of correlation is a depth artefact. The mean pairwise Spearman falls from 0.28 to 0.01–0.06 in BRCA, and from 0.61 to 0.05 in CRC tumors.
+  - The slides' large CRC tumor correlations are therefore mostly library size.
+- **Limits:** tumor purity and cell composition differ between tumor and normal tissue, and sampling time of day is unknown. A loss of antiphase across people is consistent with clock disruption in tumor cells, but it does not isolate it.
+
 ## Slide 9: PCA
 
 - **Reproduction (executed):**
   - Normal PC1/PC2 = 34.46/21.91 (slide 34.5/21.9): standardised PCA on log2 raw counts.
   - Tumor 34.9/14.8 is **not reproduced, even on the full cohort**. The same standardised recipe on all 1,111 tumors gives 36.4/11.9; paired tumors give 35.5–37.0 / 10.3–12.7.
   - The closest variant is PCA on centred, unscaled log2 counts: 34.2/15.1 (17 genes) or 33.5/14.8 (18 genes). That is a different recipe from the one that reproduces the normal PCA exactly, so no single recipe matches both panels.
+- **Full-cohort validation (depth-normalised):** under the slide recipe, PC1 tracks depth at |r| = 0.76 in all 1,095 BRCA tumors and 0.95 in CRC tumors, where PC1 explains 65%. After size factors, tumor PC1 falls to 21.4% (BRCA) and 22.6% (CRC), against 30.3% and 32.7% in normals. So, depth removed, tumors have *less* shared clock-gene structure than normals.
 - **Wrong in slides:** PC1 correlates with log library size at |r| = 0.76 (normal) and 0.79 (tumor). The printed variance fractions mostly describe sequencing depth. After normalisation, normal PC1 is 30.2%, tumor PC1 is 21.9%, and |r(PC1, depth)| = 0.34 and 0.03.
 - **Biology:** "PCA agrees with disruption" is not supported. The PC structure under the slide recipe is technical, and PCA shape alone cannot identify a clock state.
 
@@ -468,7 +492,7 @@ git add -f reproduction_results/calibrated_20261209 && git commit -m "Add calibr
 
 **4A. Reproduction: done 2026-12-10.** `bulk_raw_counts/full_cohort_check.py` runs the slide recipes on the full GDC clock-gene counts (`data/full/`, downloaded 2026-12-09). Results are in the slides 4, 7–8 and 9 sections.
 
-**4B. Validation, depth-normalised: implemented, waiting on library sizes.** `bulk_raw_counts/full_cohort_depth.py` is kept separate from 4A because it changes the slides' recipe on purpose. It asks whether the co-expression and PCA picture survives removal of sequencing depth on the full cohorts.
+**4B. Validation, depth-normalised: done 2026-12-10** (results in the slides 7–8 and 9 sections). `bulk_raw_counts/full_cohort_depth.py` is kept separate from 4A because it changes the slides' recipe on purpose. It asks whether the co-expression and PCA picture survives removal of sequencing depth on the full cohorts.
 - **Why library sizes are needed:** the clock-gene files cannot be depth-normalised on their own, because size factors need every gene. GDC is blocked from the cloud session, so the library sizes come from the Mac's GDC cache via `fetch_tcga_libsizes.R`.
   - It writes `data/full/brca_libsizes.tsv` and `crc_libsizes.tsv`.
   - CRC is COAD + READ pooled, so it shares one size-factor reference.
@@ -483,24 +507,11 @@ git add -f reproduction_results/calibrated_20261209 && git commit -m "Add calibr
      - This is the statistical test the slides lack for "co-expression lost in cancer".
   4. Slide 7 tumor-minus-normal delta under each recipe: correlation with the printed delta and how many of the 10 highlighted pairs keep their sign.
   5. Check: the downloaded library sizes must equal the 232 locally recomputed BRCA samples exactly.
-- **Tested** end to end on placeholder library sizes (not reported); runtime is under a minute.
+- **Library-size check passed:** the 232 locally recomputed BRCA samples have identical library sizes, and their size factors agree in order (ρ = 0.997).
 - **What it can establish:** whether the depth-normalised antiphase loss in tumors, so far shown on 113 BRCA pairs, holds on the full BRCA and CRC cohorts with patient-level inference.
 - **What it cannot establish:** bulk data still cannot separate a disrupted clock in tumor cells from a different cell mixture or a different time-of-day sampling distribution.
 
-Mac commands (the GDC cache from the 2026-12-09 download is reused; only missing files are fetched):
-
-```bash
-cd ~/circadian_cancer_inference_publish
-git checkout claude/project-thread-ynb1g4 && git pull
-cd slides_reproduction
-Rscript fetch_tcga_libsizes.R data/full
-python bulk_raw_counts/full_cohort_depth.py
-git add -f data/full/brca_libsizes.tsv* data/full/crc_libsizes.tsv* bulk_raw_counts/outputs/full_cohort_depth
-git commit -m "Add TCGA library sizes and depth-normalised full-cohort validation"
-git push origin claude/project-thread-ynb1g4
-```
-
-If Python lacks scikit-learn on the Mac, push only the two `*_libsizes.tsv*` files; the analysis is run here.
+Library sizes: `data/full/{brca,crc}_libsizes.tsv`, produced on the Mac by `Rscript fetch_tcga_libsizes.R data/full` (commit `b21c5d0`).
 
 ### Out of scope for the reproduction
 

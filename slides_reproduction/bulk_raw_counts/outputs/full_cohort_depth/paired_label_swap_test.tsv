@@ -1,0 +1,7 @@
+cohort	recipe	paired_patients	antiphase_change_tumor_minus_normal	p_two_sided_antiphase	frobenius_distance	null_frobenius_mean	p_frobenius
+brca	slide_raw_counts	113	0.5342	0.0002	2.807	1.419	0.0002
+brca	size_factor	113	0.6614	0.0002	3.404	1.503	0.0002
+brca	cpm	113	0.5764	0.0002	3.559	1.505	0.0002
+crc	slide_raw_counts	50	0.8186	0.0002	4.688	2.036	0.0002
+crc	size_factor	50	0.4866	0.0003999	3.863	2.321	0.0002
+crc	cpm	50	0.6381	0.0002	3.652	2.296	0.0002
