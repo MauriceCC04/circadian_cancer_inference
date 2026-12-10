@@ -79,10 +79,42 @@ In `half_cycle` (true R = 0.72):
 - **Half-cycle permutation p.** Five mice allow only 10 distinct label permutations, so no
   half-cycle p can go below about 0.1.
 
+
+## Replication: 4 seeds of the clock-panel arms (added 2026-12-10)
+
+Seeds 1–3 (`../droin_clock_seeds_v1/`, 108 arms, no errors) were pooled with seed 20261203 from
+this run. All values are min–max over the 4 seeds.
+
+- **Random pools beat KNN in every seed and every objective** (balanced). KNN error minus
+  random-pool error: 1.04–1.88 h with the uniformity loss, 0.53–1.00 h without it. The best arm
+  (clock, random pools, uniformity loss) gives 1.71–1.82 h, with p = 0.001–0.004 against a null
+  median of 5.7 h. **Holds.**
+- **The uniformity loss suppresses real clustering, but less starkly than seed 0 suggested.**
+  The readout is the change in mouse-mean R from `balanced` to `half_cycle`; the true change
+  is +0.72.
+
+  | input | uniformity | plain | cosine L1 | distance |
+  |---|---|---|---|---|
+  | KNN | +0.04 to +0.22 | **+0.40 to +0.63** | −0.04 to 0.00 | −0.01 to +0.02 |
+  | single | +0.13 to +0.19 | −0.01 to +0.49 | −0.02 to +0.06 | −0.03 to +0.01 |
+  | random | −0.04 to −0.01 | −0.06 to +0.05 | 0.00 to +0.08 | −0.02 to −0.01 |
+
+  With the uniformity loss and KNN input, half-cycle R stayed at 0.23–0.27 in all seeds. Without
+  the loss, it reached 0.46–0.71 (median 0.51). Seed 0's 0.71 was the top of that range, and the
+  single-cell version is unstable across seeds. Removing the loss lets about half to most of the
+  true clustering through with KNN input. **Holds in direction; the size is seed-dependent.**
+- **Random pools hide clustering for every objective** (shift close to 0). They give the most
+  accurate times but no concentration signal. Pooling choice alone decides whether the
+  concentration readout can work.
+- **Cosine L1 and distance-preserving stay stuck.** Their R does not move with the truth, and
+  their errors are again collapse-level (9–12 h). **Holds.**
+- **`dominant`.** True cell-weighted R is 0.545. The cell-weighted readouts are 0.55 (uniformity,
+  KNN), 0.64 (plain, KNN), 0.41 (uniformity, random) and 0.74–0.98 (distance-preserving). They
+  separate the arms little.
+
 ## Caveats
 
-- There is one seed. The slide reconstruction was unstable across seeds, so the 0.71 vs 0.23
-  contrast needs replication before it is quoted.
+- Four seeds for the clock-panel arms, one for the screened and mixed arms.
 - The scheduled collection time is not each cell's own phase, and zonation and library effects
   are present.
 - The cosine and distance arms are simplified versions of the papers: a linear encoder, no
@@ -99,6 +131,6 @@ In `half_cycle` (true R = 0.72):
 
 ## Next
 
-1. Re-run the clock-panel arms with 3 more seeds (12 arms per seed).
+1. Done: clock-panel arms replicated with 3 more seeds (section above).
 2. Re-run `screened` with the gene lists saved, to name what it found.
 3. Benchmark Tempo on the same cells.
