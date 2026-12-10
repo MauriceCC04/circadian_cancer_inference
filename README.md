@@ -2,7 +2,7 @@
 
 Reproduction and validation of F. Buffa, *AI, single-cell data and circadian rhythmicity*.
 
-**Start here: [slide-by-slide validation report](slides_reproduction/SLIDE_VALIDATION_REPORT.md).** It states for each slide what was reproduced, which method choices were forced by ambiguity, what is wrong in the slides, and whether the biological claim is supported.
+**Start here: [final right-vs-wrong report](slides_reproduction/FINAL_VALIDATION_REPORT.md)** (summary verdict, slide by slide). Full evidence: [slide-by-slide validation report](slides_reproduction/SLIDE_VALIDATION_REPORT.md). It states for each slide what was reproduced, which method choices were forced by ambiguity, what is wrong in the slides, and whether the biological claim is supported.
 
 - Bulk slides 6–9 from raw counts: [bulk_raw_counts/](slides_reproduction/bulk_raw_counts/README.md)
 - Census fit and control summaries: [validation_summary/](slides_reproduction/validation_summary/)
