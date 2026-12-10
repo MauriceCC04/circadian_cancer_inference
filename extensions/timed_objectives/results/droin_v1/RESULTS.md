@@ -63,7 +63,7 @@ In `half_cycle` (true R = 0.72):
   when it was concentrated. In this setting it cannot tell a uniform population from a clustered
   one, which supports the audit's concern about slides 12 and 22–23.
 - **Removing the loss.** Without it (`plain`), the same model followed the truth in both
-  directions (0.09 → 0.71) and placed the mice within about 15–25 minutes in-sample. This held for
+  directions (0.09 → 0.71 in this seed; 0.46–0.71 over 4 seeds, see Replication) and placed the mice within about 15–25 minutes in-sample. This held for
   KNN and single-cell inputs only. With random pools, `plain` also spread the phases out
   (R = 0.18), so removing the loss is not enough on its own.
 - **The borrowed objectives did not fix it.** With KNN or single-cell inputs, cosine L1 and
