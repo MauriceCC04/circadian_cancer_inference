@@ -113,7 +113,10 @@ python extensions/timed_objectives/anchored.py --source droin                   
 
 ## More genes, still anchored (`expand.py`)
 
-**Status:** code, tests and a synthetic check. Not yet run on GSE145197.
+**Status:** run on GSE145197, see `results/droin_expand_v1/RESULTS.md`. With fixed reference
+rhythms, 100 to 300 genes cut the mouse-level error from 1.3 h to about 0.8 h and report bunched
+true times nearly correctly (R 0.65 against 0.72). Genes learned from anchored time read an
+unseen mouse to within 1.3 to 1.7 h without any clock gene.
 
 - **`panel_size`** (DCPR's seed genes from a timed reference, with the rhythms fixed too). Uses the
   30, 100, 300 or 1,000 most rhythmic genes of the Atger series (`atger_rhythmic_reference.tsv`,
