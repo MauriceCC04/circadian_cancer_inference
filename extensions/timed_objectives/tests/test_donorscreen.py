@@ -40,3 +40,12 @@ def test_donor_screen_recovers_time_without_clock_genes():
     assert s.loc["donor", "clock_peak_error_hours"] < 1.0
     assert s.loc["donor", "share_selected_rhythmic_in_atger"] > 5 * s.loc["donor", "share_candidates_rhythmic_in_atger"]
     assert not genes.gene.isin(list(donorscreen.HELD_OUT_CLOCK)).any()
+
+
+def test_clock_seed_reads_time_from_non_clock_genes_only():
+    data, wide, clock_ref = donorscreen.synthetic_inputs(n_rhythmic=60, n_axis=1000, n_donor_noise=1000, donor_sd=0.35)
+    s, _, genes = donorscreen.run(data, wide, clock_ref, scenarios=("balanced",), arms=("clock_seed",),
+                                  units=("pseudobulk",), permutations=19)
+    assert s.clock_genes_used.iloc[0] == 0
+    assert s.lomo_mae_hours.iloc[0] < 1.0
+    assert not genes.gene.isin(list(donorscreen.HELD_OUT_CLOCK)).any()

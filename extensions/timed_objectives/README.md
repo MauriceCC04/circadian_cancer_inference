@@ -158,7 +158,7 @@ written to `run_config*.json`. Outputs are `summary.tsv` (one row per arm) and `
 
 ## Donor-level clock-free discovery (`donorscreen.py`)
 
-**Status:** code, tests and a synthetic check (2026-12-11). Not yet run on GSE145197.
+**Status:** run on GSE145197 on 2026-12-11. The reference-free screen failed (5.5 h, chance); the clock-panel arm of the same pipeline beat the slides by 1.4–1.6 h. Results: [results/droin_donorscreen_v1/RESULTS.md](results/droin_donorscreen_v1/RESULTS.md). `clock_seed` arms added after the run.
 
 Goal: improve on the slides' method (clock panel, KNN minibulks, CYCLOPS with uniformity loss)
 using DCPR's idea (no predefined clock list; clock genes held out for validation) and PENN's

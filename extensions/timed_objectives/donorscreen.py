@@ -70,6 +70,12 @@ Arms (one factor changed from ``donor``)
 ``random``       step 1 picks ``n_donor`` random candidates.
 ``clock_panel``  the slides' clock panel replaces steps 1-3 (no screen); same pseudobulk PCA,
                  cosine model and readout. Clock validation is NOT independent in this arm.
+``clock_seed``   DCPR's seeded mode without a timed reference: the rough order (step 2) comes from
+                 the clock panel's pseudobulk PCA; PENN's cosine screen (step 3) then picks
+                 ``n_final`` NON-clock genes, and the held-out mouse is read from those alone.
+                 Readout genes are disjoint from the seed, but the clock-gene check is not
+                 independent; Atger enrichment of the learned genes is the independent check.
+``clock_seed_iterate``  as ``clock_seed`` with step 4.
 
 This is an extension (slide 26 territory), not part of the slides reproduction.
 """
@@ -104,9 +110,11 @@ ARMS = {
     "all_genes": dict(stage1="all"),
     "random": dict(stage1="random"),
     "clock_panel": dict(stage1="clock_panel"),
+    "clock_seed": dict(stage1="all", seed_order=True, iterate=False),
+    "clock_seed_iterate": dict(stage1="all", seed_order=True),
 }
 DEFAULTS = dict(stage1="donor", order="pseudobulk", n_donor=500, n_final=100, min_amp=0.1, min_detected=0.05, min_count=20,
-                iterate=True, max_iter=10)
+                iterate=True, max_iter=10, seed_order=False)
 SLIDES_BASELINE = (("knn", "cyclops_uniformity"), ("random", "cyclops_uniformity"), ("single", "cyclops_uniformity"))
 
 
@@ -188,6 +196,8 @@ def train_fold(logx_tr, stats_tr, cand, panel_cols, cfg, rng, cell_x=None):
         x, cell_mouse = cell_x(stage1)
         th_cells = pca_phase(x)
         theta = np.array([circ_mean(th_cells[cell_mouse == j]) for j in range(len(logx_tr))])
+    elif cfg["seed_order"]:
+        theta = pca_phase(logx_tr[:, panel_cols])
     else:
         theta = pca_phase(logx_tr[:, stage1])
     diag["stage1_genes"] = len(stage1)
