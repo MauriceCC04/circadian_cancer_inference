@@ -26,9 +26,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "slides_reproduction/data/human_timed"
-SKIN_TITLE = re.compile(r"^GSS\d+_(\d+)_M_(\d{1,4})$")
 MUSCLE_TITLE = re.compile(r"^(\d+)_S\d+_(\d{1,2}):(\d{2})$")
 LOAD_WARNINGS: list[str] = []
+CHARACTERISTICS: list[list[str]] = []
+LAST_CHARACTERISTICS: dict[str, list[str]] = {}  # per GSM, from the last series matrix read
+MALE_TITLE = re.compile(r"^GSS\d+_(\d+)_M_(.+)$")
+TIME_FIELD = re.compile(r"(time|clock|hour|collection)", re.I)
 
 
 @dataclass
@@ -66,7 +69,13 @@ def read_series_matrix(path):
                 rows.append(line.split("\t"))
             elif line.startswith("!Sample_title") or line.startswith("!Sample_geo_accession"):
                 meta[line.split("\t")[0]] = [v.strip('"') for v in line.split("\t")[1:]]
+            elif line.startswith(("!Sample_characteristics", "!Sample_source_name", "!Sample_description")):
+                CHARACTERISTICS.append([v.strip('"') for v in line.split("\t")[1:]])
     titles = dict(zip(meta["!Sample_geo_accession"], meta["!Sample_title"]))
+    LAST_CHARACTERISTICS.clear()
+    for i, gsm in enumerate(meta["!Sample_geo_accession"]):
+        LAST_CHARACTERISTICS[gsm] = [row[i] for row in CHARACTERISTICS if i < len(row) and row[i]]
+    CHARACTERISTICS.clear()
     if not rows:
         return titles, None
     header = [h.strip('"') for h in rows[0]]
@@ -119,17 +128,55 @@ def _to_ln(values):
     return values * np.log(2)
 
 
+def parse_clock(token):
+    """Clock hour from '1200', '600', '0', '12', '12:00', '6am', '12 PM', '6:00 pm'; None if unparseable."""
+    t = str(token).strip().lower().replace(".", "")
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(am|pm)", t)
+    if m:
+        h = int(m.group(1)) % 12 + (12 if m.group(3) == "pm" else 0)
+        return h + int(m.group(2) or 0) / 60
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})(?::\d{2})?", t)
+    if m and int(m.group(1)) <= 24:
+        return int(m.group(1)) % 24 + int(m.group(2)) / 60
+    m = re.fullmatch(r"\d{1,4}", t)
+    if m:
+        v = int(t)
+        if len(t) <= 2 and v <= 24:
+            return float(v % 24)
+        if v % 100 < 60 and v // 100 <= 24:
+            return (v // 100) % 24 + (v % 100) / 60
+    return None
+
+
+def _skin_time(title, chars):
+    m = MALE_TITLE.match(title)
+    if not m:
+        return None
+    hour = parse_clock(m.group(2))
+    if hour is None:
+        for c in chars:
+            key, _, value = c.partition(":")
+            if TIME_FIELD.search(key):
+                hour = parse_clock(value)
+                if hour is not None:
+                    break
+    return None if hour is None else (m.group(1), hour)
+
+
 def read_skin(tissue, matrix, platform):
+    """Timed samples are the men's (titles GSS<batch>_<subject>_M_<time>); the women's are untimed."""
     titles, table = read_series_matrix(matrix)
-    keep = {gsm: SKIN_TITLE.match(t) for gsm, t in titles.items()}
-    keep = {gsm: m for gsm, m in keep.items() if m}
+    chars = dict(LAST_CHARACTERISTICS)
+    keep = {gsm: _skin_time(t, chars.get(gsm, [])) for gsm, t in titles.items()}
+    keep = {gsm: v for gsm, v in keep.items() if v}
     if len(keep) < 60:
-        raise ValueError(f"{matrix}: only {len(keep)} timed titles matched {SKIN_TITLE.pattern}; "
-                         f"examples: {list(titles.values())[:5]}")
+        male = [(g, t, chars.get(g, [])) for g, t in titles.items() if "_F_" not in t][:25]
+        raise ValueError(f"{matrix}: only {len(keep)} timed samples parsed. Non-female titles and their "
+                         f"characteristics: {male}. Some female titles: {[t for t in titles.values() if '_F_' in t][:3]}")
     genes = collapse_probes(table[list(keep)], read_platform_symbols(platform))
     x = _to_ln(genes.T)
-    subject = np.array([keep[g].group(1) for g in x.index])
-    hour = np.array([int(keep[g].group(2)) // 100 + (int(keep[g].group(2)) % 100) / 60 for g in x.index], float)
+    subject = np.array([keep[g][0] for g in x.index])
+    hour = np.array([keep[g][1] for g in x.index], float)
     return Timed(tissue, x, subject, hour, f"{Path(matrix).name} + {Path(platform).name}")
 
 
@@ -160,17 +207,23 @@ def read_muscle(counts, matrix):
 
 
 def load_all(data=DATA, skip=()):
+    """Every dataset that loads; one that fails is skipped with its reason in LOAD_WARNINGS."""
+    plat = data / "GPL13667_family.soft.gz"
+    loaders = dict(
+        epidermis=lambda: read_skin("epidermis", data / "GSE112660_series_matrix.txt.gz", plat),
+        dermis=lambda: read_skin("dermis", data / "GSE139300_series_matrix.txt.gz", plat),
+        muscle=lambda: read_muscle(data / "GSE108539_norm_reads_count.txt.gz", data / "GSE108539_series_matrix.txt.gz"))
     sets = {}
-    if "epidermis" not in skip:
-        sets["epidermis"] = read_skin("epidermis", data / "GSE112660_series_matrix.txt.gz", data / "GPL13667_family.soft.gz")
-    if "dermis" not in skip:
-        sets["dermis"] = read_skin("dermis", data / "GSE139300_series_matrix.txt.gz", data / "GPL13667_family.soft.gz")
-    if "muscle" not in skip:
+    for name, load in loaders.items():
+        if name in skip:
+            continue
         try:
-            sets["muscle"] = read_muscle(data / "GSE108539_norm_reads_count.txt.gz", data / "GSE108539_series_matrix.txt.gz")
-        except ValueError as err:  # file layout not verified before download: run the skin arms and say why
-            print(f"WARNING muscle skipped: {err}", file=sys.stderr)
-            LOAD_WARNINGS.append(f"muscle skipped: {err}")
+            sets[name] = load()
+        except ValueError as err:  # layouts were not all visible before download: run the rest and say why
+            print(f"WARNING {name} skipped: {err}", file=sys.stderr, flush=True)
+            LOAD_WARNINGS.append(f"{name} skipped: {err}")
+    if not sets:
+        raise SystemExit("no dataset could be loaded; see warnings above")
     return sets
 
 

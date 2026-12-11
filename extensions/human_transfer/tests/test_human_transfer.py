@@ -59,6 +59,19 @@ class TestParsers(unittest.TestCase):
         self.assertAlmostEqual(t.x.iloc[0, 0], 6 * np.log(2), places=6)  # p1 has the higher mean
         self.assertEqual(sorted(set(t.hour)), [0, 6, 12, 18])
         self.assertEqual(len(set(t.subject)), 16)
+        # dermis-style: time only in the characteristics, female titles mixed in
+        titles2 = [f"GSS1340_{100 + i // 4}_M_D" for i in range(64)]
+        titles2[0] = "GSS1340_271_F_CD"
+        times = ["6am", "12pm", "6pm", "12am"]
+        lines2 = ["!Sample_title\t" + "\t".join(f'"{t}"' for t in titles2),
+                  "!Sample_geo_accession\t" + "\t".join(f'"{g}"' for g in gsm),
+                  "!Sample_characteristics_ch1\t" + "\t".join(f'"time of biopsy: {times[i % 4]}"' for i in range(64))]
+        lines2 += lines[3:]
+        with gzip.open(tmp / "d.txt.gz", "wt") as fh:
+            fh.write("\n".join(lines2) + "\n")
+        d = human_data.read_skin("dermis", tmp / "d.txt.gz", tmp / "p.soft.gz")
+        self.assertEqual(len(d.x), 63)
+        self.assertEqual(sorted(set(d.hour)), [0, 6, 12, 18])
         for f in tmp.iterdir():
             f.unlink()
         tmp.rmdir()
