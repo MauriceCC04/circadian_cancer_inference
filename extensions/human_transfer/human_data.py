@@ -26,11 +26,11 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "slides_reproduction/data/human_timed"
-MUSCLE_TITLE = re.compile(r"^(\d+)_S\d+_(\d{1,2}):(\d{2})$")
+MUSCLE_TITLE = re.compile(r"^(?:(Exon|Intron)_)?(\d+)_S\d+_(\d{1,2})[.:](\d{2})$")  # Exon_15_S1_12.00 or 15_S1_12:00
 LOAD_WARNINGS: list[str] = []
 CHARACTERISTICS: list[list[str]] = []
 LAST_CHARACTERISTICS: dict[str, list[str]] = {}  # per GSM, from the last series matrix read
-MALE_TITLE = re.compile(r"^GSS\d+_(\d+)_M_(.+)$")
+MALE_TITLE = re.compile(r"^GSS\d+_(\d+)[ _]M_(.+)$")  # dermis titles use a space: GSS2207_1007 M_600
 TIME_FIELD = re.compile(r"(time|clock|hour|collection)", re.I)
 
 
@@ -181,19 +181,24 @@ def read_skin(tissue, matrix, platform):
 
 
 def read_muscle(counts, matrix):
-    """Normalised RNA-seq counts; columns are matched to titles directly or through their GSM ids."""
+    """Normalised RNA-seq counts. The GEO table holds Exon_ and Intron_ columns per sample
+    (``Intron_15_S1_12.00``); exon counts are used when present, as mRNA abundance."""
     titles, _ = read_series_matrix(matrix)
     table = pd.read_csv(counts, sep="\t", index_col=0)
     table = table.select_dtypes("number")
-    names = {}
+    parsed = {}
     for col in table.columns:
-        title = titles.get(col, col)
-        m = MUSCLE_TITLE.match(str(title).strip())
+        m = MUSCLE_TITLE.match(str(titles.get(col, col)).strip())
         if m:
-            names[col] = m
+            parsed[col] = m
+    kinds = {m.group(1) for m in parsed.values()}
+    use = "Exon" if "Exon" in kinds else (None if None in kinds else "Intron")
+    names = {c: m for c, m in parsed.items() if m.group(1) == use}
     if len(names) < 40:
-        raise ValueError(f"{counts}: only {len(names)} columns parsed as <subject>_S<k>_<hh:mm>; "
-                         f"columns start {list(table.columns)[:6]}; titles start {list(titles.values())[:4]}")
+        raise ValueError(f"{counts}: only {len(names)} columns parsed; columns start {list(table.columns)[:8]}; "
+                         f"titles start {list(titles.values())[:4]}")
+    if use == "Intron":
+        LOAD_WARNINGS.append("muscle: only intron counts found; using them (pre-mRNA, not mRNA)")
     table = table[list(names)]
     index = table.index.astype(str).str.upper()
     if index.str.startswith("ENSG").mean() > 0.5:
@@ -201,12 +206,54 @@ def read_muscle(counts, matrix):
     table.index = index
     table = table.groupby(level=0).sum()
     x = np.log(table.T + 1.0)
-    subject = np.array([names[c].group(1) for c in x.index])
-    hour = np.array([int(names[c].group(2)) + int(names[c].group(3)) / 60 for c in x.index], float)
-    return Timed("muscle", x, subject, hour, f"{Path(counts).name} + {Path(matrix).name}")
+    subject = np.array([names[c].group(2) for c in x.index])
+    hour = np.array([int(names[c].group(3)) % 24 + int(names[c].group(4)) / 60 for c in x.index], float)
+    return Timed("muscle", x, subject, hour, f"{Path(counts).name} ({use or 'unprefixed'} columns) + {Path(matrix).name}")
+
+
+def match_subjects(a: Timed, b: Timed, n_genes=500):
+    """Which subject of ``a`` is each subject of ``b``? Epidermis and dermis are the same 20 men but
+    GEO numbers them differently (101-120 vs 1001-1020). Person-specific expression (for example
+    deletion polymorphisms such as GSTM1) is shared by two tissues of one person, so correlate
+    subject-mean profiles on the genes that vary most between subjects in both tissues."""
+    genes = sorted(set(a.x.columns) & set(b.x.columns))
+
+    def subject_means(t):
+        m = t.x[genes].groupby(t.subject).mean()
+        return m - m.mean()
+
+    ma, mb = subject_means(a), subject_means(b)
+    between = (ma.var() / a.x[genes].var()).rank() + (mb.var() / b.x[genes].var()).rank()
+    top = between.sort_values(ascending=False).index[:n_genes]
+    za = (ma[top] - ma[top].mean()) / ma[top].std()
+    zb = (mb[top] - mb[top].mean()) / mb[top].std()
+    corr = pd.DataFrame(np.corrcoef(zb.to_numpy(), za.to_numpy())[:len(zb), len(zb):], index=zb.index, columns=za.index)
+    best = corr.idxmax(axis=1)
+    ordered = np.sort(corr.to_numpy(), axis=1)
+    margin = pd.Series(ordered[:, -1] - ordered[:, -2], index=corr.index)
+    return best, corr.max(axis=1), margin
 
 
 def load_all(data=DATA, skip=()):
+    sets = _load_each(data, skip)
+    if "epidermis" in sets and "dermis" in sets:
+        best, r, margin = match_subjects(sets["epidermis"], sets["dermis"])
+        offset_rule = {s: str(int(s) - 900) for s in best.index if s.isdigit()}
+        agree = float(np.mean([best[s] == offset_rule.get(s) for s in best.index]))
+        note = (f"dermis-epidermis subject match: one-to-one={best.is_unique}, agreement with id-900 rule={agree:.2f}, "
+                f"median best r={r.median():.2f}, min margin={margin.min():.2f}; map={best.to_dict()}")
+        print(note, file=sys.stderr, flush=True)
+        LOAD_WARNINGS.append(note)
+        if best.is_unique and margin.min() > 0.1:
+            d = sets["dermis"]
+            d.subject = np.array([best[s] for s in d.subject])
+            d.source += " (subjects renamed to epidermis ids by expression match)"
+        else:
+            LOAD_WARNINGS.append("dermis subjects NOT matched to epidermis: pairs and leave-subject-out across skin are off")
+    return sets
+
+
+def _load_each(data=DATA, skip=()):
     """Every dataset that loads; one that fails is skipped with its reason in LOAD_WARNINGS."""
     plat = data / "GPL13667_family.soft.gz"
     loaders = dict(
@@ -239,10 +286,11 @@ def synthetic(seed=7, n_genes=400, n_rhythmic=60, offsets=None, noise=0.25):
     base = rng.normal(5, 1, n_genes)
     sets = {}
     design = dict(epidermis=(20, [0, 6, 12, 18]), dermis=(20, [0, 6, 12, 18]), muscle=(10, list(range(12, 36, 4))))
+    person = {s: rng.normal(0, 0.3, n_genes) for s in range(20)}  # skin donors: shared by epidermis and dermis
     for tissue, (n_sub, times) in design.items():
         subj, hrs, rows = [], [], []
         for s in range(n_sub):
-            level = base + rng.normal(0, 0.3, n_genes)
+            level = base + (rng.normal(0, 0.3, n_genes) if tissue == "muscle" else person[s] + rng.normal(0, 0.05, n_genes))
             for t in times:
                 h = t % 24
                 y = level + amp * np.cos(2 * np.pi * (h - peak - offsets[tissue]) / 24) + rng.normal(0, noise, n_genes)

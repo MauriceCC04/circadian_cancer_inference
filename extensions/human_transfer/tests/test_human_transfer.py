@@ -12,6 +12,10 @@ import human_data  # noqa: E402
 import human_transfer as ht  # noqa: E402
 
 
+def human_transfer_pd():
+    return ht.pd
+
+
 class TestReference(unittest.TestCase):
     def setUp(self):
         self.sets = human_data.synthetic(seed=3)
@@ -39,7 +43,37 @@ class TestReference(unittest.TestCase):
         self.assertEqual(set(used.fold), set(self.sets["dermis"].subject))
 
 
+class TestSubjectMatch(unittest.TestCase):
+    def test_dermis_subjects_matched_to_epidermis_by_expression(self):
+        sets = human_data.synthetic(seed=11)
+        d = sets["dermis"]
+        d.subject = np.array([str(int(s) + 900) for s in d.subject])  # GEO-style different numbering
+        best, r, margin = human_data.match_subjects(sets["epidermis"], d)
+        self.assertTrue(best.is_unique)
+        self.assertTrue(all(best[s] == str(int(s) - 900) for s in best.index))
+        self.assertGreater(margin.min(), 0.1)
+
+
 class TestParsers(unittest.TestCase):
+    def test_muscle_prefers_exon_columns(self):
+        tmp = Path("muscle_tmp")
+        tmp.mkdir(exist_ok=True)
+        cols = []
+        for kind in ("Intron", "Exon"):
+            cols += [f"{kind}_{s}_S{k}_{h:02d}.00" for s in (15, 16, 17, 18, 19, 20, 21, 22) for k, h in enumerate((12, 16, 20, 0, 4, 8), 1)]
+        rng = np.random.default_rng(0)
+        table = human_transfer_pd().DataFrame(rng.poisson(50, (5, len(cols))), index=list("ABCDE"), columns=cols)
+        table.to_csv(tmp / "c.txt.gz", sep="\t")
+        with gzip.open(tmp / "m.txt.gz", "wt") as fh:
+            fh.write("!Sample_title\t\"15_S1_12:00\"\n!Sample_geo_accession\t\"GSM1\"\n")
+        t = human_data.read_muscle(tmp / "c.txt.gz", tmp / "m.txt.gz")
+        self.assertEqual(len(t.x), 48)
+        self.assertIn("Exon", t.source)
+        self.assertEqual(sorted(set(t.hour)), [0, 4, 8, 12, 16, 20])
+        for f in tmp.iterdir():
+            f.unlink()
+        tmp.rmdir()
+
     def test_series_matrix_and_skin_titles(self):
         tmp = Path(self.id().replace(".", "_"))
         tmp.mkdir(exist_ok=True)
@@ -60,7 +94,7 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(sorted(set(t.hour)), [0, 6, 12, 18])
         self.assertEqual(len(set(t.subject)), 16)
         # dermis-style: time only in the characteristics, female titles mixed in
-        titles2 = [f"GSS1340_{100 + i // 4}_M_D" for i in range(64)]
+        titles2 = [f"GSS2207_{1000 + i // 4} M_D" for i in range(64)]
         titles2[0] = "GSS1340_271_F_CD"
         times = ["6am", "12pm", "6pm", "12am"]
         lines2 = ["!Sample_title\t" + "\t".join(f'"{t}"' for t in titles2),

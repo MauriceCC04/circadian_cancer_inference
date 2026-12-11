@@ -15,6 +15,6 @@ fi
 export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
 python -m unittest discover -s extensions/human_transfer/tests
 python extensions/human_transfer/human_transfer.py --source geo \
-  --out extensions/human_transfer/results/human_timed_v1 || echo "human_transfer.py failed (exit $?)" >&2
+  --out extensions/human_transfer/results/human_timed_v2 || echo "human_transfer.py failed (exit $?)" >&2
 python extensions/human_transfer/human_seed.py --source geo \
-  --out extensions/human_transfer/results/human_seed_v1
+  --out extensions/human_transfer/results/human_seed_v2
