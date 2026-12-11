@@ -1,0 +1,74 @@
+   tissue  samples  subjects samples_per_subject  genes             hours                                                   source
+epidermis       79        20                 3-4  19041 0.0,6.0,12.0,18.0 GSE112660_series_matrix.txt.gz + GPL13667_family.soft.gz
+   dermis       79        20                 3-4  19041 0.0,6.0,12.0,18.0 GSE139300_series_matrix.txt.gz + GPL13667_family.soft.gz
+10711 genes shared and expressed; clock genes among them: ['ARNTL', 'NPAS2', 'CLOCK', 'CRY1', 'CRY2', 'PER1', 'PER2', 'PER3', 'NR1D2', 'DBP', 'TEF', 'HLF', 'NFIL3', 'BHLHE40', 'BHLHE41', 'RORA']
+design          sources    target  panel  estimator  median_n_genes  mae_hours  bias_hours  mae_after_bias_hours  permutation_p
+within        epidermis epidermis  clock projection            15.0       1.98       -0.10                  1.99            0.0
+within        epidermis epidermis  clock   anchored            15.0       1.94       -0.02                  1.95            0.0
+within        epidermis epidermis  top30 projection            30.0       1.93       -0.04                  1.94            0.0
+within        epidermis epidermis  top30   anchored            30.0       2.06        0.11                  2.04            0.0
+within        epidermis epidermis top100 projection           100.0       1.88       -0.21                  1.90            0.0
+within        epidermis epidermis top100   anchored           100.0       1.88       -0.16                  1.91            0.0
+ cross           dermis epidermis  clock projection             9.0       2.65        2.02                  1.85            0.0
+ cross           dermis epidermis  clock   anchored             9.0       2.94        2.25                  2.25            0.0
+ cross           dermis epidermis  top30 projection            30.0       2.61        1.31                  2.33            0.0
+ cross           dermis epidermis  top30   anchored            30.0       2.98        1.51                  2.64            0.0
+ cross           dermis epidermis top100 projection           100.0       2.64        1.28                  2.46            0.0
+ cross           dermis epidermis top100   anchored           100.0       3.47        1.13                  3.31            0.0
+pooled epidermis+dermis epidermis  clock projection             9.0       2.14        0.86                  1.96            0.0
+pooled epidermis+dermis epidermis  clock   anchored             9.0       2.42        0.96                  2.21            0.0
+pooled epidermis+dermis epidermis  top30 projection            30.0       2.09        0.38                  2.01            0.0
+pooled epidermis+dermis epidermis  top30   anchored            30.0       2.19        0.39                  2.13            0.0
+pooled epidermis+dermis epidermis top100 projection           100.0       2.12        0.42                  2.03            0.0
+pooled epidermis+dermis epidermis top100   anchored           100.0       2.13        0.41                  2.05            0.0
+within           dermis    dermis  clock projection             9.0       2.61        0.07                  2.61            0.0
+within           dermis    dermis  clock   anchored             9.0       2.60       -0.08                  2.60            0.0
+within           dermis    dermis  top30 projection            30.0       2.43       -0.02                  2.43            0.0
+within           dermis    dermis  top30   anchored            30.0       2.56       -0.14                  2.57            0.0
+within           dermis    dermis top100 projection           100.0       2.42       -0.10                  2.44            0.0
+within           dermis    dermis top100   anchored           100.0       2.47        0.00                  2.47            0.0
+ cross        epidermis    dermis  clock projection            15.0       3.23       -1.96                  2.79            0.0
+ cross        epidermis    dermis  clock   anchored            15.0       3.39       -2.19                  2.96            0.0
+ cross        epidermis    dermis  top30 projection            30.0       3.25       -1.88                  2.82            0.0
+ cross        epidermis    dermis  top30   anchored            30.0       3.47       -2.14                  2.99            0.0
+ cross        epidermis    dermis top100 projection           100.0       3.07       -2.07                  2.46            0.0
+ cross        epidermis    dermis top100   anchored           100.0       4.50       -1.72                  4.47            0.0
+pooled epidermis+dermis    dermis  clock projection             9.0       2.81       -1.35                  2.60            0.0
+pooled epidermis+dermis    dermis  clock   anchored             9.0       2.99       -1.44                  2.65            0.0
+pooled epidermis+dermis    dermis  top30 projection            30.0       2.69       -0.59                  2.65            0.0
+pooled epidermis+dermis    dermis  top30   anchored            30.0       2.69       -0.88                  2.63            0.0
+pooled epidermis+dermis    dermis top100 projection           100.0       2.68       -0.83                  2.66            0.0
+pooled epidermis+dermis    dermis top100   anchored           100.0       2.73       -0.93                  2.73            0.0
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations    tissue input
+       clock_panel        20       1.87                   5.79            0.0            14.0                          14                6.0 epidermis   raw
+        clock_seed        20       2.13                   5.82            0.0           100.0                           0                0.0 epidermis   raw
+clock_seed_iterate        20       2.62                   5.88            0.0           100.0                           0               10.0 epidermis   raw
+            slides        20       2.11                   5.82            0.0            14.0                          14                0.0 epidermis   raw
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations    tissue   input
+       clock_panel        20       1.82                   5.71            0.0            14.0                          14                6.0 epidermis centred
+        clock_seed        20       1.85                   5.81            0.0           100.0                           0                0.0 epidermis centred
+clock_seed_iterate        20       2.05                   5.87            0.0           100.0                           0                7.0 epidermis centred
+            slides        20       1.78                   5.87            0.0            14.0                          14                0.0 epidermis centred
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations tissue input
+       clock_panel        20       3.13                   5.83            0.0            14.0                          14                6.0 dermis   raw
+        clock_seed        20       3.04                   5.92            0.0           100.0                           0                0.0 dermis   raw
+clock_seed_iterate        20       4.36                   5.95            0.0           100.0                           0               10.0 dermis   raw
+            slides        20       3.25                   5.88            0.0            14.0                          14                0.0 dermis   raw
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations tissue   input
+       clock_panel        20       2.67                   5.84            0.0            14.0                          14                6.0 dermis centred
+        clock_seed        20       2.50                   5.82            0.0           100.0                           0                0.0 dermis centred
+clock_seed_iterate        20       4.45                   5.97            0.0           100.0                           0               10.0 dermis centred
+            slides        20       2.92                   5.80            0.0            14.0                          14                0.0 dermis centred
+   tissue   input                arm  slides_mae_hours  arm_mae_hours  mean_difference_hours  ci_low  ci_high  subjects_better  subjects
+epidermis     raw        clock_panel              2.11           1.85                  -0.26   -0.58     0.04               10        20
+epidermis     raw         clock_seed              2.11           2.11                   0.01   -0.38     0.38                9        20
+epidermis     raw clock_seed_iterate              2.11           2.60                   0.49    0.06     0.92                6        20
+epidermis centred        clock_panel              1.79           1.82                   0.03   -0.22     0.27                8        20
+epidermis centred         clock_seed              1.79           1.84                   0.06   -0.24     0.35                9        20
+epidermis centred clock_seed_iterate              1.79           2.04                   0.26   -0.08     0.61               10        20
+   dermis     raw        clock_panel              3.23           3.09                  -0.14   -0.48     0.19                8        20
+   dermis     raw         clock_seed              3.23           3.02                  -0.22   -0.72     0.35               13        20
+   dermis     raw clock_seed_iterate              3.23           4.31                   1.07    0.29     1.93                8        20
+   dermis centred        clock_panel              2.90           2.66                  -0.25   -0.66     0.17               11        20
+   dermis centred         clock_seed              2.90           2.49                  -0.42   -0.87     0.01               12        20
+   dermis centred clock_seed_iterate              2.90           4.41                   1.51    0.52     2.46                5        20

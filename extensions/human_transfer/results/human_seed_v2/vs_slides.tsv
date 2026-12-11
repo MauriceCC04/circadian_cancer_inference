@@ -1,0 +1,13 @@
+tissue	input	arm	slides_mae_hours	arm_mae_hours	mean_difference_hours	ci_low	ci_high	subjects_better	subjects
+epidermis	raw	clock_panel	2.107	1.848	-0.2586	-0.5803	0.04247	10	20
+epidermis	raw	clock_seed	2.107	2.114	0.006685	-0.3802	0.3761	9	20
+epidermis	raw	clock_seed_iterate	2.107	2.601	0.4946	0.05732	0.9186	6	20
+epidermis	centred	clock_panel	1.788	1.815	0.02754	-0.2169	0.2662	8	20
+epidermis	centred	clock_seed	1.788	1.845	0.05692	-0.2447	0.3509	9	20
+epidermis	centred	clock_seed_iterate	1.788	2.045	0.2568	-0.07864	0.6057	10	20
+dermis	raw	clock_panel	3.233	3.094	-0.1395	-0.4764	0.188	8	20
+dermis	raw	clock_seed	3.233	3.015	-0.218	-0.7204	0.352	13	20
+dermis	raw	clock_seed_iterate	3.233	4.308	1.074	0.292	1.933	8	20
+dermis	centred	clock_panel	2.904	2.658	-0.2469	-0.6627	0.1731	11	20
+dermis	centred	clock_seed	2.904	2.489	-0.4158	-0.8651	0.01083	12	20
+dermis	centred	clock_seed_iterate	2.904	4.411	1.507	0.5173	2.462	5	20

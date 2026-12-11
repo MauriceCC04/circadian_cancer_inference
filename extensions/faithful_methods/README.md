@@ -1,5 +1,7 @@
 # Faithful DCPR and PENN vs the CYCLOPS reproduction (extension)
 
+> **Status superseded (2026-12-11):** see [../EXTENSIONS_REPORT.md](../EXTENSIONS_REPORT.md) for current results and status. This file is kept as the method description.
+
 **Status:** code, tests and a synthetic pilot (`results/synthetic_pilot/`). Not yet run on GSE145197.
 This is an extension. Nothing here changes `slides_reproduction/` or the outputs of
 `extensions/timed_objectives/`; it reuses that benchmark's cells, scenarios, alignment and null.

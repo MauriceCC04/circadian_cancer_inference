@@ -1,5 +1,7 @@
 # Timed-data objective comparison (exploratory extension)
 
+> **Status superseded (2026-12-11):** see [../EXTENSIONS_REPORT.md](../EXTENSIONS_REPORT.md) for current results and status. This file is kept as the method description.
+
 **Status:** full 108-arm run on GSE145197 completed 2026-12-10. Results and their interpretation are in
 [results/droin_v1/RESULTS.md](results/droin_v1/RESULTS.md). It used a single seed and needs replication.
 This is slide 26 future work (validation on timed data), not a reproduction of slides 10–25,

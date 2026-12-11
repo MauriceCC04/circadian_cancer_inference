@@ -1,0 +1,37 @@
+design	sources	target	panel	estimator	samples	subjects	median_n_genes	mae_hours	median_ae_hours	bias_hours	mae_after_bias_hours	error_circular_sd_hours	median_subject_consistency_R	null_median_mae_hours	permutation_p	median_amplitude_vs_reference
+within	epidermis	epidermis	clock	projection	79	20	15	1.979	1.63	-0.1003	1.985	2.532	0.9576	5.993	0.001	1.14
+within	epidermis	epidermis	clock	anchored	79	20	15	1.944	1.467	-0.01893	1.947	2.498	0.9539	5.988	0.001	
+within	epidermis	epidermis	top30	projection	79	20	30	1.935	1.574	-0.03731	1.938	2.495	0.9527	5.974	0.001	1.125
+within	epidermis	epidermis	top30	anchored	79	20	30	2.059	1.7	0.1137	2.043	2.641	0.9547	5.968	0.001	
+within	epidermis	epidermis	top100	projection	79	20	100	1.877	1.343	-0.2117	1.9	2.474	0.9587	5.977	0.001	1.079
+within	epidermis	epidermis	top100	anchored	79	20	100	1.879	1.3	-0.1594	1.906	2.461	0.9521	5.952	0.001	
+cross	dermis	epidermis	clock	projection	79	20	9	2.65	2.594	2.021	1.847	2.419	0.9616	5.97	0.001	1.51
+cross	dermis	epidermis	clock	anchored	79	20	9	2.94	3.367	2.251	2.25	2.678	0.9187	6.013	0.001	
+cross	dermis	epidermis	top30	projection	79	20	30	2.609	2.616	1.311	2.328	2.826	0.8553	6.016	0.001	0.9264
+cross	dermis	epidermis	top30	anchored	79	20	30	2.984	2.833	1.508	2.641	3.263	0.819	5.985	0.001	
+cross	dermis	epidermis	top100	projection	79	20	100	2.641	2.496	1.283	2.46	3.014	0.8874	5.956	0.001	0.853
+cross	dermis	epidermis	top100	anchored	79	20	100	3.474	2.733	1.13	3.309	4.171	0.6352	6.008	0.001	
+pooled	epidermis+dermis	epidermis	clock	projection	79	20	9	2.139	1.984	0.8592	1.959	2.567	0.9516	5.952	0.001	1.402
+pooled	epidermis+dermis	epidermis	clock	anchored	79	20	9	2.423	2.367	0.9625	2.213	2.731	0.9395	5.967	0.001	
+pooled	epidermis+dermis	epidermis	top30	projection	79	20	30	2.091	1.73	0.3814	2.009	2.638	0.9463	5.979	0.001	1.369
+pooled	epidermis+dermis	epidermis	top30	anchored	79	20	30	2.191	1.667	0.3926	2.13	2.751	0.9237	5.975	0.001	
+pooled	epidermis+dermis	epidermis	top100	projection	79	20	100	2.121	1.675	0.4239	2.031	2.652	0.8964	5.961	0.001	1.253
+pooled	epidermis+dermis	epidermis	top100	anchored	79	20	100	2.127	1.767	0.4134	2.05	2.659	0.9137	5.991	0.001	
+within	dermis	dermis	clock	projection	79	20	9	2.609	1.895	0.06987	2.607	3.369	0.9379	5.961	0.001	1.334
+within	dermis	dermis	clock	anchored	79	20	9	2.599	1.8	-0.08283	2.595	3.363	0.9299	5.981	0.001	
+within	dermis	dermis	top30	projection	79	20	30	2.426	1.796	-0.01687	2.427	3.199	0.897	5.932	0.001	1.155
+within	dermis	dermis	top30	anchored	79	20	30	2.561	1.567	-0.1432	2.573	3.401	0.9053	5.998	0.001	
+within	dermis	dermis	top100	projection	79	20	100	2.42	1.61	-0.1025	2.437	3.22	0.8678	5.968	0.001	1.09
+within	dermis	dermis	top100	anchored	79	20	100	2.469	1.367	0.004633	2.468	3.267	0.8497	5.962	0.001	
+cross	epidermis	dermis	clock	projection	79	20	15	3.234	2.697	-1.96	2.79	3.554	0.8698	5.947	0.001	0.7703
+cross	epidermis	dermis	clock	anchored	79	20	15	3.392	2.667	-2.188	2.956	3.786	0.8969	5.986	0.001	
+cross	epidermis	dermis	top30	projection	79	20	30	3.252	2.516	-1.878	2.821	3.659	0.8769	5.978	0.001	0.7727
+cross	epidermis	dermis	top30	anchored	79	20	30	3.467	2.733	-2.141	2.994	3.892	0.8819	5.959	0.001	
+cross	epidermis	dermis	top100	projection	79	20	100	3.069	2.677	-2.073	2.462	3.153	0.9098	5.982	0.001	0.5741
+cross	epidermis	dermis	top100	anchored	79	20	100	4.499	3.867	-1.718	4.467	5.763	0.3641	5.992	0.001	
+pooled	epidermis+dermis	dermis	clock	projection	79	20	9	2.81	1.832	-1.354	2.597	3.386	0.8952	5.979	0.001	1.224
+pooled	epidermis+dermis	dermis	clock	anchored	79	20	9	2.986	2.167	-1.443	2.65	3.49	0.897	5.996	0.001	
+pooled	epidermis+dermis	dermis	top30	projection	79	20	30	2.686	1.85	-0.594	2.648	3.473	0.8469	5.975	0.001	1.108
+pooled	epidermis+dermis	dermis	top30	anchored	79	20	30	2.695	1.5	-0.8763	2.63	3.495	0.8416	5.979	0.001	
+pooled	epidermis+dermis	dermis	top100	projection	79	20	100	2.679	1.588	-0.8256	2.659	3.482	0.8493	5.958	0.001	1.05
+pooled	epidermis+dermis	dermis	top100	anchored	79	20	100	2.725	1.733	-0.9307	2.728	3.567	0.8536	5.972	0.001	

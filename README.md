@@ -10,6 +10,8 @@ Reproduction and validation of F. Buffa, *AI, single-cell data and circadian rhy
 
 ## Extensions (not part of the reproduction)
 
+**Current summary of all extensions: [extensions/EXTENSIONS_REPORT.md](extensions/EXTENSIONS_REPORT.md)** (what improves on the slides, what failed and why, human skin replication, limits, ranked next ideas). Methodology audit: [extensions/audit/](extensions/audit/METHODOLOGY_AUDIT_2026-12-11.md).
+
 - [Timed-data objective comparison](extensions/timed_objectives/README.md): uniformity loss vs cosine-fit (PROTECT/PENN) vs distance-preserving (DCPR) objectives, and seed-free gene selection, on mouse hepatocytes with known collection times. First run on timed mouse liver done; see its [results](extensions/timed_objectives/results/droin_v1/RESULTS.md).
 
 ## Historical documents

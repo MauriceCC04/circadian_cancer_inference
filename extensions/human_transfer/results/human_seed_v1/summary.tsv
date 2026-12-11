@@ -1,0 +1,9 @@
+tissue	input	arm	subjects	mae_hours	null_median_mae_hours	permutation_p	median_n_genes	max_clock_genes_in_readout	median_iterations
+epidermis	raw	clock_panel	20	1.867	5.79	0.001	14	14	6
+epidermis	raw	clock_seed	20	2.131	5.818	0.001	100	0	0
+epidermis	raw	clock_seed_iterate	20	2.621	5.878	0.001	100	0	10
+epidermis	raw	slides	20	2.106	5.818	0.001	14	14	0
+epidermis	centred	clock_panel	20	1.82	5.711	0.001	14	14	6
+epidermis	centred	clock_seed	20	1.853	5.809	0.001	100	0	0
+epidermis	centred	clock_seed_iterate	20	2.052	5.869	0.001	100	0	7
+epidermis	centred	slides	20	1.783	5.869	0.001	14	14	0
