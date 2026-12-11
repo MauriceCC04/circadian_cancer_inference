@@ -8,6 +8,10 @@ Reproduction and validation of F. Buffa, *AI, single-cell data and circadian rhy
 - Census fit and control summaries: [validation_summary/](slides_reproduction/validation_summary/)
 - Work outside the reproduction: [SIDE_ANALYSES.md](slides_reproduction/SIDE_ANALYSES.md)
 
+## Extensions (not part of the reproduction)
+
+- [Timed-data objective comparison](extensions/timed_objectives/README.md): uniformity loss vs cosine-fit (PROTECT/PENN) vs distance-preserving (DCPR) objectives, and seed-free gene selection, on mouse hepatocytes with known collection times. First run on timed mouse liver done; see its [results](extensions/timed_objectives/results/droin_v1/RESULTS.md).
+
 ## Historical documents
 
 The documents below predate the report and are marked superseded.
