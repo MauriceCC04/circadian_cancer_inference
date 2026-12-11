@@ -1,6 +1,8 @@
 # Transferring reference anchoring to human tissue, toward breast (pilot)
 
-**Status (2026-12-11):** code, tests and a synthetic check. Not yet run on the GEO data.
+**Status (2026-12-11):** code, tests and synthetic checks for two analyses that run in one job:
+reference transfer (`human_transfer.py`) and clock-seeded discovery (`human_seed.py`). Not yet run
+on the GEO data.
 This is an extension (slide 26 future work), not part of the slide reproduction.
 
 ## Why this step
@@ -87,11 +89,13 @@ python -m unittest discover -s extensions/human_transfer/tests -v              #
 python extensions/human_transfer/human_transfer.py --source synthetic --out /tmp/ht_syn   # ~20 s
 bash extensions/human_transfer/fetch_data.sh                                   # ~230 MB, login node is fine
 sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=human_tx \
-  --cpus-per-task=4 --mem=8G --time=00:30:00 \
+  --cpus-per-task=4 --mem=8G --time=01:30:00 \
   --output=logs/%x_%j.out --error=logs/%x_%j.err extensions/human_transfer/run_human.slurm
 ```
 
-Outputs go to `results/human_timed_v1/`: `summary.tsv`, `per_sample.tsv`, `pairs.tsv`,
+Outputs of `human_seed.py` go to `results/human_seed_v1/` (`summary.tsv`, `vs_slides.tsv`,
+`enrichment.tsv`, `per_sample.tsv`, `selected_genes.tsv.gz`, `run_config.json`). Outputs of
+`human_transfer.py` go to `results/human_timed_v1/`: `summary.tsv`, `per_sample.tsv`, `pairs.tsv`,
 `genes_used.tsv`, `clock_reference_by_tissue.tsv` and `run_config.json` (arguments, dataset
 summaries, versions, load warnings). `fetch_data.sh` writes checksums to
 `slides_reproduction/data/human_timed/PROVENANCE.txt`.
@@ -100,6 +104,36 @@ Synthetic check (`results/synthetic_smoke/`, tissue offsets 0, +1 and −1.5 h b
 top30 errors 0.6–0.8 h; `cross` biases match the built-in offsets (for example −0.96 h for an
 epidermis reference read on dermis); epidermis–dermis pairs differ by −0.9 to −1.1 h with circular
 SD 1.3 h (top30) and 2.7 h (clock, 4 genes). This checks the code, not biology.
+
+## Clock-seeded discovery on the same human series (`human_seed.py`)
+
+On mouse liver the `clock_seed` arm of `../timed_objectives/donorscreen.py` beat the slides' pipeline
+(1.8 h against 3.1 h, 10 mice, `../timed_objectives/results/droin_clockseed_v1/RESULTS.md`): the clock
+panel gives a rough order, a PENN-style cosine screen keeps 100 non-clock genes, and held-out units
+are read from those alone. Ten mice at four times cannot show that this generalises. The human
+series here are independent and larger (20 men × 4 times; 10 men × 6 times), so the same job tests it.
+
+- `donorscreen.train_fold` is imported unchanged; each biopsy plays the role of a donor pseudobulk.
+  Leave one subject out. All 25 `HELD_OUT_CLOCK` names are removed before the screen.
+- Arms: `clock_panel`, `clock_seed`, `clock_seed_iterate`, and the slides baseline (frozen
+  `cyclops_uniformity` objective on the clock panel; epochs raised to 2,000 because a fold has only
+  60–80 samples).
+- Inputs: `raw` and `centred` (each gene centred within subject). Only `raw` applies to a single
+  biopsy, such as a TCGA sample.
+- Scoring as in `donorscreen`: rotation and reflection learned from training subjects' times; null
+  permutes times within subject and repeats registration; per-subject paired difference against the
+  slides baseline with a bootstrap CI (`vs_slides.tsv`).
+- Independent check: share of learned genes that are rhythmic in another tissue's timed series with
+  different people (muscle for skin, epidermis for muscle), against the share among candidates
+  (`enrichment.tsv`). This plays the role Atger enrichment played in liver.
+
+What would count as replication (fixed before the run): in at least two of the three tissues on
+`raw` input, `clock_seed_iterate` beats `slides` with a bootstrap CI excluding zero, has permutation
+p ≤ 0.01, and its learned genes are enriched for rhythm in the other tissue (share at least twice
+the candidate share).
+
+Synthetic check (`/tmp` only, not committed): errors 0.3–0.6 h for the seeded arms against 0.8–1.8 h
+for the slides baseline, learned genes 2–4× enriched. This checks the code, not biology.
 
 ## Breast step, if the pilot passes
 
