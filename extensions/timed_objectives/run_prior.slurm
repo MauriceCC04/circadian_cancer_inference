@@ -6,4 +6,4 @@ source /software/miniconda3/etc/profile.d/conda.sh
 conda activate "${CONDA_ENV:-faithful}"
 export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
 python extensions/timed_objectives/prior.py --source droin \
-  --out extensions/timed_objectives/results/droin_prior_v1 "$@"
+  --out extensions/timed_objectives/results/droin_prior_v2 "$@"
