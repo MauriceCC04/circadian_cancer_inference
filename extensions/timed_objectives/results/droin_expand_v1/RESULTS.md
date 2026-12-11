@@ -46,7 +46,7 @@ All have permutation p = 0.001.
 - **The anchored estimator recovers bunched times** almost correctly with 100 genes (R 0.65
   against 0.72; separation 6.6 h against 6 h).
 - **The projection estimator fails on bunched times at every panel size**, for pseudobulk, pools
-  and single cells alike (separation 11.5 to 12 h). It centres each gene on the sample mean, which
+  and single cells alike (separation 10.5 to 12 h). It centres each gene on the sample mean, which
   is wrong when the samples do not cover the cycle. More genes do not fix this. The anchored
   estimator is implemented only for mouse pseudobulk.
 - The bunched scenario has 5 mice, so its permutation p cannot go below 0.109.
