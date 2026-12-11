@@ -85,7 +85,7 @@ breast-specific reference from Talamanca et al. Table S3, not a cancer contrast.
 ```bash
 python -m unittest discover -s extensions/human_transfer/tests -v              # ~10 s
 python extensions/human_transfer/human_transfer.py --source synthetic --out /tmp/ht_syn   # ~20 s
-bash extensions/human_transfer/fetch_data.sh                                   # ~250 MB, login node is fine
+bash extensions/human_transfer/fetch_data.sh                                   # ~230 MB, login node is fine
 sbatch --account="$(whoami)" --partition=stud --qos=stud --job-name=human_tx \
   --cpus-per-task=4 --mem=8G --time=00:30:00 \
   --output=logs/%x_%j.out --error=logs/%x_%j.err extensions/human_transfer/run_human.slurm
