@@ -14,3 +14,7 @@ KNN input, 3 restarts, 200 against 1,000 epochs. Not evidence about real data.
 True R is 0.72. The evaluation objective moved by about 1% between epochs 200 and 1,000, yet the
 plain and cosine arms changed materially. A flat loss is therefore not a sufficient convergence
 check here. 1,500 cells at batch 256 give 6 steps per epoch, so 200 epochs are 1,200 steps.
+
+**Follow-up:** the full GSE145197 grid was re-run at 1,000 epochs
+(`../droin_epochs1000_v1/RESULTS.md`). No real-data finding changed, so this synthetic warning
+did not transfer to the larger real fits (1,600–4,000 steps at 200 epochs).

@@ -132,11 +132,13 @@ python extensions/timed_objectives/anchored.py --source droin                   
 
 The first runs used the frozen slides-reconstruction budget (200 epochs, 3 restarts, batch 256,
 learning rate 0.003). The Census fits had 10,000 rows, so 8,000 gradient steps per restart. The
-timed fits have 2,000–4,900 rows, so 1,600–4,000 steps. On synthetic cells, the `cyclops_plain`
-and `cosine_l1` arms were not converged at 200 epochs in `half_cycle`
-(`results/synthetic_epochs_check/`). The grid is therefore being re-run at 1,000 epochs
-(`results/droin_epochs1000_v1/`). Until then, treat the `droin_v1` results for those two losses
-as provisional. Summaries now record `full_objective_trace` and the selected epoch.
+timed fits have 2,000–4,900 rows, so 1,600–4,000 steps. On synthetic cells (1,500 cells, 1,200
+steps) the `cyclops_plain` and `cosine_l1` arms were not converged at 200 epochs in `half_cycle`
+(`results/synthetic_epochs_check/`). The full grid was therefore re-run at 1,000 epochs
+(`results/droin_epochs1000_v1/RESULTS.md`). No finding changed: the two runs correlate at 0.97
+(held-out error) and 0.98 (R), and the cosine L1 collapse, seed-free genes at chance and the
+uniformity loss hiding clustering all persist. Summaries record `full_objective_trace` and the
+selected epoch.
 
 ## Run
 
