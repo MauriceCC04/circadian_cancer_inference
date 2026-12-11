@@ -72,15 +72,25 @@ def cosinor(x, theta):
     return beta[0], amp, acro, p
 
 
-def rough_phase_mde(z, seed):
+def rough_phase_mde(z, seed, tries=5):
+    """PyMDE can fail with a NaN line search on small cohorts. DEV: retry with the next
+    seeds; if every try fails, use the first two PCs. The route taken is returned."""
     import pymde
     import torch
-    pymde.seed(seed)
-    torch.manual_seed(seed)
-    emb = pymde.preserve_neighbors(torch.tensor(z, dtype=torch.float32), embedding_dim=2,
-                                   verbose=False).embed(verbose=False).numpy()
-    emb = emb - emb.mean(0)
-    return np.arctan2(emb[:, 0], emb[:, 1])
+    for k in range(tries):
+        pymde.seed(seed + k)
+        torch.manual_seed(seed + k)
+        try:
+            emb = pymde.preserve_neighbors(torch.tensor(z, dtype=torch.float64), embedding_dim=2,
+                                           verbose=False).embed(verbose=False).numpy()
+        except Exception:
+            continue
+        if np.isfinite(emb).all():
+            emb = emb - emb.mean(0)
+            return np.arctan2(emb[:, 0], emb[:, 1]), f"mde(seed+{k})"
+    _, _, vt = np.linalg.svd(z - z.mean(0), full_matrices=False)
+    p = z @ vt[:2].T
+    return np.arctan2(p[:, 0], p[:, 1]), "pca_fallback"
 
 
 def screen(z, theta, cfg):
@@ -124,7 +134,7 @@ class PENN:
         self.mean, self.sd = x.mean(0), x.std(0)
         self.sd[self.sd == 0] = 1
         z = (x - self.mean) / self.sd
-        theta0 = rough_phase_mde(z, cfg.seed)
+        theta0, self.rough_route = rough_phase_mde(z, cfg.seed)
         self.cols, self.screen_note = screen(z, theta0, cfg)
         xs = torch.tensor(z[:, self.cols], dtype=torch.float32)
         sizes = (xs.shape[1],) + tuple(cfg.hidden) + (2,)
@@ -183,6 +193,6 @@ class PENN:
             return self._phase_t(torch.tensor(z, dtype=torch.float32)).numpy() % (2 * np.pi)
 
     def diagnostics(self, genes):
-        return dict(penn_n_genes=len(self.cols), penn_screen=self.screen_note, penn_optimizer=self.optimizer_used,
+        return dict(penn_rough_phase=self.rough_route, penn_n_genes=len(self.cols), penn_screen=self.screen_note, penn_optimizer=self.optimizer_used,
                     penn_final_loss=self.trace[-1][1], penn_loss_trace=";".join(f"{e}:{v:.4g}" for e, v in self.trace),
                     penn_genes=",".join(np.asarray(genes)[self.cols][:300]), penn_config=str(asdict(self.cfg)))
