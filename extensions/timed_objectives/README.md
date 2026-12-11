@@ -155,3 +155,36 @@ arm is 11 fits (10 folds plus a full fit), CPU only. A 3,000-cell synthetic arm 
 5,000 Droin cells and about a day of CPU time for the full grid. Use `run_array.slurm` on the HPC
 and `combine.py` to merge the task outputs. Seeds, versions, the git commit and the arguments are
 written to `run_config*.json`. Outputs are `summary.tsv` (one row per arm) and `per_mouse.tsv`.
+
+## Donor-level clock-free discovery (`donorscreen.py`)
+
+**Status:** code, tests and a synthetic check (2026-12-11). Not yet run on GSE145197.
+
+Goal: improve on the slides' method (clock panel, KNN minibulks, CYCLOPS with uniformity loss)
+using DCPR's idea (no predefined clock list; clock genes held out for validation) and PENN's
+(data-driven cosine screen, each gene fitted directly as a cosine of phase), with **no timed
+reference**. Earlier reference-free screens (`droin_v1` `screened`, `faithful_methods`) were at
+chance. They ranked genes by cell-to-cell variation, where zonation dominates. A donor's cells
+share roughly one clock time, so the screen and the rough order here use **between-mouse**
+variation (one-way ANOVA F on mouse identity, then PCA of training pseudobulks), followed by
+PENN's cosine screen. The held-out mouse is then read from its pseudobulk, pools or single cells.
+
+- **Scoring** is the slides-baseline protocol (`benchmark.register`: rotation and reflection from
+  training mice), so `donorscreen_vs_slides.tsv` gives paired per-mouse differences against the
+  saved `droin_v1` + `droin_clock_seeds_v1` runs (KNN, random-pool and single-cell
+  `cyclops_uniformity`, 4 seeds).
+- **Independent checks:** held-out clock-gene peaks (absolute and relative to each other) against
+  Atger, and enrichment of selected genes for Atger-rhythmic genes (rhythm vs batch). The Atger
+  tables are never used to fit.
+- **Ablations:** `cellvar` and `cellorder` (old screen level), `all_genes` (no screen), `random`,
+  `clock_panel` (slides' panel through the same pipeline), `donor_once`, `donor_n300`.
+- **Limit:** with four collection times the spacing is not identifiable without a reference; the
+  PCA/whitening gauge assumes balanced coverage, so `half_cycle` documents a failure, not a test.
+- **Synthetic check** (60 rhythmic genes, strong within-mouse axis, 1,000 genes with
+  non-circadian mouse effects): `donor` 0.35 h pseudobulk / 0.23 h single cells; `all_genes` 2.7 h;
+  `random` 4.0 h; selected genes 45% rhythmic against 2% of candidates.
+
+```bash
+python -m pytest -q extensions/timed_objectives/tests/test_donorscreen.py   # ~5 s
+sbatch ... extensions/timed_objectives/run_donorscreen.slurm               # a few minutes on CPU
+```
