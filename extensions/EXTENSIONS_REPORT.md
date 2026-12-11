@@ -200,6 +200,9 @@ commit `1e5fe8c`. Epidermis GSE112660 and dermis GSE139300: 20 men, 79 biopsies 
 
 ## 7. Next ideas, ranked by how much they could change the conclusions
 
+A literature scan of newer methods, mapped to the failure mechanisms in section 3, is in
+[NEW_METHODS_PROPOSAL.md](NEW_METHODS_PROPOSAL.md) (proposal, nothing run). Its pilots 2 and 4 refine ideas 1, 3 and 4 below.
+
 Each idea has a stop criterion fixed now.
 
 ### 1. A dataset where methods can separate: human muscle, 10 donors × 6 times (top priority)
