@@ -1,0 +1,43 @@
+{
+ "cmd": "run",
+ "units_dir": "extensions/faithful_methods/results/synthetic_pilot",
+ "scenarios": [
+  "balanced",
+  "half_cycle",
+  "dominant"
+ ],
+ "methods": [
+  "pca_angle",
+  "cyclops_repro",
+  "cyclops_on_penn_genes",
+  "penn2024",
+  "penn2024_centered"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "cyclops_epochs": 200,
+ "penn_epochs": 300,
+ "penn_pretrain_epochs": 20,
+ "permutations": 199,
+ "tag": "pilot",
+ "out": "extensions/faithful_methods/results/synthetic_pilot",
+ "git": "1adb1a5923256435d3e7f97378ae95d7a530382f",
+ "python": "3.13.18",
+ "argv": [
+  "extensions/faithful_methods/compare.py",
+  "run",
+  "--units-dir",
+  "extensions/faithful_methods/results/synthetic_pilot",
+  "--seeds",
+  "0",
+  "1",
+  "--permutations",
+  "199",
+  "--tag",
+  "pilot",
+  "--out",
+  "extensions/faithful_methods/results/synthetic_pilot"
+ ]
+}

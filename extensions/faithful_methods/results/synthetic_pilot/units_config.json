@@ -1,0 +1,45 @@
+{
+ "source": "synthetic(seed=7, desync_hours=2.0)",
+ "k": 50,
+ "scenarios": [
+  "balanced",
+  "half_cycle",
+  "dominant"
+ ],
+ "held_out_clock": [
+  "ARNTL",
+  "ARNTL2",
+  "BHLHE40",
+  "BHLHE41",
+  "CIART",
+  "CLOCK",
+  "CRY1",
+  "CRY2",
+  "CSNK1D",
+  "CSNK1E",
+  "DBP",
+  "HLF",
+  "NFIL3",
+  "NPAS2",
+  "NR1D1",
+  "NR1D2",
+  "PER1",
+  "PER2",
+  "PER3",
+  "RORA",
+  "RORB",
+  "RORC",
+  "TEF",
+  "TIMELESS",
+  "TIPIN"
+ ],
+ "git": "1adb1a5923256435d3e7f97378ae95d7a530382f",
+ "argv": [
+  "extensions/faithful_methods/compare.py",
+  "prepare",
+  "--source",
+  "synthetic",
+  "--out",
+  "extensions/faithful_methods/results/synthetic_pilot"
+ ]
+}
