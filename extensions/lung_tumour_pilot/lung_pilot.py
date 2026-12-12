@@ -29,9 +29,10 @@ import bulk_model as bm  # noqa: E402
 H = bm.H
 GRID = bm.GRID
 KAPPAS = np.round(np.arange(0.0, 3.01, 0.05), 2)
-SHIFTS = np.arange(-6.0, 6.01, 0.25)
+SHIFTS = np.arange(-12.0, 12.0, 0.25)  # full circle (v1 used -6..6 and hit the edge under jetlag)
 CCD_GENES = ["Arntl", "Npas2", "Clock", "Cry1", "Cry2", "Nr1d1", "Nr1d2", "Per1", "Per2", "Per3", "Dbp", "Tef"]
 MARKERS = {"epithelium": ["Sftpc", "Epcam"], "immune": ["Ptprc"], "endothelium": ["Pecam1"], "fibroblast": ["Col1a1"]}
+ALIASES = {"Bmal1": "Arntl", "Bmal2": "Arntl2"}
 NU = 4.0  # prior degrees of freedom for variance shrinkage
 
 
@@ -51,8 +52,13 @@ def read_series_samples(path):
     meta = pd.DataFrame({"gsm": acc})
     for row in rows["!Sample_characteristics_ch1"]:
         key = row[0].split(":")[0]
-        meta[key] = [r.split(":", 1)[1].strip() if ":" in r else r for r in row]
-    meta["description"] = rows["!Sample_description"][0]
+        meta[key] = [r.rsplit(":", 1)[1].strip() if ":" in r else r for r in row]  # keys can contain ':'
+    descs = rows["!Sample_description"]
+    label = [r for r in descs if all(("LIGHT" in v or "DARK" in v) for v in r)]
+    meta["description"] = (label or descs)[0]
+    rep = [r for r in descs if all(v.lower().startswith("replicate") for v in r)]
+    if rep:
+        meta["replicate"] = rep[0]
     return meta
 
 
@@ -83,6 +89,9 @@ def load_pariollaud(xlsx, matrix):
     tpm = tpm.apply(pd.to_numeric, errors="coerce").fillna(0.0)
     tpm = tpm.groupby(level=0).sum()
     meta["group"] = meta.tissue + "_" + meta.light
+    counts = meta.groupby(["group", "zt"]).size()
+    if len(counts) != 8 or set(counts) != {2, 6}:
+        raise ValueError(f"unexpected design:\n{counts}")
     return tpm, meta.set_index("gsm")
 
 
@@ -96,7 +105,8 @@ def load_zhang_rnaseq(quant, mapping):
     info = dict(ids=int(len(q)), mapped=int(sym.notna().sum()))
     q = q[sym.notna().to_numpy()]
     q.index = sym.dropna().to_numpy()
-    q = q.groupby(level=0).sum()
+    # current Ensembl renamed Arntl/Arntl2 to Bmal1/Bmal2; GSE194097 and the arrays use the old names
+    q = q.rename(index=ALIASES).groupby(level=0).sum()
     hours = np.array([float(c.split("CT")[1]) for c in q.columns]) % 24
     return q, hours, info
 

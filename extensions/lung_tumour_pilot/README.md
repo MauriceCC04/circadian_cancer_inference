@@ -1,7 +1,11 @@
 # Lung tumour pilot: reference-anchored clock readout in Kras lung tumours vs remaining lung
 
-Status: **design and stop rule fixed on 2026-12-12, after reading the GEO sample metadata and before
-any expression value was loaded.** Do not edit the rule after the first run.
+Status: **run on 2026-12-12; both gates pass. Under LD, tumours and remaining lung match in clock
+amplitude and phase. Jetlag shifts both by about 8 h, the size of the light advance.** See
+[`results/RESULTS.md`](results/RESULTS.md). The design and stop rule below were fixed after reading
+the GEO sample metadata and before any expression value was loaded. They have not been edited. Three
+bugs were fixed after the first run (metadata parsing, a ±6 h shift grid, the Arntl/Bmal1 name); they
+are listed in RESULTS.md, and the superseded outputs are kept.
 
 ## Question
 
