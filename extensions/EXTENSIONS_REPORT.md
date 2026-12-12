@@ -203,6 +203,10 @@ commit `1e5fe8c`. Epidermis GSE112660 and dermis GSE139300: 20 men, 79 biopsies 
 A literature scan of newer methods, mapped to the failure mechanisms in section 3, is in
 [NEW_METHODS_PROPOSAL.md](NEW_METHODS_PROPOSAL.md) (proposal, nothing run). Its pilots 2 and 4 refine ideas 1, 3 and 4 below.
 
+**Update 2026-12-12, idea 1 ran** ([muscle_pilot/README.md](muscle_pilot/README.md), S): on GSE108539 at 6 times every
+method scores 1.8–2.3 h and none separates (slides 2.1–2.3 h, cosine panel 1.9 h, CHIRAL 1.8–2.7 h over seeds).
+The pre-set rule stops the CHIRAL line. At 3 times the slides model falls about 1 h behind the cosine panel.
+
 Each idea has a stop criterion fixed now.
 
 ### 1. A dataset where methods can separate: human muscle, 10 donors × 6 times (top priority)

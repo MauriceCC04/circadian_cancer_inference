@@ -1,0 +1,60 @@
+{
+ "command": [
+  "extensions/muscle_pilot/muscle_pilot.py",
+  "--source",
+  "geo",
+  "--out",
+  "extensions/muscle_pilot/results/muscle_v1"
+ ],
+ "args": {
+  "source": "geo",
+  "data": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/human_timed",
+  "chiral_r": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/human_timed/CHIRAL.R",
+  "rscript": "Rscript",
+  "designs": "['all', 'thin_a', 'thin_b']",
+  "inputs": "['raw', 'centred']",
+  "slides_seeds": "[20261203, 1, 2]",
+  "chiral_seeds": "[1, 2, 3]",
+  "slides_epochs": "2000",
+  "min_expression_quantile": "0.25",
+  "permutations": "999",
+  "seed": "20261203",
+  "out": "extensions/muscle_pilot/results/muscle_v1"
+ },
+ "git_commit": null,
+ "git_dirty_extensions": null,
+ "code_sha256": {
+  "extensions/muscle_pilot/muscle_pilot.py": "3e05fc6f050f885f89deb6656200ac7ac8779726cbc22acce19c076b1a361e67",
+  "extensions/muscle_pilot/chiral_phases.R": "a9e7761c06e7c3db7eb9572eebdbc2fcfa17651a1ec0bad833f209fe81fb0b78",
+  "extensions/human_transfer/human_data.py": "2294e2a2bb1dbf07bacadf7f199bfd8a086e1ac55d3b48cf1de91cd8041fc479",
+  "extensions/human_transfer/human_seed.py": "f607d9782f4d84e71568555110e02c3d2bf124ef5178159273f9048249ba7b2e",
+  "extensions/timed_objectives/donorscreen.py": "380784d656a9bec2683dc9f68255146558956d0b09c8d2af4005cf0bcf81269b",
+  "extensions/timed_objectives/objectives.py": "1c6b410f47e17761d19fa7d889fe02b158f33d29de078ea5abdcf9f4c31786bf",
+  "extensions/timed_objectives/clockfree.py": "9b4a0dbf9715c4a66de26181598189204673b1d5331b8a2504c3567bb3d5183b"
+ },
+ "data_sha256": {
+  "GSE108539_norm_reads_count.txt.gz": "2307e99b0a49ff029476e46db524315a82fa1df944c1cc7a99cef3dfb9f56f42",
+  "GSE108539_series_matrix.txt.gz": "7fe7729227c9934a0ffafd7582e32dffd75d4e5c59f8eb45d05b5bd37847a319",
+  "hgnc_complete_set.txt": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed"
+ },
+ "chiral_r_sha256": "082c67ecd9a3ef8c4defe951c00c2e6dbb46d459aae90fba3a6dc699d0bce8e9",
+ "chiral_commit": "1f78a9a60b6d18facfedf5923d43bae9fa79f0b0",
+ "dataset": {
+  "tissue": "muscle",
+  "samples": 57,
+  "subjects": 10,
+  "samples_per_subject": "3-6",
+  "genes": 14908,
+  "hours": "0.0,4.0,8.0,12.0,16.0,20.0",
+  "source": "GSE108539_norm_reads_count.txt.gz (Exon columns) + GSE108539_series_matrix.txt.gz"
+ },
+ "load_warnings": [
+  "muscle: 14908 of 16093 Ensembl ids mapped to HGNC symbols",
+  "muscle: values are already log2 (negatives present); converted to ln, not re-logged"
+ ],
+ "decision": "A: CHIRAL does not beat the slides baseline by 0.5 h -> stop the CHIRAL line (UNSTABLE: CHIRAL seeds span 0.93 h); B: with matched genes CHIRAL does not beat the cosine panel, so the gene set, not the algorithm, drives it",
+ "note": "",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2"
+}
