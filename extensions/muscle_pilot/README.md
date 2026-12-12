@@ -1,10 +1,9 @@
 # Muscle pilot: the slides baseline against CHIRAL where spacing is identifiable
 
-**Status (2026-12-12):** code and tests committed. Synthetic run passes. Not yet run on the GEO
-muscle file. A preview on CHIRAL's packaged copy of the same biopsies is below (label L: a stand-in
-matrix, not the GEO file, run in a cloud container). This is pilot 2 of [NEW_METHODS_PROPOSAL.md](../NEW_METHODS_PROPOSAL.md) and idea 1 of
-[EXTENSIONS_REPORT.md](../EXTENSIONS_REPORT.md) section 7, with the baseline and the candidate on the
-same folds.
+**Status (2026-12-12):** code and tests committed. First cluster job (821594) failed: the GEO values
+are already log2 and were re-logged, and HGNC's BMAL1 had replaced ARNTL. Both fixed in `8362e0e`.
+The corrected pilot was then run in a cloud container on CHIRAL's packaged copy of the same table
+(identical 57 biopsies and 14,908 mapped genes); results below. The cluster rerun is the run of record.
 
 ## Why this dataset
 
@@ -62,25 +61,30 @@ Caveats to carry into any write-up: CHIRAL was developed with this dataset as it
 transductive, so it is compared on relative order with registration learned on training men; the
 `chiral_crg` genes and the slides panel overlap but are not identical, which is why B uses `chiral_panel`.
 
-## Preview (L, not the GEO file)
+## Result of the corrected run (container, GEO-identical table; cluster rerun pending)
 
-Input: `Pkg/CHIRAL/Example/Muscle_exon.txt` from naef-lab/CHIRAL `1f78a9a` (Perrin 2018 exon data,
-already log-normalised by the CHIRAL authors), Ensembl ids mapped with HGNC, 57 biopsies, 10 men.
-Raw input, 6 times, 99 permutations, mean absolute error in hours (every arm p = 0.01):
+Raw input, mean absolute error in hours, every arm p ≤ 0.001 (999 permutations):
 
 | Gene set ↓ / method → | slides model | cosine panel | CHIRAL |
 |---|---|---|---|
-| slides clock panel | 2.98 (seeds 2.97–3.28) | 2.10 | 2.23 |
-| CHIRAL's 12 genes | 4.21 | 1.97 | **1.60** (3 seeds identical) |
+| slides clock panel, 6 times | 2.32 (seeds 2.11–2.32) | 1.94 | 2.14 |
+| CHIRAL's 12 genes, 6 times | 2.14 | 2.26 | 2.70 (seeds 1.77–2.70) |
+| slides clock panel, 3 times (thin_a / thin_b) | 2.56–3.53 / 3.42–3.88 | 1.55 / 2.31 | 1.73 / 2.28 |
 
-- Rule A: CHIRAL vs slides −1.39 h [−1.95, −0.83], 10/10 men better → would **continue**.
-- Rule B: CHIRAL vs cosine with the slides panel +0.10 h [−0.02, +0.24] → **fails**. On CHIRAL's
-  own genes CHIRAL beats the cosine model by −0.38 h [−0.58, −0.21], under the 0.5 h margin.
-- The slides model is the worst on both gene sets, so on this design its deficit comes from the
-  objective (CYCLOPS + uniformity loss), not from the genes or from having only 4 times.
-- At 3 times the cosine panel held up (1.5–2.5 h), the slides model stayed at 3.1–4.1 h.
+clock_seed: 1.84 h at 6 times.
 
-The GEO file is normalised differently (counts, `log(x + 1)` here), so the official run can differ.
+- **Rule A fails, and is unstable.** CHIRAL vs slides +0.44 h [−0.39, +1.34]. One CHIRAL seed lands
+  at 2.70 h, the other two at 1.77–1.78 h (range 0.93 h). **Stop the CHIRAL line.**
+- **Rule B fails.** With the slides panel, CHIRAL vs cosine +0.19 h [+0.03, +0.39].
+- **No method separates at 6 times.** Everything is 1.8–2.3 h; the slides model vs cosine is
+  +0.32 h [−0.42, +1.05]. The "gene set, not architecture" conclusion extends to human muscle.
+- **Few times hurt the slides model, not the cosine panel.** At 3 equally spaced times the slides
+  model is +1.00 h [+0.19, +1.88] (thin_a) and +0.97 h [−0.28, +2.25] (thin_b) worse than the
+  cosine panel, against +0.32 h at 6 times. This is in the direction mechanism 1 predicts.
+- An earlier preview in this file (CHIRAL 1.60 h vs slides 2.98 h) was wrong: it re-logged
+  log2 values and lacked ARNTL. It is withdrawn.
+
+Outputs of the container run: project files `muscle_pilot_container_run/`.
 
 ## Commands
 
