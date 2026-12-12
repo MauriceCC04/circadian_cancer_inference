@@ -1,0 +1,9 @@
+scenario	arm	reference	metric	slides	arm_value	mean_difference_hours	ci_low	ci_high	mice_better	mice
+balanced	nb_ref	slides	mouse_registered	3.371	0.8924	-2.478	-3.268	-1.821	10	10
+balanced	nb_ref	slides	cell_mean	4.603	2.456	-2.147	-2.411	-1.891	10	10
+balanced	nb_ref_zon	slides	mouse_registered	3.371	0.9017	-2.469	-3.273	-1.829	10	10
+balanced	nb_ref_zon	slides	cell_mean	4.603	2.473	-2.129	-2.382	-1.879	10	10
+half_cycle	nb_ref	slides	mouse_registered	3.311	2.818	-0.4925	-1.166	0.1806	3	5
+half_cycle	nb_ref	slides	cell_mean	4.936	3.836	-1.101	-1.561	-0.7055	5	5
+half_cycle	nb_ref_zon	slides	mouse_registered	3.311	2.861	-0.45	-0.9925	0.07835	3	5
+half_cycle	nb_ref_zon	slides	cell_mean	4.936	3.832	-1.105	-1.443	-0.7663	5	5

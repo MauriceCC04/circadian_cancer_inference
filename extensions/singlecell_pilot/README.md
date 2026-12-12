@@ -1,8 +1,9 @@
 # Single-cell pilot: reference-anchored count model vs the frozen slides pipeline (GSE145197 liver)
 
-Proposal pilot 1 in [`../NEW_METHODS_PROPOSAL.md`](../NEW_METHODS_PROPOSAL.md). Status: **built and
-tested on synthetic cells; no real-data result yet.** The stop rule below was fixed before the first
-real run and must not be edited after it.
+Proposal pilot 1 in [`../NEW_METHODS_PROPOSAL.md`](../NEW_METHODS_PROPOSAL.md). Status: **first real run
+done (2026-12-12): PARTIAL, 5 of 6 checks pass; 0.78 h per mouse with no labels, spacing fails when the
+training mice are bunched.** See [`results/RESULTS.md`](results/RESULTS.md). The stop rule below was
+fixed before that run and has not been edited.
 
 ## Question
 

@@ -1,0 +1,7 @@
+check	passes	value
+per-mouse error (absolute) <= 1.6 h	True	0.7831
+per-cell error better than slides, CI excludes 0	True	-2.129
+90% coverage within 85-95%	True	0.899
+|rho| with depth < 0.1	True	-0.01077
+|rho| with zonation < 0.1	True	-0.09784
+half-cycle gap 6 +/- 1.5 h	False	10.9

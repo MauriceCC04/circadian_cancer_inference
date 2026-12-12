@@ -1,0 +1,132 @@
+{
+ "command": [
+  "extensions/singlecell_pilot/sc_pilot.py",
+  "--source",
+  "droin",
+  "--arms",
+  "slides",
+  "nb_ref",
+  "nb_ref_zon",
+  "--out",
+  "extensions/singlecell_pilot/results/droin_sc_v1"
+ ],
+ "args": {
+  "source": "droin",
+  "archive": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "reference": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/timed_objectives/atger_rhythmic_reference.tsv",
+  "zhang": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/singlecell_pilot/ccg_zhang_context.csv",
+  "cap": "100000",
+  "arms": "['slides', 'nb_ref', 'nb_ref_zon']",
+  "scenarios": "['balanced', 'half_cycle']",
+  "n_ref": "100",
+  "k": "50",
+  "slides_epochs": "200",
+  "n_sim": "1000",
+  "scritmo_epochs": "300",
+  "scritmo_max_train": "8000",
+  "fit_amplitude": "False",
+  "seed": "20261203",
+  "out": "extensions/singlecell_pilot/results/droin_sc_v1"
+ },
+ "git_commit": null,
+ "code_sha256": {
+  "extensions/singlecell_pilot/sc_pilot.py": "b26bdb0271adb4cf9cb6501d2ae622c798fb475affbc8fce9ff0cd7f745c393b",
+  "extensions/timed_objectives/cells.py": "770bad371d971e7ecbae44a5323c3f6ebad8d2b10070a2802057ddf287128c20",
+  "extensions/timed_objectives/features.py": "3c03be52e1dcd6a8dcdde0cf0505fc3338b6fffcd43b8cb123b171453035e790",
+  "extensions/timed_objectives/objectives.py": "1c6b410f47e17761d19fa7d889fe02b158f33d29de078ea5abdcf9f4c31786bf"
+ },
+ "data_sha256": {
+  "GSE145197_RAW.tar": "5b35e9a21371943939acfde585dcde4e0c8e58793779a14b6eb30176ddf9b750",
+  "atger_rhythmic_reference.tsv": "17e732b8fec5a82f7411309b5d29ce91226f724ce3f07a54e1971bf6de05a386",
+  "ccg_zhang_context.csv": "395f3e37cf4034d319266018633f80307e66b83f79cc38bcea3562380f164182"
+ },
+ "source": "GSE145197 (/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar)",
+ "cells": 9998,
+ "cells_per_mouse": [
+  {
+   "mouse": "GSM4308343",
+   "title": "ZT00A",
+   "zt": 0,
+   "cells": 1020
+  },
+  {
+   "mouse": "GSM4308344",
+   "title": "ZT00B",
+   "zt": 0,
+   "cells": 1395
+  },
+  {
+   "mouse": "GSM4308345",
+   "title": "ZT00C",
+   "zt": 0,
+   "cells": 1067
+  },
+  {
+   "mouse": "GSM4308346",
+   "title": "ZT06A",
+   "zt": 6,
+   "cells": 1388
+  },
+  {
+   "mouse": "GSM4308347",
+   "title": "ZT06B",
+   "zt": 6,
+   "cells": 738
+  },
+  {
+   "mouse": "GSM4308348",
+   "title": "ZT12A",
+   "zt": 12,
+   "cells": 418
+  },
+  {
+   "mouse": "GSM4308349",
+   "title": "ZT12B",
+   "zt": 12,
+   "cells": 1703
+  },
+  {
+   "mouse": "GSM4308350",
+   "title": "ZT12C",
+   "zt": 12,
+   "cells": 658
+  },
+  {
+   "mouse": "GSM4308351",
+   "title": "ZT18A",
+   "zt": 18,
+   "cells": 748
+  },
+  {
+   "mouse": "GSM4308352",
+   "title": "ZT18B",
+   "zt": 18,
+   "cells": 863
+  }
+ ],
+ "zonation_markers": {
+  "central": [
+   "GLUL",
+   "CYP2E1",
+   "OAT",
+   "LECT2",
+   "RHBG",
+   "CYP1A2",
+   "AXIN2"
+  ],
+  "portal": [
+   "CYP2F2",
+   "HAL",
+   "ASS1",
+   "HSD17B13",
+   "PCK1",
+   "ALDOB",
+   "CPS1"
+  ]
+ },
+ "scritmo_ran": false,
+ "verdict": "PARTIAL: report which checks failed; no single-cell disruption claim yet",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2"
+}
