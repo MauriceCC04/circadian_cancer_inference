@@ -180,9 +180,18 @@ def read_skin(tissue, matrix, platform):
     return Timed(tissue, x, subject, hour, f"{Path(matrix).name} + {Path(platform).name}")
 
 
-def read_muscle(counts, matrix):
+def read_symbol_map(path):
+    """Ensembl gene id (no version) -> HGNC symbol, from HGNC's ``hgnc_complete_set.txt``."""
+    table = pd.read_csv(path, sep="\t", usecols=["symbol", "ensembl_gene_id"], dtype=str).dropna()
+    table = table.drop_duplicates("ensembl_gene_id")
+    return dict(zip(table.ensembl_gene_id.str.upper(), table.symbol.str.upper()))
+
+
+def read_muscle(counts, matrix, symbol_map=None):
     """Normalised RNA-seq counts. The GEO table holds Exon_ and Intron_ columns per sample
-    (``Intron_15_S1_12.00``); exon counts are used when present, as mRNA abundance."""
+    (``Intron_15_S1_12.00``); exon counts are used when present, as mRNA abundance. Rows are
+    Ensembl ids; ``symbol_map`` (``read_symbol_map``) turns them into symbols, and unmapped ids are
+    dropped."""
     titles, _ = read_series_matrix(matrix)
     table = pd.read_csv(counts, sep="\t", index_col=0)
     table = table.select_dtypes("number")
@@ -202,7 +211,12 @@ def read_muscle(counts, matrix):
     table = table[list(names)]
     index = table.index.astype(str).str.upper()
     if index.str.startswith("ENSG").mean() > 0.5:
-        raise ValueError("muscle counts are indexed by Ensembl ids; add a symbol map before use")
+        if symbol_map is None:
+            raise ValueError("muscle counts are indexed by Ensembl ids; run fetch_data.sh for hgnc_complete_set.txt")
+        mapped = pd.Series(index.str.replace(r"\.\d+$", "", regex=True)).map(symbol_map).to_numpy()
+        keep = pd.notna(mapped)
+        LOAD_WARNINGS.append(f"muscle: {int(keep.sum())} of {len(keep)} Ensembl ids mapped to HGNC symbols")
+        table, index = table[keep], pd.Index(mapped[keep].astype(str))
     table.index = index
     table = table.groupby(level=0).sum()
     x = np.log(table.T + 1.0)
@@ -259,7 +273,8 @@ def _load_each(data=DATA, skip=()):
     loaders = dict(
         epidermis=lambda: read_skin("epidermis", data / "GSE112660_series_matrix.txt.gz", plat),
         dermis=lambda: read_skin("dermis", data / "GSE139300_series_matrix.txt.gz", plat),
-        muscle=lambda: read_muscle(data / "GSE108539_norm_reads_count.txt.gz", data / "GSE108539_series_matrix.txt.gz"))
+        muscle=lambda: read_muscle(data / "GSE108539_norm_reads_count.txt.gz", data / "GSE108539_series_matrix.txt.gz",
+                                   read_symbol_map(data / "hgnc_complete_set.txt") if (data / "hgnc_complete_set.txt").exists() else None))
     sets = {}
     for name, load in loaders.items():
         if name in skip:
