@@ -20,8 +20,8 @@ from scipy.special import gammaln
 
 H = 12 / np.pi
 GRID = np.linspace(0, 2 * np.pi, 96, endpoint=False)
-KAPPA_GRID = np.round(np.arange(0.0, 2.01, 0.05), 2)
-SHIFT_GRID_H = np.arange(-6.0, 6.01, 0.25)
+KAPPA_GRID = np.round(np.arange(0.0, 3.01, 0.05), 2)
+SHIFT_GRID_H = np.arange(-12.0, 12.0, 0.25)  # full day
 
 
 def nb_loglik(y, log_mu, phi):
