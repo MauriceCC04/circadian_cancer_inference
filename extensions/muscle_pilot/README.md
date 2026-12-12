@@ -2,8 +2,11 @@
 
 **Status (2026-12-12):** code and tests committed. First cluster job (821594) failed: the GEO values
 are already log2 and were re-logged, and HGNC's BMAL1 had replaced ARNTL. Both fixed in `8362e0e`.
-The corrected pilot was then run in a cloud container on CHIRAL's packaged copy of the same table
-(identical 57 biopsies and 14,908 mapped genes); results below. The cluster rerun is the run of record.
+The corrected pilot then ran on the Bocconi cluster from the GEO file (run of record, outputs in
+`results/muscle_v1/`; code SHA-256 in its `run_config.json` match commit `8362e0e`) and, independently,
+in a cloud container on CHIRAL's packaged copy of the same table. Every MAE agrees within 0.04 h (the
+differences are in the trained slides arms only) and the decision is the same. Numbers below are the
+cluster run's where they differ in the second decimal.
 
 ## Why this dataset
 
@@ -61,7 +64,7 @@ Caveats to carry into any write-up: CHIRAL was developed with this dataset as it
 transductive, so it is compared on relative order with registration learned on training men; the
 `chiral_crg` genes and the slides panel overlap but are not identical, which is why B uses `chiral_panel`.
 
-## Result of the corrected run (container, GEO-identical table; cluster rerun pending)
+## Result (cluster run of record, `results/muscle_v1/`)
 
 Raw input, mean absolute error in hours, every arm p ≤ 0.001 (999 permutations):
 
@@ -79,12 +82,13 @@ clock_seed: 1.84 h at 6 times.
 - **No method separates at 6 times.** Everything is 1.8–2.3 h; the slides model vs cosine is
   +0.32 h [−0.42, +1.05]. The "gene set, not architecture" conclusion extends to human muscle.
 - **Few times hurt the slides model, not the cosine panel.** At 3 equally spaced times the slides
-  model is +1.00 h [+0.19, +1.88] (thin_a) and +0.97 h [−0.28, +2.25] (thin_b) worse than the
+  model is +1.00 h [+0.21, +1.88] (thin_a) and +0.97 h [−0.28, +2.25] (thin_b) worse than the
   cosine panel, against +0.32 h at 6 times. This is in the direction mechanism 1 predicts.
 - An earlier preview in this file (CHIRAL 1.60 h vs slides 2.98 h) was wrong: it re-logged
   log2 values and lacked ARNTL. It is withdrawn.
 
-Outputs of the container run: project files `muscle_pilot_container_run/`.
+Outputs: `results/muscle_v1/` (cluster). The container replicate is in the project files
+(`muscle_pilot_container_run/`).
 
 ## Commands
 
