@@ -22,13 +22,25 @@ class TestMusclePilot(unittest.TestCase):
         self.assertEqual(sorted(set(np.round(t.hour) % 24)), [4.0, 12.0, 20.0])
         self.assertEqual(set(t.subject), set(self.t.subject))
 
-    def test_symbol_map_strips_versions(self):
+    def test_symbol_map_uses_repo_names(self):
         import pandas as pd
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "hgnc.tsv"
-            pd.DataFrame(dict(symbol=["ARNTL"], ensembl_gene_id=["ENSG00000133794"])).to_csv(p, sep="\t", index=False)
-            self.assertEqual(mp.human_data.read_symbol_map(p)["ENSG00000133794"], "ARNTL")
+            pd.DataFrame(dict(symbol=["BMAL1", "PER2"], ensembl_gene_id=["ENSG00000133794", "ENSG00000132326"])).to_csv(
+                p, sep="\t", index=False)
+            m = mp.human_data.read_symbol_map(p)
+            self.assertEqual(m["ENSG00000133794"], "ARNTL")  # HGNC's BMAL1 back to the repo's ARNTL
+            self.assertEqual(m["ENSG00000132326"], "PER2")
+
+    def test_logged_muscle_values_are_not_relogged(self):
+        import pandas as pd
+        logged = pd.DataFrame({"a": [-2.0, 5.0], "b": [-1.0, 6.0]})
+        out = mp.human_data._muscle_to_ln(logged)
+        self.assertFalse(out.isna().any().any())
+        np.testing.assert_allclose(out.to_numpy(), logged.to_numpy() * np.log(2))
+        counts = pd.DataFrame({"a": [0.0, 100.0], "b": [3.0, 50.0]})
+        np.testing.assert_allclose(mp.human_data._muscle_to_ln(counts).to_numpy(), np.log(counts.to_numpy() + 1))
 
     @unittest.skipUnless(shutil.which("Rscript") and CHIRAL_R.exists(), "needs Rscript and CHIRAL.R (fetch_extra.sh)")
     def test_chiral_recovers_synthetic_order(self):

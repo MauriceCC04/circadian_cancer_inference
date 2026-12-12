@@ -184,7 +184,22 @@ def read_symbol_map(path):
     """Ensembl gene id (no version) -> HGNC symbol, from HGNC's ``hgnc_complete_set.txt``."""
     table = pd.read_csv(path, sep="\t", usecols=["symbol", "ensembl_gene_id"], dtype=str).dropna()
     table = table.drop_duplicates("ensembl_gene_id")
-    return dict(zip(table.ensembl_gene_id.str.upper(), table.symbol.str.upper()))
+    renamed = {"BMAL1": "ARNTL", "BMAL2": "ARNTL2"}  # HGNC renamed these in 2022; the repo uses the old names
+    return {e: renamed.get(s, s) for e, s in zip(table.ensembl_gene_id.str.upper(), table.symbol.str.upper())}
+
+
+def _looks_logged(table):
+    v = table.to_numpy(float)
+    return bool(np.nanmin(v) < 0 or np.nanmax(v) <= 30)
+
+
+def _muscle_to_ln(table):
+    """The GEO "norm_reads_count" table is already log2 (negative values; it matches CHIRAL's example,
+    edgeR log2 CPM). Convert log2 to ln; only genuinely linear counts get ln(x + 1)."""
+    if _looks_logged(table):
+        LOAD_WARNINGS.append("muscle: values are already log2 (negatives present); converted to ln, not re-logged")
+        return table * np.log(2)
+    return np.log(table + 1.0)
 
 
 def read_muscle(counts, matrix, symbol_map=None):
@@ -218,8 +233,8 @@ def read_muscle(counts, matrix, symbol_map=None):
         LOAD_WARNINGS.append(f"muscle: {int(keep.sum())} of {len(keep)} Ensembl ids mapped to HGNC symbols")
         table, index = table[keep], pd.Index(mapped[keep].astype(str))
     table.index = index
-    table = table.groupby(level=0).sum()
-    x = np.log(table.T + 1.0)
+    table = table.groupby(level=0).sum() if not _looks_logged(table) else table.groupby(level=0).mean()
+    x = _muscle_to_ln(table).T
     subject = np.array([names[c].group(2) for c in x.index])
     hour = np.array([int(names[c].group(3)) % 24 + int(names[c].group(4)) / 60 for c in x.index], float)
     return Timed("muscle", x, subject, hour, f"{Path(counts).name} ({use or 'unprefixed'} columns) + {Path(matrix).name}")
