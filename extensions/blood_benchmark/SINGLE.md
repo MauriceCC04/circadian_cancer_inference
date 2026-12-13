@@ -95,3 +95,19 @@ python extensions/blood_benchmark/single.py --source geo --out extensions/blood_
 
 Outputs, as in blood_v1: `per_sample.tsv.gz` (with a `draw` column), `summary.tsv`, `paired.tsv`,
 `null.tsv`, `decision.tsv` and `run_config.json`.
+
+## Result: single_v1 (2026-12-13), verdict STOP
+
+Run on the Mac, 22 min: `python3.12 single.py --source geo --arms <9 arms> penn --out results/single_v1`, 20 draws, 999 time permutations, 20 shuffled-reference draws. Design committed first (cfe843b).
+
+Mean absolute clock-time error, hours (CV, 24 people / transfer, 22 people): frozen_ref 3.82 / 3.25; clock_pca 4.81 / 5.06; slides 4.98 / 5.07; seed_only 5.04 / 5.41; cyclops 5.28 / 5.15; penn 5.60 / 5.63; hybrid_datadriven 5.62 / 6.04; hybrid_pcaseed 5.82 / 5.82; hybrid_noshrink 5.88 / 5.78; hybrid 5.91 / 5.62. Chance is about 6 h.
+
+Stop checks: S1 fails (hybrid is 0.63 h worse than cyclops, CI +0.26 to +1.02, and 0.93 h worse than slides, CI +0.53 to +1.31). S2 fails (time-permutation p = 0.293; null median 6.00 h). S3 passes. Shuffled reference: median 5.81 h, level with the hybrid.
+
+What this supports:
+* With one sample per person the hybrid's data-driven refit fails. The gene screen picks 100 genes from about 8,700 using about 19 training samples, without person means to remove between-person differences, so it mostly selects noise and the passes lose the reference signal. Every hybrid variant is near chance.
+* The frozen reference cosines (no refit) were the best arm: 2.09 h better than the hybrid (CI +1.59 to +2.57 in the hybrid's disfavour), and 1.46 h better than CYCLOPS in CV. This comparison was not a pre-registered stop check, so it is a lead, not a result.
+* CYCLOPS and PENN are close to chance in this setting.
+* Together with blood_v1: the hybrid's claim to beat CYCLOPS does not hold, with several samples per person (tie with person-centred CYCLOPS) or with one (loses).
+
+Next test (not run): frozen reference cosines as the pre-registered candidate against CYCLOPS and clock_pca, one sample per person, on an independent timed human set (GSE113883, RNA-seq, downloaded but not yet loaded).
