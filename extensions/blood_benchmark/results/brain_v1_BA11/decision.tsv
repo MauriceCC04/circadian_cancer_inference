@@ -1,0 +1,6 @@
+check	passes	value
+B1 supervised_ref beats cyclops_seed by >= 0.5 h, CI < 0	False	-0.18623617005141985
+B1 supervised_ref beats cyclops_supgenes by >= 0.5 h, CI < 0	True	-0.6440866379191681
+B1 supervised_ref beats clock_pca by >= 0.5 h, CI < 0	False	-0.08460808382216639
+B2 supervised_ref beats the time-permutation null, p <= 0.01	True	0.005
+B3 supervised_ref error <= 4.0 h	True	3.677856188045858
