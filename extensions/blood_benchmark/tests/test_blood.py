@@ -54,7 +54,7 @@ def _fake_geo(tmp, n_people=3, hours=(2, 8, 14, 20)):
         for i, h in enumerate(hours):
             for cond in ("SE", "SR"):
                 gsms.append(f"GSM{1000 + k}")
-                titles.append(f"Subject_P{p}_{cond}_T{i + 1}")
+                titles.append(("" if k % 7 == 3 else "Subject_") + f"P{p}_{cond}_T{i + 1}")  # some lack the prefix, as in GEO
                 fields = [f"timesampletaken: {h:02d}:00", f"circadianphase: {h - 3}", "hoursawake: 5"]
                 if k % 5 == 0:
                     fields = fields[::-1]  # shifted columns: must be parsed by name
@@ -92,6 +92,7 @@ def test_gse39445_loader_parses_by_name(tmp_path):
     # one sample misses 1 of 10 probes (> 5%) and is dropped; the probe itself (1/24 missing) is kept
     assert s.x.shape == (n - 1, 5) and s.meta["samples_dropped"] == 1
     assert set(np.unique(s.condition)) == {"control", "sleep_restriction"}
+    assert set(np.unique(s.subject)) == {"P0", "P1", "P2"}
     assert sorted(np.unique(s.hour)) == [2, 8, 14, 20]
     np.testing.assert_allclose(s.meta["circadian_phase"], s.hour - 3)
     assert s.meta["platform_symbol_column"] == "GENE_SYMBOL"

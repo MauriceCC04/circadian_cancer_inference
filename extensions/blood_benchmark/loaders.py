@@ -105,7 +105,7 @@ def load_gse39445(data=DATA):
     titles, chars, x, note = expression(data / "GSE39445_series_matrix.txt.gz", data / "GPL15331_family.soft.gz")
     rows = []
     for gsm in x.index:
-        m = re.match(r"Subject_(\w+?)_(SE|SR)_T(\d+)$", titles[gsm])
+        m = re.match(r"(?:Subject_)?(\w+?)_(SE|SR)_T(\d+)$", titles[gsm])  # 11 titles lack the prefix
         c = chars[gsm]
         phase = c.get("circadianphase", "")
         rows.append(dict(gsm=gsm, subject=m.group(1), condition="control" if m.group(2) == "SE" else "sleep_restriction",
