@@ -1,0 +1,74 @@
+{
+  "command": [
+    "extensions/blood_benchmark/single.py",
+    "--source",
+    "geo",
+    "--arms",
+    "clock_pca",
+    "slides",
+    "cyclops",
+    "frozen_ref",
+    "seed_only",
+    "hybrid",
+    "hybrid_noshrink",
+    "hybrid_pcaseed",
+    "hybrid_datadriven",
+    "penn",
+    "--out",
+    "extensions/blood_benchmark/results/single_v1"
+  ],
+  "git_commit": "cfe843bd2b4c462006068990e8a1d5fc86b8cda0",
+  "args": {
+    "source": "geo",
+    "data": "/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/data/blood",
+    "arms": "['clock_pca', 'slides', 'cyclops', 'frozen_ref', 'seed_only', 'hybrid', 'hybrid_noshrink', 'hybrid_pcaseed', 'hybrid_datadriven', 'penn']",
+    "draws": "20",
+    "folds": "5",
+    "null_draws": "20",
+    "permutations": "999",
+    "cyclops_epochs": "300",
+    "seed": "20261213",
+    "out": "extensions/blood_benchmark/results/single_v1"
+  },
+  "config": {
+    "n_genes": 100,
+    "iterations": 5,
+    "shrink": 1.0,
+    "n_cyclers": 200,
+    "cyclops_epochs": 300,
+    "seed": 1,
+    "min_mean_quantile": 0.25
+  },
+  "python": "3.12.10",
+  "seconds": 1343.5,
+  "code_sha256": {
+    "single.py": "c07cd31d5a7f06c72208fbdff8909c5cb05f886ee82915abd6167103b7338ecb",
+    "run_blood.py": "3229beeac86b74580b2ce3c6c4ef14ecf46e9d9e3579c361bb77e68397733b5b",
+    "methods.py": "709a9f30955d3ee8f5b68c6ba890257710557d0469c7f297adeb92d9b75f913e",
+    "loaders.py": "43bc1130cde1bb136fd3dcab8ebf189ab5696c509373932b219e988b769f7bed"
+  },
+  "data_sha256": {
+    "GSE39445_series_matrix.txt.gz": "e7b4abce3b619f5a9df58611613d6ab14b636f1c148ed2032e4cf74d9c81ba42",
+    "GSE48113_series_matrix.txt.gz": "6a1991afcd58f862446692fc1dca7ffd437910a8a725af8f2b59c100a1771500",
+    "GSE56931_series_matrix.txt.gz": "cd20a18fbfb55eb9663ec1a2e8a847eb5b85808979d0fd84f89c6f952c0a5330",
+    "GPL15331_family.soft.gz": "7d7a4c24586489dd3c4b77cbe50daea3eeb510240402eb765b83765476979939",
+    "GPL10379_family.soft.gz": "e07349c6d2f55693f2bcc44e9b9e48420e971d2eac1f54fc61272356e91ce00f"
+  },
+  "samples": {
+    "dev": 221,
+    "transfer": 145,
+    "dev_people": 24,
+    "transfer_people": 22
+  },
+  "verdict": "STOP: S1 hybrid beats cyclops by >= 0.5 h, CI < 0; S1 hybrid beats slides by >= 0.5 h, CI < 0; S2 hybrid beats the time-permutation null, p <= 0.05",
+  "info": [
+    "shuffled reference (20 draws, first 5 data draws): median 5.81 h, range 5.05-6.10; hybrid 5.91 h",
+    "clock_pca: hybrid - clock_pca = +1.10 h [+0.67, +1.53]",
+    "frozen_ref: hybrid - frozen_ref = +2.09 h [+1.59, +2.57]",
+    "seed_only: hybrid - seed_only = +0.87 h [+0.50, +1.25]",
+    "hybrid_noshrink: hybrid - hybrid_noshrink = +0.03 h [-0.24, +0.28]",
+    "hybrid_pcaseed: hybrid - hybrid_pcaseed = +0.09 h [-0.17, +0.37]",
+    "hybrid_datadriven: hybrid - hybrid_datadriven = +0.29 h [-0.15, +0.70]",
+    "penn: hybrid - penn = +0.31 h [+0.04, +0.58]"
+  ]
+}
