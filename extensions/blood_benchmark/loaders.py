@@ -92,13 +92,29 @@ def expression(matrix_path, platform_path):
     return titles, chars, values, note
 
 
+MISSING = ("", "na", "nan", "none")
+
+
 def _clock(v):
+    """Clock hour of a draw; NaN when GEO records no time ('NA'), an error for anything unparseable."""
+    if str(v).strip().lower() in MISSING:
+        return np.nan
     if re.fullmatch(r"\s*\d{1,2}\.\d+\s*", str(v)):  # decimal hours such as '7.5'
         return float(v) % 24
     h = hd.parse_clock(v)
     if h is None:
         raise ValueError(f"unparsed clock time {v!r}")
     return h
+
+
+def _study(name, x, rows, note, extra):
+    """Build the Study, dropping samples with no recorded draw time (listed in the note, never imputed)."""
+    meta = pd.DataFrame(rows).set_index("gsm")
+    timed = np.isfinite(meta.hour.to_numpy(float))
+    note = dict(note, untimed_dropped=list(meta.index[~timed]))
+    meta, x = meta.loc[timed], x.loc[timed]
+    return M.Study(name, x, meta.subject.to_numpy(), meta.hour.to_numpy(float), meta.condition.to_numpy(),
+                   dict(note, **{k: meta[k].to_numpy() for k in extra}))
 
 
 def load_gse39445(data=DATA):
@@ -111,9 +127,7 @@ def load_gse39445(data=DATA):
         rows.append(dict(gsm=gsm, subject=m.group(1), condition="control" if m.group(2) == "SE" else "sleep_restriction",
                          hour=_clock(c["timesampletaken"]), circadian_phase=float(phase) if phase not in ("", "NA") else np.nan,
                          hours_awake=float(c.get("hoursawake", "nan"))))
-    meta = pd.DataFrame(rows).set_index("gsm")
-    return M.Study("GSE39445", x, meta.subject.to_numpy(), meta.hour.to_numpy(float), meta.condition.to_numpy(),
-                   dict(note, circadian_phase=meta.circadian_phase.to_numpy(), hours_awake=meta.hours_awake.to_numpy()))
+    return _study("GSE39445", x, rows, note, ("circadian_phase", "hours_awake"))
 
 
 def load_gse48113(data=DATA):
@@ -124,9 +138,7 @@ def load_gse48113(data=DATA):
         inphase = c["sleep timing"].lower().startswith("in phase")
         rows.append(dict(gsm=gsm, subject=c["subject"], condition="control" if inphase else "forced_desynchrony",
                          hour=_clock(c["time sample taken"]), day=int(c["day sample was taken in protocol"])))
-    meta = pd.DataFrame(rows).set_index("gsm")
-    return M.Study("GSE48113", x, meta.subject.to_numpy(), meta.hour.to_numpy(float), meta.condition.to_numpy(),
-                   dict(note, day=meta.day.to_numpy()))
+    return _study("GSE48113", x, rows, note, ("day",))
 
 
 def load_gse56931(data=DATA):
@@ -135,11 +147,10 @@ def load_gse56931(data=DATA):
     for gsm in x.index:
         c = chars[gsm]
         group = c["biological group"].lower()
-        rows.append(dict(gsm=gsm, subject=c["patient"], hour=float(c["hour"]) % 24, day=int(c["day"]),
+        hour = np.nan if str(c.get("hour", "")).strip().lower() in MISSING else float(c["hour"]) % 24
+        rows.append(dict(gsm=gsm, subject=c["patient"], hour=hour, day=int(c["day"]),
                          condition={"baseline": "control"}.get(group, group.replace(" ", "_"))))
-    meta = pd.DataFrame(rows).set_index("gsm")
-    return M.Study("GSE56931", x, meta.subject.to_numpy(), meta.hour.to_numpy(float), meta.condition.to_numpy(),
-                   dict(note, day=meta.day.to_numpy()))
+    return _study("GSE56931", x, rows, note, ("day",))
 
 
 def common_genes(*studies):
@@ -168,7 +179,7 @@ def check(data=DATA):
         print(df.groupby("condition").agg(samples=("hour", "size"), people=("subject", "nunique")).to_string())
         ctrl = df[df.condition == "control"]
         print("control samples per person:", ctrl.groupby("subject").size().describe()[["min", "50%", "max"]].to_dict())
-        print("control hours (rounded) counts:", ctrl.hour.round().astype(int).value_counts().sort_index().to_dict())
+        print("control hours (rounded) counts:", (ctrl.hour.round().astype(int) % 24).value_counts().sort_index().to_dict())
         span = ctrl.groupby("subject").hour.apply(lambda h: len(np.unique(np.round(h / 2))))
         print("distinct 2-h bins per person (control):", span.describe()[["min", "50%", "max"]].to_dict())
         clock = [g for g in sorted(M.HELD_OUT_CLOCK) if g in s.x.columns]
