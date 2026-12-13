@@ -96,3 +96,19 @@ python extensions/blood_benchmark/run_blood.py --source geo --arms <core + penn 
 
 Outputs: `per_sample.tsv.gz`, `summary.tsv`, `paired.tsv`, `null.tsv`, `decision.tsv`, `run_config.json`.
 `run_config.json` records the command, git commit, SHA-256 of code and data, the seeds and the verdict.
+
+## Result: blood_v1 (2026-12-13), verdict STOP
+
+Run on the Mac, about 4 min: `python3.12 run_blood.py --source geo --arms <all 12 core arms> penn --out results/blood_v1`, seeds 1–3, 5 folds by person (fold seed 20261213), 20 shuffled-reference draws, 999 time permutations, 300 CYCLOPS epochs. Development GSE39445 controls (24 people, 221 samples), transfer GSE48113 controls (22 people, 145 samples; GSM1168837 dropped, no draw time), reference GSE56931 baseline (14 people), 11,662 shared genes. CHIRAL not run (CHIRAL.R not on this machine). Code at 236aa56; data hashes in `run_config.json`.
+
+Mean absolute clock-time error per held-out person, hours (CV / transfer): hybrid 3.34 / 2.93; cyclops_centred 3.38 / 3.16; frozen_ref 3.82 / 3.06; clock_pca 4.10 / 3.85; hybrid_datadriven 4.36; slides 4.93 / 5.55; penn 5.26 / 5.26; cyclops 5.28 / 6.05.
+
+Stop checks: H1 fails. The hybrid beats published-style `cyclops` by 1.94 h (95% CI −2.66 to −1.20) and `slides` by 1.59 h (−2.04 to −1.16), but ties `cyclops_centred` (−0.04 h, −0.68 to +0.61). H2 passes (time-permutation p = 0.001). H4 passes (transfer 2.93 h ≤ CV + 0.5 h).
+
+What this supports:
+* Most of the gain over CYCLOPS comes from removing each person's mean before fitting. CYCLOPS given the same centring matches the hybrid. The cosine readout adds nothing measurable beyond that.
+* The gain needs external reference rhythms. With shuffled reference phases the hybrid scores 5.18 h (20 draws, 4.06–5.66). The fully data-driven variant (4.36 h) is worse than clock-gene PCA (4.10 h). Starting from the reference, the data-driven refit helps: 0.48 h better than the frozen reference and 1.24 h better than the seed alone (CIs exclude 0).
+* PENN (faithful 2024 reimplementation) is no better than published-style CYCLOPS on these data.
+* Per-person centring needs several samples per person, so this result does not carry to one-sample-per-patient tumour data.
+
+Next test (not run): one sample per person, no per-person centring in any arm, scored on held-out people, to match the tumour setting.
