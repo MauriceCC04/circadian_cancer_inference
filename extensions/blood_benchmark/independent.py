@@ -200,6 +200,9 @@ def load_gse113883(path, tm):
         raw = raw.set_index(sym_col)
     raw = raw.select_dtypes("number")
     raw.index = raw.index.astype(str).str.upper()
+    # the deposited file names rows 'SYMBOL__ENSG...'; keep the symbol (fixed after independent_v1, where these
+    # rows matched no gene, so every arm saw only frozen training fills on GSE113883)
+    raw.index = raw.index.str.split("__").str[0]
     if raw.index.str.startswith("ENSG").mean() > 0.5:
         raise ValueError(f"{path.name}: Ensembl ids only; a frozen symbol map is needed")
     raw = raw.groupby(level=0).max()  # duplicate symbols: keep the larger value (per sample, no cohort step)
@@ -497,12 +500,19 @@ def structural(model: Model, te: Units):
                 full_cohort_n=n, daytime_n=int(day.sum()))
 
 
-def evaluate(data: Data, arms, cfg, log=print):
+def evaluate(data: Data, arms, cfg, log=print, only_target=None):
     rows, diags, struct = [], [], []
     folds = R.folds_by_person(data.dev.donor, cfg["folds"], cfg["seed"])  # = blood_v1 / single_v1 folds
     splits = [(f"cv{i}", ~np.isin(data.dev.donor, list(f)), None) for i, f in enumerate(folds)]
     splits += [(t, np.ones(len(data.dev.donor), bool), t) for t in data.targets]
-    for si, (split, train_mask, target) in enumerate(splits):
+    if only_target:  # rerun one external split; its inner-fold seed is unchanged (index in the full list)
+        splits = [(n, m, t) for n, m, t in splits if t == only_target]
+        if not splits:
+            raise SystemExit(f"no target {only_target}")
+    index = {n: i for i, (n, _, _) in enumerate([(f"cv{i}", 0, 0) for i in range(len(folds))]
+                                              + [(t, 0, 0) for t in data.targets])}
+    for split, train_mask, target in splits:
+        si = index[split]
         tr, te, pre = build_split(data, train_mask, target)
         log(f"[{split}] train {len(tr.sample)} draws / {len(set(tr.donor))} donors, "
             f"test {len(te.sample)} / {len(set(te.donor))}; genes {len(pre.genes)}")
@@ -714,6 +724,7 @@ def main():
     ap.add_argument("--draws", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20261213)
     ap.add_argument("--no-113883", action="store_true")
+    ap.add_argument("--only-target", help="run: only this external split (e.g. GSE113883)")
     ap.add_argument("--arm", help="null: the arm to refit")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=50)
@@ -730,7 +741,7 @@ def main():
         (args.out / "null_draws").mkdir(exist_ok=True)
         res.to_csv(args.out / "null_draws" / f"{args.arm}_{args.start:04d}.tsv", sep="\t", index=False)
         return
-    per_sample, diags, struct = evaluate(data, list(args.arms), cfg)
+    per_sample, diags, struct = evaluate(data, list(args.arms), cfg, only_target=args.only_target)
     per_sample.to_csv(args.out / "per_sample.tsv.gz", sep="\t", index=False)
     diags.to_csv(args.out / "fits.tsv", sep="\t", index=False)
     struct.to_csv(args.out / "structural.tsv", sep="\t", index=False)
@@ -738,10 +749,13 @@ def main():
     primary = data.primary
     decisions, verdicts = [], []
     for e in ENDPOINTS:
+        if primary not in set(summary.group):
+            verdicts.append(f"no decision ({e}): {primary} not in this run")
+            continue
         d, v = decide(summary, paired, struct, e, primary=primary)
         decisions.append(d)
         verdicts.append(v)
-    decision = pd.concat(decisions)
+    decision = pd.concat(decisions) if decisions else pd.DataFrame()
     summary.to_csv(args.out / "summary.tsv", sep="\t", index=False)
     paired.to_csv(args.out / "paired.tsv", sep="\t", index=False)
     od.to_csv(args.out / "one_draw.tsv", sep="\t", index=False)

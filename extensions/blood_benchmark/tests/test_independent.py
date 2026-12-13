@@ -75,15 +75,19 @@ def test_ridge_inner_folds_are_donor_level(split):
 def test_gse113883_ids_match_timemachine_table(tmp_path):
     tm = pd.DataFrame(dict(study="V3", ID=["p1", "p1", "p2"], LocalTime=[8.0, 10.0, 8.0], CPhrs=[10.5, 12.5, 9.0]),
                       index=["1674_001_v1_HFWB_TPM_X01hr", "1674_001_v1_HFWB_TPM_X03hr", "1741_005_v1_HFWB_TPM_X01hr"])
-    tpm = pd.DataFrame({"gene_name": ["PER1", "NR1D1", "ARNTL"], "1674_001_v1_HFWB_TPM_01hr": [3.0, 1.0, 0.0],
-                        "1674_001_v1_HFWB_TPM_03hr": [7.0, 2.0, 1.0], "1741_005_v1_HFWB_TPM_01hr": [1.0, 1.0, 1.0]},
-                       index=["ENSG1", "ENSG2", "ENSG3"])
-    tpm.index.name = "gene_id"
-    tpm.to_csv(tmp_path / "tpm.txt.gz", sep="\t")
-    u, src, note = I.load_gse113883(tmp_path / "tpm.txt.gz", tm)
-    assert note["matched_to_timemachine"] == 3 and list(u.donor) == ["p1", "p1", "p2"]
-    np.testing.assert_allclose(u.dlmo, [10.5, 12.5, 9.0])
-    assert src.table.loc["1674_001_v1_HFWB_TPM_03hr", "PER1"] == pytest.approx(np.log(8.0))
+    values = {"1674_001_v1_HFWB_TPM_01hr": [3.0, 1.0, 0.0], "1674_001_v1_HFWB_TPM_03hr": [7.0, 2.0, 1.0],
+              "1741_005_v1_HFWB_TPM_01hr": [1.0, 1.0, 1.0]}
+    with_names = pd.DataFrame({"gene_name": ["PER1", "NR1D1", "ARNTL"], **values}, index=["ENSG1", "ENSG2", "ENSG3"])
+    deposited = pd.DataFrame(values, index=["PER1__ENSG00000179094.9", "NR1D1__ENSG00000126368.6",
+                                            "ARNTL__ENSG00000133794.18"])  # the GEO file's row names
+    for i, tpm in enumerate((with_names, deposited)):
+        tpm.index.name = "gene_id"
+        tpm.to_csv(tmp_path / f"tpm{i}.txt.gz", sep="\t")
+        u, src, note = I.load_gse113883(tmp_path / f"tpm{i}.txt.gz", tm)
+        assert note["matched_to_timemachine"] == 3 and list(u.donor) == ["p1", "p1", "p2"]
+        np.testing.assert_allclose(u.dlmo, [10.5, 12.5, 9.0])
+        assert src.table.loc["1674_001_v1_HFWB_TPM_03hr", "PER1"] == pytest.approx(np.log(8.0))
+        assert note["timemachine_genes_present"] == 2  # PER1, NR1D1
 
 
 def test_schedule_only_is_a_training_constant():
