@@ -82,3 +82,41 @@ sbatch $S --time=00:30:00 --job-name=sc_decide --dependency=afterok:$a:$n \
 
 Outputs in `results/droin_attr_v1`: `per_mouse.tsv`, `summary.tsv`, `paired.tsv`, `null_*.tsv`,
 `null_summary.tsv`, `decision.tsv`, `run_config*.json` (command, SHA-256 of code and data, seed).
+
+## Result: droin_attr_v1 (cluster, 2026-12-13), verdict STOP under N1
+
+Outputs: `results/droin_attr_v1/` (committed 2026-12-14 from the Mac copy; they had been git-ignored). Code
+SHA-256 in `run_config_arms.json` matches `attribution.py` and `sc_pilot.py` at commit 9160166. 9,998 cells,
+seed 20261203, 100 shuffled-reference draws.
+
+| Check | Value | Pass |
+|---|---|---|
+| N1 null median, absolute > 4 h | 6.44 h | yes |
+| N1 observed below null 5th percentile, absolute | p 0.0099 (0.76 h; beat all 100 draws) | yes |
+| N1 null median, registered > 4 h | **3.69 h** | **no** |
+| N1 observed below null 5th percentile, registered | p 0.0099 (0.89 h) | yes |
+| N2 nb_ref absolute ≤ 1.6 h without clock genes | 0.76 h | yes |
+| N2 per-cell error better than slides, CI < 0 | −2.15 h | yes |
+
+Registered per-mouse error, paired against `nb_ref` (0.89 h), 95% CI over 10 mice:
+
+| Arm | Error (h) | Difference from nb_ref (h) |
+|---|---|---|
+| slides | 3.37 | +2.48 [+1.82, +3.27] |
+| slides_ref (slides pipeline, nb_ref's 100 genes) | 2.88 | +1.99 [+0.14, +4.21] |
+| nb_clock (NB model, clock genes) | 5.54 | +4.65 [+3.74, +5.62] |
+| nb_top10 | 1.73 | +0.84 [+0.14, +1.63] |
+| nb_pseudobulk | 0.89 | +0.00 [−0.08, +0.09] |
+| gauss_pseudobulk | 8.79 | +7.90 [+6.67, +9.24] |
+| nb_fitamp | 0.73 | −0.16 [−0.28, −0.03] |
+| nb_cohortmean | 0.81 | −0.08 [−0.26, +0.08] |
+
+* **The gain needs both the reference genes and the fixed-rhythm model.** The slides pipeline given the same 100
+  genes is not significantly better than the slides pipeline on its clock panel (−0.49 h [−2.41, +1.56]), and
+  the NB model on clock genes is worse than the slides.
+* **Single cells add nothing over one pseudobulk per mouse.** The count likelihood matters only against a
+  Gaussian with the same EM budget, which drifts on 9 pseudobulks (see the synthetic note above).
+* **Why N1 failed.** With registration learned on the training mice, random-phase genes that keep the Atger
+  amplitudes already order mice to a median of 3.69 h. The bar assumed the null would sit near chance. The
+  observed error still beat every null draw on both readouts, but under the rule set in advance the single-cell
+  claim is restricted to "rhythmic-amplitude genes order cells", and the consolidated report was not updated.

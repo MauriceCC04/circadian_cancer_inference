@@ -1,0 +1,7 @@
+check	passes	value
+N1 null median err_absolute > 4 h	True	6.443
+N1 observed nb_ref err_absolute below null 5th pct (p <= 0.05)	True	0.009901
+N1 null median err_registered > 4 h	False	3.693
+N1 observed nb_ref err_registered below null 5th pct (p <= 0.05)	True	0.009901
+N2 nb_ref per-mouse absolute <= 1.6 h (no clock genes)	True	0.7587
+N2 nb_ref per-cell better than slides, CI < 0	True	-2.147

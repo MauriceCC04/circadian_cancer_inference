@@ -1,0 +1,45 @@
+{
+ "command": [
+  "extensions/singlecell_pilot/attribution.py",
+  "--source",
+  "droin",
+  "--mode",
+  "null",
+  "--draws-per-task",
+  "50",
+  "--out",
+  "extensions/singlecell_pilot/results/droin_attr_v1"
+ ],
+ "args": {
+  "mode": "null",
+  "source": "droin",
+  "archive": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "reference": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/timed_objectives/atger_rhythmic_reference.tsv",
+  "cap": "100000",
+  "arms": "['slides', 'nb_ref', 'nb_clock', 'nb_top10', 'slides_ref', 'nb_pseudobulk', 'gauss_pseudobulk', 'nb_fitamp', 'nb_cohortmean', 'nb_ref_s2', 'nb_ref_s3']",
+  "n_ref": "100",
+  "k": "50",
+  "slides_epochs": "200",
+  "task": "None",
+  "draws_per_task": "50",
+  "seed": "20261203",
+  "out": "extensions/singlecell_pilot/results/droin_attr_v1"
+ },
+ "git_commit": null,
+ "code_sha256": {
+  "extensions/singlecell_pilot/attribution.py": "4d9e622c69a56eb574fe3f0e9763dfed48fc99e297536d679cbc82c1bf97961d",
+  "extensions/singlecell_pilot/sc_pilot.py": "b26bdb0271adb4cf9cb6501d2ae622c798fb475affbc8fce9ff0cd7f745c393b",
+  "extensions/timed_objectives/cells.py": "770bad371d971e7ecbae44a5323c3f6ebad8d2b10070a2802057ddf287128c20",
+  "extensions/timed_objectives/features.py": "3c03be52e1dcd6a8dcdde0cf0505fc3338b6fffcd43b8cb123b171453035e790",
+  "extensions/timed_objectives/objectives.py": "1c6b410f47e17761d19fa7d889fe02b158f33d29de078ea5abdcf9f4c31786bf"
+ },
+ "data_sha256": {
+  "GSE145197_RAW.tar": "5b35e9a21371943939acfde585dcde4e0c8e58793779a14b6eb30176ddf9b750",
+  "atger_rhythmic_reference.tsv": "17e732b8fec5a82f7411309b5d29ce91226f724ce3f07a54e1971bf6de05a386"
+ },
+ "source": "GSE145197 (/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar)",
+ "cells": 9998,
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2"
+}
