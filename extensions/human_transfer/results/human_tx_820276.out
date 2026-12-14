@@ -1,0 +1,27 @@
+   tissue  samples  subjects samples_per_subject  genes             hours                                                   source
+epidermis       79        20                 3-4  19041 0.0,6.0,12.0,18.0 GSE112660_series_matrix.txt.gz + GPL13667_family.soft.gz
+14281 genes shared and expressed; clock genes among them: ['ARNTL', 'NPAS2', 'CLOCK', 'CRY1', 'CRY2', 'PER1', 'PER2', 'PER3', 'NR1D2', 'DBP', 'TEF', 'HLF', 'NFIL3', 'BHLHE40', 'BHLHE41', 'RORA', 'RORC', 'TIMELESS', 'TIPIN']
+design   sources    target  panel  estimator  median_n_genes  mae_hours  bias_hours  mae_after_bias_hours  permutation_p
+within epidermis epidermis  clock projection            16.0       1.86       -0.12                  1.86            0.0
+within epidermis epidermis  clock   anchored            16.0       1.89       -0.03                  1.90            0.0
+within epidermis epidermis  top30 projection            30.0       1.92       -0.13                  1.94            0.0
+within epidermis epidermis  top30   anchored            30.0       2.13       -0.15                  2.15            0.0
+within epidermis epidermis top100 projection           100.0       1.87       -0.21                  1.89            0.0
+within epidermis epidermis top100   anchored           100.0       1.91       -0.09                  1.93            0.0
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations    tissue input
+       clock_panel        20       1.87                   5.79            0.0            14.0                          14                6.0 epidermis   raw
+        clock_seed        20       2.13                   5.82            0.0           100.0                           0                0.0 epidermis   raw
+clock_seed_iterate        20       2.62                   5.88            0.0           100.0                           0               10.0 epidermis   raw
+            slides        20       2.11                   5.82            0.0            14.0                          14                0.0 epidermis   raw
+               arm  subjects  mae_hours  null_median_mae_hours  permutation_p  median_n_genes  max_clock_genes_in_readout  median_iterations    tissue   input
+       clock_panel        20       1.82                   5.71            0.0            14.0                          14                6.0 epidermis centred
+        clock_seed        20       1.85                   5.81            0.0           100.0                           0                0.0 epidermis centred
+clock_seed_iterate        20       2.05                   5.87            0.0           100.0                           0                7.0 epidermis centred
+            slides        20       1.78                   5.87            0.0            14.0                          14                0.0 epidermis centred
+   tissue   input                arm  slides_mae_hours  arm_mae_hours  mean_difference_hours  ci_low  ci_high  subjects_better  subjects
+epidermis     raw        clock_panel              2.11           1.85                  -0.26   -0.58     0.04               10        20
+epidermis     raw         clock_seed              2.11           2.11                   0.01   -0.38     0.38                9        20
+epidermis     raw clock_seed_iterate              2.11           2.60                   0.49    0.06     0.92                6        20
+epidermis centred        clock_panel              1.79           1.82                   0.03   -0.22     0.27                8        20
+epidermis centred         clock_seed              1.79           1.84                   0.06   -0.24     0.35                9        20
+epidermis centred clock_seed_iterate              1.79           2.04                   0.26   -0.08     0.61               10        20

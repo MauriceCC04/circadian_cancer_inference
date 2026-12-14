@@ -1,0 +1,17 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 6.046s
+
+OK
+Traceback (most recent call last):
+  File "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/human_transfer/human_transfer.py", line 254, in <module>
+    main()
+  File "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/human_transfer/human_transfer.py", line 213, in main
+    sets = human_data.synthetic() if args.source == "synthetic" else human_data.load_all(args.data, args.skip)
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/human_transfer/human_data.py", line 167, in load_all
+    sets["dermis"] = read_skin("dermis", data / "GSE139300_series_matrix.txt.gz", data / "GPL13667_family.soft.gz")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/human_transfer/human_data.py", line 127, in read_skin
+    raise ValueError(f"{matrix}: only {len(keep)} timed titles matched {SKIN_TITLE.pattern}; "
+ValueError: /mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/human_timed/GSE139300_series_matrix.txt.gz: only 0 timed titles matched ^GSS\d+_(\d+)_M_(\d{1,4})$; examples: ['GSS1340_271_F_CD', 'GSS1340_139_F_CD', 'GSS1340_233_F_CD', 'GSS1340_135_F_CD', 'GSS1340_288_F_CD']

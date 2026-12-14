@@ -1,0 +1,9 @@
+scenario	arm	reference	metric	slides	arm_value	mean_difference_hours	ci_low	ci_high	mice_better	mice
+balanced	scritmo_ref	slides	mouse_registered	3.371	1.015	-2.356	-3.091	-1.749	10	10
+balanced	scritmo_ref	slides	cell_mean	4.603	2.676	-1.927	-2.196	-1.669	10	10
+balanced	scritmo_zhang	slides	mouse_registered	3.371	3.217	-0.1538	-1.612	1.237	4	10
+balanced	scritmo_zhang	slides	cell_mean	4.603	4.529	-0.07366	-0.8991	0.7536	4	10
+half_cycle	scritmo_ref	slides	mouse_registered	3.311	2.681	-0.6295	-1.972	0.507	3	5
+half_cycle	scritmo_ref	slides	cell_mean	4.936	3.775	-1.161	-1.934	-0.5446	5	5
+half_cycle	scritmo_zhang	slides	mouse_registered	3.311	0.9328	-2.378	-2.872	-1.878	5	5
+half_cycle	scritmo_zhang	slides	cell_mean	4.936	3.341	-1.595	-1.73	-1.42	5	5

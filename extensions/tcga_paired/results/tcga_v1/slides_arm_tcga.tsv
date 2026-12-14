@@ -1,0 +1,2 @@
+R_tumour	R_normal	kuiper_V	R_diff	coupling_raw	coupling_raw_p_pair	coupling_centred	coupling_centred_p_pair	coupling	coupling_p_pair	R_diff_p_swap	kuiper_V_p_swap	genes	collapsed	train_resultant_R	dataset
+0.5721945908296293	0.6043182524295458	0.7787610619469026	-0.03212366159991653	0.19580248160192662	0.9999	0.23985892033182624	0.0014	0.23985892033182624	0.0034	0.499	0.001	15	False	0.03433139713516064	tcga

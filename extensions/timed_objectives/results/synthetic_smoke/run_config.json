@@ -1,0 +1,140 @@
+{
+ "command": [
+  "benchmark.py",
+  "--source",
+  "synthetic",
+  "--scenarios",
+  "balanced",
+  "half_cycle",
+  "--gene-sets",
+  "clock",
+  "screened",
+  "--poolings",
+  "knn",
+  "--objectives",
+  "cyclops_uniformity",
+  "cyclops_plain",
+  "cosine_l1",
+  "distance_preserving",
+  "--epochs",
+  "60",
+  "--restarts",
+  "1",
+  "--workers",
+  "4",
+  "--permutations",
+  "199",
+  "--out",
+  "/tmp/syn_pilot"
+ ],
+ "args": {
+  "source": "synthetic",
+  "archive": "/home/claude/repo/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "out": "/tmp/syn_pilot",
+  "scenarios": "['balanced', 'half_cycle']",
+  "gene_sets": "['clock', 'screened']",
+  "poolings": "['knn']",
+  "objectives": "['cyclops_uniformity', 'cyclops_plain', 'cosine_l1', 'distance_preserving']",
+  "seeds": "[20261203]",
+  "k": "50",
+  "n_screen": "100",
+  "minor_cap": "100",
+  "permutations": "199",
+  "epochs": "60",
+  "restarts": "1",
+  "uniformity_weight": "0.1",
+  "distance_weight": "1.0",
+  "workers": "4",
+  "task_index": "0",
+  "task_count": "1"
+ },
+ "source": "synthetic(seed=7, desync_hours=2.0)",
+ "mice": [
+  {
+   "mouse": "SIM00",
+   "title": "ZT00",
+   "zt": 0,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM01",
+   "title": "ZT00",
+   "zt": 0,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM02",
+   "title": "ZT00",
+   "zt": 0,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM03",
+   "title": "ZT06",
+   "zt": 6,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM04",
+   "title": "ZT06",
+   "zt": 6,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM05",
+   "title": "ZT12",
+   "zt": 12,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM06",
+   "title": "ZT12",
+   "zt": 12,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM07",
+   "title": "ZT12",
+   "zt": 12,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM08",
+   "title": "ZT18",
+   "zt": 18,
+   "cells": 300
+  },
+  {
+   "mouse": "SIM09",
+   "title": "ZT18",
+   "zt": 18,
+   "cells": 300
+  }
+ ],
+ "cells": 3000,
+ "genes": 565,
+ "fit_config_defaults": {
+  "objective": "cyclops_uniformity",
+  "epochs": 200,
+  "batch_size": 256,
+  "learning_rate": 0.003,
+  "uniformity_weight": 0.1,
+  "temperature": 2.0,
+  "distance_weight": 1.0,
+  "distance_bandwidth": 1.0,
+  "restarts": 3,
+  "seed": 20261203,
+  "radius_epsilon": 1e-08,
+  "gradient_clip": 10.0,
+  "evaluation_size": 512,
+  "evaluation_every": 10,
+  "variance_epsilon": 1e-12
+ },
+ "git_commit": "59173eb258c823e6c19bae44bfb010c05adb2623",
+ "git_dirty_in_extension": true,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scipy": "1.18.1",
+ "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39"
+}

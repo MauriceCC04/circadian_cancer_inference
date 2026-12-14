@@ -1,0 +1,7 @@
+scenario	arm	mice	mouse_mae_registered	mouse_mae_absolute	cell_mae	cell_median	median_rho_depth	median_rho_zonation	sigma_data_hours	kappa	gap_zt0_zt6_hours	R_mouse_predictions	gap_readout
+balanced	slides	10	3.371		4.603	3.862	0.03881	-0.04255	5.113				
+balanced	scritmo_ref	10	1.015	0.8359	2.676	1.864	-0.003594	-0.04218	3.083				
+balanced	scritmo_zhang	10	3.217	2.183	4.529	4.158	0.004105	-0.01628	4.353				
+half_cycle	slides	5	3.311		4.936	4.719	0.01372	-0.03425	5.265		-11.19	0.2103	pred_registered
+half_cycle	scritmo_ref	5	2.681	3.201	3.775	3.08	-0.01007	-0.1525	3.624		-11.24	0.1851	pred_absolute
+half_cycle	scritmo_zhang	5	0.9328	1.095	3.341	2.362	-0.01958	-0.05723	3.986		8.3	0.4937	pred_absolute

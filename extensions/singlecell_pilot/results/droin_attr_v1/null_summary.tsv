@@ -1,0 +1,4 @@
+metric	observed	null_median	null_q05	null_q95	null_min	draws	p_empirical
+err_absolute	0.7587	6.443	2.946	8.708	2.088	100	0.009901
+err_registered	0.8924	3.693	1.646	7.674	1.249	100	0.009901
+cell_err_mean	2.456	5.182	4.216	6.606	4.01	100	0.009901

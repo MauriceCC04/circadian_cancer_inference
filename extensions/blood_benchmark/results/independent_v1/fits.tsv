@@ -1,0 +1,145 @@
+arm	split	endpoint	seed	constant_hour	genes	collapsed	sign	kappa	lam	inner_cv_mae	alpha	nonzero
+schedule_only	cv0	clock	20261213	17.68								
+schedule_only	cv0	dlmo	20261213	17.59								
+slides	cv0	clock	1		15.0	False	-1.0					
+slides	cv0	dlmo	1		15.0	False	-1.0					
+slides	cv0	clock	2		15.0	False	-1.0					
+slides	cv0	dlmo	2		15.0	False	-1.0					
+slides	cv0	clock	3		15.0	False	1.0					
+slides	cv0	dlmo	3		15.0	False	1.0					
+frozen_ref	cv0	clock	20261213		99.0		1.0	1.25				
+frozen_ref	cv0	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	cv0	clock	20261213		14656.0				3162.2776601683795	3.063		
+harmonic_ridge	cv0	dlmo	20261213		14656.0				1.0	2.636		
+timemachine	cv0	clock	20261213		37.0				2.27713600576822		0.03	185.0
+timemachine	cv0	dlmo	20261213		37.0				6.24281313808067		0.01	345.0
+tm_zscore	cv0	clock	20261213		37.0				0.814026328672364		0.01	37.0
+tm_zscore	cv0	dlmo	20261213		37.0				1.04268360143807		0.01	36.0
+tm_ratio_paper	cv0	clock	20261213		37.0				0.31		0.2	71.0
+tm_ratio_paper	cv0	dlmo	20261213		37.0				0.31		0.2	76.0
+ridge_tm37z	cv0	clock	20261213		37.0				177.82794100389228	2.444		
+ridge_tm37z	cv0	dlmo	20261213		37.0				177.82794100389228	2.254		
+schedule_only	cv1	clock	20261213	17.68								
+schedule_only	cv1	dlmo	20261213	17.17								
+slides	cv1	clock	1		15.0	False	-1.0					
+slides	cv1	dlmo	1		15.0	False	1.0					
+slides	cv1	clock	2		15.0	False	-1.0					
+slides	cv1	dlmo	2		15.0	False	-1.0					
+slides	cv1	clock	3		15.0	False	1.0					
+slides	cv1	dlmo	3		15.0	False	1.0					
+frozen_ref	cv1	clock	20261213		99.0		1.0	1.25				
+frozen_ref	cv1	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	cv1	clock	20261213		14656.0				177.82794100389228	2.652		
+harmonic_ridge	cv1	dlmo	20261213		14656.0				1.0	2.475		
+timemachine	cv1	clock	20261213		37.0				4.81152634871785		0.01	354.0
+timemachine	cv1	dlmo	20261213		37.0				5.06758836473093		0.01	361.0
+tm_zscore	cv1	clock	20261213		37.0				0.816060469745904		0.01	37.0
+tm_zscore	cv1	dlmo	20261213		37.0				0.84788062380115		0.01	37.0
+tm_ratio_paper	cv1	clock	20261213		37.0				0.31		0.2	72.0
+tm_ratio_paper	cv1	dlmo	20261213		37.0				0.31		0.2	87.0
+ridge_tm37z	cv1	clock	20261213		37.0				177.82794100389228	2.371		
+ridge_tm37z	cv1	dlmo	20261213		37.0				100.0	2.289		
+schedule_only	cv2	clock	20261213	17.75								
+schedule_only	cv2	dlmo	20261213	17.93								
+slides	cv2	clock	1		15.0	False	-1.0					
+slides	cv2	dlmo	1		15.0	False	-1.0					
+slides	cv2	clock	2		15.0	False	-1.0					
+slides	cv2	dlmo	2		15.0	False	-1.0					
+slides	cv2	clock	3		15.0	False	1.0					
+slides	cv2	dlmo	3		15.0	False	1.0					
+frozen_ref	cv2	clock	20261213		99.0		1.0	1.25				
+frozen_ref	cv2	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	cv2	clock	20261213		14656.0				1000.0	2.707		
+harmonic_ridge	cv2	dlmo	20261213		14656.0				1.0	2.565		
+timemachine	cv2	clock	20261213		37.0				4.00649043229409		0.01	341.0
+timemachine	cv2	dlmo	20261213		37.0				5.44013305194426		0.01	368.0
+tm_zscore	cv2	clock	20261213		37.0				0.717993024058573		0.01	36.0
+tm_zscore	cv2	dlmo	20261213		37.0				0.822643383008019		0.01	37.0
+tm_ratio_paper	cv2	clock	20261213		37.0				0.31		0.2	70.0
+tm_ratio_paper	cv2	dlmo	20261213		37.0				0.31		0.2	81.0
+ridge_tm37z	cv2	clock	20261213		37.0				177.82794100389228	2.648		
+ridge_tm37z	cv2	dlmo	20261213		37.0				56.23413251903491	2.469		
+schedule_only	cv3	clock	20261213	17.58								
+schedule_only	cv3	dlmo	20261213	17.3								
+slides	cv3	clock	1		15.0	False	-1.0					
+slides	cv3	dlmo	1		15.0	False	-1.0					
+slides	cv3	clock	2		15.0	False	-1.0					
+slides	cv3	dlmo	2		15.0	False	-1.0					
+slides	cv3	clock	3		15.0	False	-1.0					
+slides	cv3	dlmo	3		15.0	False	-1.0					
+frozen_ref	cv3	clock	20261213		99.0		1.0	1.25				
+frozen_ref	cv3	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	cv3	clock	20261213		14656.0				3162.2776601683795	3.007		
+harmonic_ridge	cv3	dlmo	20261213		14656.0				1.0	2.91		
+timemachine	cv3	clock	20261213		37.0				5.10954498632404		0.01	344.0
+timemachine	cv3	dlmo	20261213		37.0				5.95333383674854		0.01	343.0
+tm_zscore	cv3	clock	20261213		37.0				0.600480918339403		0.05	35.0
+tm_zscore	cv3	dlmo	20261213		37.0				0.924868956971494		0.01	37.0
+tm_ratio_paper	cv3	clock	20261213		37.0				0.31		0.2	74.0
+tm_ratio_paper	cv3	dlmo	20261213		37.0				0.31		0.2	76.0
+ridge_tm37z	cv3	clock	20261213		37.0				177.82794100389228	2.59		
+ridge_tm37z	cv3	dlmo	20261213		37.0				177.82794100389228	2.66		
+schedule_only	cv4	clock	20261213	17.75								
+schedule_only	cv4	dlmo	20261213	17.93								
+slides	cv4	clock	1		15.0	False	-1.0					
+slides	cv4	dlmo	1		15.0	False	-1.0					
+slides	cv4	clock	2		15.0	False	-1.0					
+slides	cv4	dlmo	2		15.0	False	-1.0					
+slides	cv4	clock	3		15.0	False	1.0					
+slides	cv4	dlmo	3		15.0	False	1.0					
+frozen_ref	cv4	clock	20261213		99.0		1.0	1.25				
+frozen_ref	cv4	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	cv4	clock	20261213		14656.0				316.22776601683796	2.793		
+harmonic_ridge	cv4	dlmo	20261213		14656.0				1.0	2.825		
+timemachine	cv4	clock	20261213		37.0				5.83451214912182		0.01	319.0
+timemachine	cv4	dlmo	20261213		37.0				5.89392216927897		0.01	343.0
+tm_zscore	cv4	clock	20261213		37.0				1.02246586427509		0.01	37.0
+tm_zscore	cv4	dlmo	20261213		37.0				0.996353645494585		0.01	36.0
+tm_ratio_paper	cv4	clock	20261213		37.0				0.31		0.2	77.0
+tm_ratio_paper	cv4	dlmo	20261213		37.0				0.31		0.2	92.0
+ridge_tm37z	cv4	clock	20261213		37.0				177.82794100389228	2.824		
+ridge_tm37z	cv4	dlmo	20261213		37.0				100.0	2.67		
+schedule_only	GSE48113	clock	20261213	17.75								
+schedule_only	GSE48113	dlmo	20261213	17.3								
+slides	GSE48113	clock	1		15.0	False	-1.0					
+slides	GSE48113	dlmo	1		15.0	False	-1.0					
+slides	GSE48113	clock	2		15.0	False	-1.0					
+slides	GSE48113	dlmo	2		15.0	False	-1.0					
+slides	GSE48113	clock	3		15.0	False	1.0					
+slides	GSE48113	dlmo	3		15.0	False	1.0					
+frozen_ref	GSE48113	clock	20261213		99.0		1.0	1.25				
+frozen_ref	GSE48113	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	GSE48113	clock	20261213		14656.0				1.0	2.878		
+harmonic_ridge	GSE48113	dlmo	20261213		14656.0				1.0	2.323		
+timemachine	GSE48113	clock	20261213		37.0				1.77626833197548		0.03	206.0
+timemachine	GSE48113	dlmo	20261213		37.0				4.71926305450624		0.01	355.0
+tm_zscore	GSE48113	clock	20261213		37.0				0.480487237007951		0.05	33.0
+tm_zscore	GSE48113	dlmo	20261213		37.0				0.778458646885055		0.01	37.0
+tm_ratio_paper	GSE48113	clock	20261213		37.0				0.31		0.2	70.0
+tm_ratio_paper	GSE48113	dlmo	20261213		37.0				0.31		0.2	81.0
+ridge_tm37z	GSE48113	clock	20261213		37.0				177.82794100389228	2.592		
+ridge_tm37z	GSE48113	dlmo	20261213		37.0				100.0	2.367		
+frozen_ref_cohort	GSE48113	clock	20261213		99.0		1.0	1.25				
+frozen_ref_cohort	GSE48113	dlmo	20261213		99.0		1.0	1.25				
+schedule_only	GSE113883	clock	20261213	17.75								
+schedule_only	GSE113883	dlmo	20261213	17.3								
+slides	GSE113883	clock	1		15.0	False	-1.0					
+slides	GSE113883	dlmo	1		15.0	False	-1.0					
+slides	GSE113883	clock	2		15.0	False	-1.0					
+slides	GSE113883	dlmo	2		15.0	False	-1.0					
+slides	GSE113883	clock	3		15.0	False	1.0					
+slides	GSE113883	dlmo	3		15.0	False	1.0					
+frozen_ref	GSE113883	clock	20261213		99.0		1.0	1.25				
+frozen_ref	GSE113883	dlmo	20261213		99.0		1.0	1.25				
+harmonic_ridge	GSE113883	clock	20261213		14656.0				1000.0	2.815		
+harmonic_ridge	GSE113883	dlmo	20261213		14656.0				1.0	2.246		
+timemachine	GSE113883	clock	20261213		37.0				4.03104555910826		0.01	343.0
+timemachine	GSE113883	dlmo	20261213		37.0				5.17938537635759		0.01	351.0
+tm_zscore	GSE113883	clock	20261213		37.0				0.71680220934507		0.01	37.0
+tm_zscore	GSE113883	dlmo	20261213		37.0				0.854357403943743		0.01	37.0
+tm_ratio_paper	GSE113883	clock	20261213		37.0				0.31		0.2	70.0
+tm_ratio_paper	GSE113883	dlmo	20261213		37.0				0.31		0.2	81.0
+ridge_tm37z	GSE113883	clock	20261213		37.0				177.82794100389228	2.618		
+ridge_tm37z	GSE113883	dlmo	20261213		37.0				100.0	2.447		
+frozen_ref_cohort	GSE113883	clock	20261213		99.0		1.0	1.25				
+frozen_ref_cohort	GSE113883	dlmo	20261213		99.0		1.0	1.25				

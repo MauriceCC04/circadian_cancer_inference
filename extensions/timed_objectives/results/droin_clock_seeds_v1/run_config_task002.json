@@ -1,0 +1,133 @@
+{
+ "command": [
+  "extensions/timed_objectives/benchmark.py",
+  "--source",
+  "droin",
+  "--out",
+  "extensions/timed_objectives/results/droin_v1",
+  "--task-index",
+  "2",
+  "--task-count",
+  "4",
+  "--workers",
+  "8",
+  "--gene-sets",
+  "clock",
+  "--seeds",
+  "1",
+  "2",
+  "3",
+  "--out",
+  "extensions/timed_objectives/results/droin_clock_seeds_v1"
+ ],
+ "args": {
+  "source": "droin",
+  "archive": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "out": "extensions/timed_objectives/results/droin_clock_seeds_v1",
+  "scenarios": "['balanced', 'half_cycle', 'dominant']",
+  "gene_sets": "['clock']",
+  "poolings": "['single', 'random', 'knn']",
+  "objectives": "['cyclops_uniformity', 'cyclops_plain', 'cosine_l1', 'distance_preserving']",
+  "seeds": "[1, 2, 3]",
+  "k": "50",
+  "n_screen": "100",
+  "minor_cap": "100",
+  "permutations": "999",
+  "epochs": "200",
+  "restarts": "3",
+  "uniformity_weight": "0.1",
+  "distance_weight": "1.0",
+  "workers": "8",
+  "task_index": "2",
+  "task_count": "4"
+ },
+ "source": "GSE145197 (/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar)",
+ "mice": [
+  {
+   "mouse": "GSM4308343",
+   "title": "ZT00A",
+   "zt": 0,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308344",
+   "title": "ZT00B",
+   "zt": 0,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308345",
+   "title": "ZT00C",
+   "zt": 0,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308346",
+   "title": "ZT06A",
+   "zt": 6,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308347",
+   "title": "ZT06B",
+   "zt": 6,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308348",
+   "title": "ZT12A",
+   "zt": 12,
+   "cells": 418
+  },
+  {
+   "mouse": "GSM4308349",
+   "title": "ZT12B",
+   "zt": 12,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308350",
+   "title": "ZT12C",
+   "zt": 12,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308351",
+   "title": "ZT18A",
+   "zt": 18,
+   "cells": 500
+  },
+  {
+   "mouse": "GSM4308352",
+   "title": "ZT18B",
+   "zt": 18,
+   "cells": 500
+  }
+ ],
+ "cells": 4918,
+ "genes": 8426,
+ "fit_config_defaults": {
+  "objective": "cyclops_uniformity",
+  "epochs": 200,
+  "batch_size": 256,
+  "learning_rate": 0.003,
+  "uniformity_weight": 0.1,
+  "temperature": 2.0,
+  "distance_weight": 1.0,
+  "distance_bandwidth": 1.0,
+  "restarts": 3,
+  "seed": 20261203,
+  "radius_epsilon": 1e-08,
+  "gradient_clip": 10.0,
+  "evaluation_size": 512,
+  "evaluation_every": 10,
+  "variance_epsilon": 1e-12
+ },
+ "git_commit": "",
+ "git_dirty_in_extension": false,
+ "python": "3.12.16",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "scipy": "1.15.3",
+ "platform": "Linux-5.14.0-687.5.3.el9_8.x86_64-x86_64-with-glibc2.34"
+}

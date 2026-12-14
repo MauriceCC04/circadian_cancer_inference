@@ -1,0 +1,529 @@
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/methods.py:106: RuntimeWarning: divide by zero encountered in matmul
+  resid = xc - design @ coef
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/methods.py:106: RuntimeWarning: overflow encountered in matmul
+  resid = xc - design @ coef
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/methods.py:106: RuntimeWarning: invalid value encountered in matmul
+  resid = xc - design @ coef
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: divide by zero encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: overflow encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: invalid value encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: divide by zero encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: overflow encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: invalid value encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: divide by zero encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: overflow encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: invalid value encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: divide by zero encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: overflow encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: invalid value encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: divide by zero encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: overflow encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: invalid value encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: divide by zero encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: overflow encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: invalid value encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: divide by zero encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: overflow encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: invalid value encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: divide by zero encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: overflow encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: invalid value encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:117: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: divide by zero encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: overflow encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:119: RuntimeWarning: invalid value encountered in matmul
+  reconstruction = z @ params["decoder_weight"] + params["decoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: divide by zero encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: overflow encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:124: RuntimeWarning: invalid value encountered in matmul
+  "decoder_weight": z.T @ predicted_gradient,
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: divide by zero encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: overflow encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:127: RuntimeWarning: invalid value encountered in matmul
+  gz = predicted_gradient @ params["decoder_weight"].T
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: divide by zero encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: overflow encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/census_cyclops/model.py:137: RuntimeWarning: invalid value encountered in matmul
+  gradient["encoder_weight"] = x.T @ gu
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: divide by zero encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: overflow encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/timed_objectives/objectives.py:92: RuntimeWarning: invalid value encountered in matmul
+  u = x @ params["encoder_weight"] + params["encoder_bias"]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: divide by zero encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: overflow encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: invalid value encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: divide by zero encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: overflow encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:382: RuntimeWarning: invalid value encountered in matmul
+  coefs = [vt.T @ ((s / (s ** 2 + lam))[:, None] * uty) for lam in lambdas]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: divide by zero encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: overflow encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:381: RuntimeWarning: invalid value encountered in matmul
+  uty = u.T @ (Y - ym)
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: divide by zero encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: overflow encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/independent.py:387: RuntimeWarning: invalid value encountered in matmul
+  yy = zz @ coefs[j] + ym
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: divide by zero encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: overflow encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/single.py:56: RuntimeWarning: invalid value encountered in matmul
+  score = 2 * np.asarray(xc, float) @ r.T - (r ** 2).sum(1)[None, :]
+[GSE113883] train 221 draws / 24 donors, test 153 / 11; genes 19541
+  schedule_only seed 20261213: clock 6.38 h, dlmo 6.04 h (25.1 s)
+  slides seed 1: clock 6.46 h, dlmo 6.32 h (27.7 s)
+  slides seed 2: clock 6.40 h, dlmo 6.26 h (1.3 s)
+  slides seed 3: clock 6.38 h, dlmo 6.24 h (1.4 s)
+  frozen_ref seed 20261213: clock 6.60 h, dlmo 6.52 h (26.6 s)
+  harmonic_ridge seed 20261213: clock 5.28 h, dlmo 6.24 h (124.0 s)
+  timemachine seed 20261213: clock 3.73 h, dlmo 3.52 h (9.6 s)
+  tm_zscore seed 20261213: clock 4.31 h, dlmo 4.11 h (6.6 s)
+  tm_ratio_paper seed 20261213: clock 3.92 h, dlmo 3.00 h (5.7 s)
+  ridge_tm37z seed 20261213: clock 4.28 h, dlmo 3.97 h (54.0 s)
+  frozen_ref_cohort seed 20261213:  (29.5 s)
+           arm     group endpoint  donors  mae_hours  one_draw_mean  one_draw_lo  one_draw_hi  seed_min  seed_max  seeds
+    frozen_ref GSE113883    clock      11       6.60           7.07         4.87         8.88      6.60      6.60      1
+    frozen_ref GSE113883     dlmo      11       6.52           7.12         5.17         9.04      6.52      6.52      1
+harmonic_ridge GSE113883    clock      11       5.28           4.85         3.02         7.46      5.28      5.28      1
+harmonic_ridge GSE113883     dlmo      11       6.24           6.84         5.08         8.57      6.24      6.24      1
+   ridge_tm37z GSE113883    clock      11       4.28           4.10         2.48         6.01      4.28      4.28      1
+   ridge_tm37z GSE113883     dlmo      11       3.97           3.78         2.22         5.61      3.97      3.97      1
+ schedule_only GSE113883    clock      11       6.38           6.75         4.29         8.67      6.38      6.38      1
+ schedule_only GSE113883     dlmo      11       6.04           5.93         4.00         7.20      6.04      6.04      1
+        slides GSE113883    clock      11       6.41           6.81         4.26         8.79      6.38      6.46      3
+        slides GSE113883     dlmo      11       6.27           6.37         4.12         7.88      6.24      6.32      3
+   timemachine GSE113883    clock      11       3.73           3.68         2.20         5.49      3.73      3.73      1
+   timemachine GSE113883     dlmo      11       3.52           3.40         2.19         5.04      3.52      3.52      1
+tm_ratio_paper GSE113883    clock      11       3.92           3.83         2.77         5.92      3.92      3.92      1
+tm_ratio_paper GSE113883     dlmo      11       3.00           3.01         2.00         4.79      3.00      3.00      1
+     tm_zscore GSE113883    clock      11       4.31           4.11         2.48         6.03      4.31      4.31      1
+     tm_zscore GSE113883     dlmo      11       4.11           3.87         2.29         5.76      4.11      4.11      1
+    group endpoint            arm         versus  arm_mae  versus_mae  difference_hours  ci_low  ci_high  donors_better  donors
+GSE113883    clock     frozen_ref  schedule_only     6.60        6.38              0.22    0.10     0.37              2      11
+GSE113883    clock harmonic_ridge  schedule_only     5.28        6.38             -1.10   -1.27    -0.96             11      11
+GSE113883    clock    ridge_tm37z  schedule_only     4.28        6.38             -2.10   -2.35    -1.82             11      11
+GSE113883    clock         slides  schedule_only     6.41        6.38              0.03    0.02     0.05              1      11
+GSE113883    clock    timemachine  schedule_only     3.73        6.38             -2.65   -3.04    -2.24             11      11
+GSE113883    clock tm_ratio_paper  schedule_only     3.92        6.38             -2.46   -2.87    -2.14             11      11
+GSE113883    clock      tm_zscore  schedule_only     4.31        6.38             -2.07   -2.32    -1.80             11      11
+GSE113883    clock    timemachine     frozen_ref     3.73        6.60             -2.87   -3.33    -2.39             11      11
+GSE113883    clock    timemachine harmonic_ridge     3.73        5.28             -1.55   -1.98    -1.10             11      11
+GSE113883    clock harmonic_ridge     frozen_ref     5.28        6.60             -1.32   -1.50    -1.13             11      11
+GSE113883    clock      tm_zscore    timemachine     4.31        3.73              0.58    0.36     0.84              0      11
+GSE113883    clock tm_ratio_paper    timemachine     3.92        3.73              0.19   -0.30     0.67              4      11
+GSE113883    clock    ridge_tm37z    timemachine     4.28        3.73              0.55    0.35     0.80              0      11
+GSE113883    clock         slides    timemachine     6.41        3.73              2.68    2.26     3.08              0      11
+GSE113883     dlmo     frozen_ref  schedule_only     6.52        6.04              0.48    0.25     0.73              2      11
+GSE113883     dlmo harmonic_ridge  schedule_only     6.24        6.04              0.20   -0.17     0.57              4      11
+GSE113883     dlmo    ridge_tm37z  schedule_only     3.97        6.04             -2.07   -2.35    -1.80             11      11
+GSE113883     dlmo         slides  schedule_only     6.27        6.04              0.23    0.18     0.28              0      11
+GSE113883     dlmo    timemachine  schedule_only     3.52        6.04             -2.51   -2.93    -2.09             11      11
+GSE113883     dlmo tm_ratio_paper  schedule_only     3.00        6.04             -3.04   -3.43    -2.67             11      11
+GSE113883     dlmo      tm_zscore  schedule_only     4.11        6.04             -1.93   -2.17    -1.69             11      11
+GSE113883     dlmo    timemachine     frozen_ref     3.52        6.52             -3.00   -3.40    -2.54             11      11
+GSE113883     dlmo    timemachine harmonic_ridge     3.52        6.24             -2.71   -3.14    -2.22             11      11
+GSE113883     dlmo harmonic_ridge     frozen_ref     6.24        6.52             -0.29   -0.43    -0.15              9      11
+GSE113883     dlmo      tm_zscore    timemachine     4.11        3.52              0.58    0.35     0.82              0      11
+GSE113883     dlmo tm_ratio_paper    timemachine     3.00        3.52             -0.52   -0.80    -0.25             10      11
+GSE113883     dlmo    ridge_tm37z    timemachine     3.97        3.52              0.44    0.24     0.66              1      11
+GSE113883     dlmo         slides    timemachine     6.27        3.52              2.75    2.30     3.16              0      11
+              arm    target endpoint        alone  daytime  full_cohort_n  daytime_n
+    schedule_only GSE113883    clock 0.000000e+00    0.000            153         89
+    schedule_only GSE113883     dlmo 0.000000e+00    0.000            153         89
+           slides GSE113883    clock 0.000000e+00    0.000            153         89
+           slides GSE113883     dlmo 0.000000e+00    0.000            153         89
+       frozen_ref GSE113883    clock 0.000000e+00    0.000            153         89
+       frozen_ref GSE113883     dlmo 0.000000e+00    0.000            153         89
+   harmonic_ridge GSE113883    clock 1.421085e-14    0.000            153         89
+   harmonic_ridge GSE113883     dlmo 3.197442e-14    0.000            153         89
+      timemachine GSE113883    clock 0.000000e+00    0.000            153         89
+      timemachine GSE113883     dlmo 0.000000e+00    0.000            153         89
+        tm_zscore GSE113883    clock 0.000000e+00    0.000            153         89
+        tm_zscore GSE113883     dlmo 0.000000e+00    0.000            153         89
+   tm_ratio_paper GSE113883    clock 0.000000e+00    0.000            153         89
+   tm_ratio_paper GSE113883     dlmo 0.000000e+00    0.000            153         89
+      ridge_tm37z GSE113883    clock 1.776357e-15    0.000            153         89
+      ridge_tm37z GSE113883     dlmo 3.552714e-15    0.000            153         89
+frozen_ref_cohort GSE113883    clock 1.200000e+01    3.125            153         89
+frozen_ref_cohort GSE113883     dlmo 1.200000e+01    3.125            153         89
+Empty DataFrame
+Columns: []
+Index: []
+VERDICT: no decision (clock): GSE48113 not in this run
+VERDICT: no decision (dlmo): GSE48113 not in this run
+real 353.04
+user 344.88
+sys 6.56

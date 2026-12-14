@@ -1,0 +1,7 @@
+scenario	arm	mice	mouse_mae_registered	mouse_mae_absolute	cell_mae	cell_median	median_rho_depth	median_rho_zonation	sigma_data_hours	cover50	cover90	sigma_tech_hours	sigma_bio_hours	sim_cell_err_mean	kappa	gap_zt0_zt6_hours	R_mouse_predictions	gap_readout
+balanced	slides	10	3.371		4.603	3.862	0.03881	-0.04255	5.113									
+balanced	nb_ref	10	0.8924	0.7587	2.456	1.752	-0.006092	-0.03795	2.746	0.5059	0.9028	2.968	0	2.419	1			
+balanced	nb_ref_zon	10	0.9017	0.7831	2.473	1.707	-0.01077	-0.09784	2.712	0.4993	0.899	2.884	0	2.412	1			
+half_cycle	slides	5	3.311		4.936	4.719	0.01372	-0.03425	5.265							-11.19	0.2103	pred_registered
+half_cycle	nb_ref	5	2.818	2.472	3.836	3.406	-0.05323	0.05258	3.304	0.5075	0.8981	3.036	1.421	2.373	1	10.91	0.2264	pred_absolute
+half_cycle	nb_ref_zon	5	2.861	2.455	3.832	3.456	-0.04917	-0.1192	3.284	0.4982	0.8984	2.97	1.564	2.331	1	10.9	0.2313	pred_absolute

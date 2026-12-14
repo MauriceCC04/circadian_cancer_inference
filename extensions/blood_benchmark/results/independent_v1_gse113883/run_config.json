@@ -1,0 +1,117 @@
+{
+  "command": [
+    "extensions/blood_benchmark/independent.py",
+    "run",
+    "--source",
+    "geo",
+    "--only-target",
+    "GSE113883",
+    "--out",
+    "extensions/blood_benchmark/results/independent_v1_gse113883"
+  ],
+  "git_commit": "f9ec860d58c78f8ca4bd51140d32ca6eb0e85dfe",
+  "uncommitted_changes_in_dir": true,
+  "config": {
+    "seed": 20261213,
+    "folds": 5,
+    "slides_seeds": [
+      1,
+      2,
+      3
+    ],
+    "cyclops_epochs": 300,
+    "rscript": "Rscript",
+    "tm_dir": "/Users/cameroncaputa/circadian_cancer_inference_publish/extensions/blood_benchmark/external/TimeMachine",
+    "draws": 20
+  },
+  "tm_genes_used": [
+    "SERTAD1",
+    "ZNF101",
+    "PHF21A",
+    "STMN3",
+    "GNG2",
+    "IL1B",
+    "IL13RA1",
+    "NR1D1",
+    "IRS2",
+    "FKBP5",
+    "ID3",
+    "UBE2B",
+    "ZNF438",
+    "CLEC4E",
+    "ITGA6",
+    "DDIT4",
+    "DUSP1",
+    "STEAP4",
+    "GHRL",
+    "NR1D2",
+    "NELL2",
+    "AK5",
+    "FOSL2",
+    "DHRS13",
+    "MPPE1",
+    "CYB561",
+    "CAMKK1",
+    "PER1",
+    "AVIL",
+    "SMAP2",
+    "CDC42EP2",
+    "NUDT5",
+    "EPHX2",
+    "MKNK2",
+    "SFXN2",
+    "SESN2",
+    "PRRG4"
+  ],
+  "timemachine_commit": "122d095d147557e20842cca55eb454d42b589375",
+  "timemachine_sha256": {
+    "TimeStampFns.R": "5e67df0533d83be5f16ac32f7dade6ff092a77b199a1023cc5a227cde4395609",
+    "cycling_list.RData": "8a7cb47425c4c7f41b282c23f4d80f3397e62f6f5de2c1f5fba011be80d33fba"
+  },
+  "python": "3.12.10",
+  "r": "R version 4.6.2 (2026-10-29) 5.2",
+  "seconds": 351.5,
+  "code_sha256": {
+    "independent.py": "74e9780045e1c1d1907f74a72fd917c1d5372c77efe969ece238e602e27ddf71",
+    "timemachine.R": "1b9f199e04cf55c629e9fa00ea6a3ddc9541ceab6444a3be4702fd093402d9ef",
+    "single.py": "c07cd31d5a7f06c72208fbdff8909c5cb05f886ee82915abd6167103b7338ecb",
+    "run_blood.py": "3229beeac86b74580b2ce3c6c4ef14ecf46e9d9e3579c361bb77e68397733b5b",
+    "methods.py": "709a9f30955d3ee8f5b68c6ba890257710557d0469c7f297adeb92d9b75f913e",
+    "loaders.py": "43bc1130cde1bb136fd3dcab8ebf189ab5696c509373932b219e988b769f7bed"
+  },
+  "data_sha256": {
+    "GPL10379_family.soft.gz": "e07349c6d2f55693f2bcc44e9b9e48420e971d2eac1f54fc61272356e91ce00f",
+    "GPL15331_family.soft.gz": "7d7a4c24586489dd3c4b77cbe50daea3eeb510240402eb765b83765476979939",
+    "GSE113883_TPM_processed_data.txt.gz": "0546e6bf916f3928668004b7c72be703473594155f67e4642590dd7aacda5d9b",
+    "GSE39445_series_matrix.txt.gz": "e7b4abce3b619f5a9df58611613d6ab14b636f1c148ed2032e4cf74d9c81ba42",
+    "GSE48113_series_matrix.txt.gz": "6a1991afcd58f862446692fc1dca7ffd437910a8a725af8f2b59c100a1771500",
+    "GSE56931_series_matrix.txt.gz": "cd20a18fbfb55eb9663ec1a2e8a847eb5b85808979d0fd84f89c6f952c0a5330"
+  },
+  "tm_meta_sha256": "caee2fa502bd1760ae474e38f81ac00c31bc926b872ee3b5db6e695a6e90f816",
+  "notes": {
+    "GSE39445": {
+      "control_samples": 221,
+      "donors": 24,
+      "dlmo_available": 181,
+      "clock_vs_timemachine_localtime_max_h": 3.552713678800501e-14
+    },
+    "GSE48113": {
+      "control_samples": 145,
+      "donors": 22,
+      "dlmo_available": 125,
+      "clock_vs_timemachine_localtime_max_h": 3.552713678800501e-14
+    },
+    "GSE113883": {
+      "tpm_columns": 153,
+      "matched_to_timemachine": 153,
+      "donors": 11,
+      "genes": 56502,
+      "timemachine_genes_present": 37
+    }
+  },
+  "primary": "GSE48113",
+  "verdicts": [
+    "no decision (clock): GSE48113 not in this run",
+    "no decision (dlmo): GSE48113 not in this run"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "command": [
+  "extensions/timed_objectives/expand.py",
+  "--source",
+  "droin",
+  "--out",
+  "extensions/timed_objectives/results/droin_expand_v1"
+ ],
+ "args": {
+  "source": "droin",
+  "archive": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "clock_reference": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/timed_objectives/atger_clock_reference.tsv",
+  "wide_reference": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/timed_objectives/atger_rhythmic_reference.tsv",
+  "out": "extensions/timed_objectives/results/droin_expand_v1",
+  "seed": "20261203",
+  "permutations": "999"
+ },
+ "source": "GSE145197 (/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar)",
+ "cells": 4918,
+ "genes": 8426,
+ "python": "3.12.16",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "scipy": "1.15.3"
+}

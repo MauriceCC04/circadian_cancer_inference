@@ -1,0 +1,7 @@
+design	sources	target	panel	estimator	samples	subjects	median_n_genes	mae_hours	median_ae_hours	bias_hours	mae_after_bias_hours	error_circular_sd_hours	median_subject_consistency_R	null_median_mae_hours	permutation_p	median_amplitude_vs_reference
+within	epidermis	epidermis	clock	projection	79	20	16	1.855	1.477	-0.1218	1.86	2.367	0.9624	5.996	0.001	1.156
+within	epidermis	epidermis	clock	anchored	79	20	16	1.892	1.467	-0.03013	1.895	2.441	0.9602	5.986	0.001	
+within	epidermis	epidermis	top30	projection	79	20	30	1.924	1.586	-0.1264	1.937	2.468	0.9495	5.979	0.001	1.095
+within	epidermis	epidermis	top30	anchored	79	20	30	2.128	1.833	-0.1498	2.15	2.734	0.9583	5.971	0.001	
+within	epidermis	epidermis	top100	projection	79	20	100	1.87	1.477	-0.2144	1.886	2.469	0.964	5.981	0.001	1.1
+within	epidermis	epidermis	top100	anchored	79	20	100	1.914	1.467	-0.08759	1.932	2.54	0.9608	5.962	0.001	

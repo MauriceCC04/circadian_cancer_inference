@@ -1,0 +1,107 @@
+{
+ "command": [
+  "extensions/timed_objectives/anchored.py",
+  "--source",
+  "droin",
+  "--out",
+  "extensions/timed_objectives/results/droin_anchored_v1"
+ ],
+ "args": {
+  "source": "droin",
+  "archive": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar",
+  "reference": "/mnt/beegfsstudents/home/3202029/buffa_timed/extensions/timed_objectives/atger_clock_reference.tsv",
+  "min_r2": "0.5",
+  "out": "extensions/timed_objectives/results/droin_anchored_v1",
+  "k": "50",
+  "seed": "20261203",
+  "permutations": "999"
+ },
+ "source": "GSE145197 (/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/GSE145197/GSE145197_RAW.tar)",
+ "reference": [
+  {
+   "gene": "ARNTL",
+   "a_ln": 1.458,
+   "b_ln": -0.742267,
+   "amplitude_ln": 1.63607,
+   "peak_zt": 22.2013,
+   "partial_r2": 0.841548
+  },
+  {
+   "gene": "CLOCK",
+   "a_ln": 0.43734,
+   "b_ln": -0.0679862,
+   "amplitude_ln": 0.442593,
+   "peak_zt": 23.4109,
+   "partial_r2": 0.770269
+  },
+  {
+   "gene": "PER1",
+   "a_ln": -1.23323,
+   "b_ln": -0.302194,
+   "amplitude_ln": 1.26972,
+   "peak_zt": 12.9179,
+   "partial_r2": 0.735315
+  },
+  {
+   "gene": "PER2",
+   "a_ln": -0.862286,
+   "b_ln": -0.719838,
+   "amplitude_ln": 1.12326,
+   "peak_zt": 14.657,
+   "partial_r2": 0.804377
+  },
+  {
+   "gene": "CRY1",
+   "a_ln": 0.281086,
+   "b_ln": -0.866124,
+   "amplitude_ln": 0.910594,
+   "peak_zt": 19.1987,
+   "partial_r2": 0.884493
+  },
+  {
+   "gene": "CRY2",
+   "a_ln": -0.329872,
+   "b_ln": -0.00693415,
+   "amplitude_ln": 0.329944,
+   "peak_zt": 12.0803,
+   "partial_r2": 0.687472
+  },
+  {
+   "gene": "NR1D1",
+   "a_ln": -0.578278,
+   "b_ln": 2.01666,
+   "amplitude_ln": 2.09793,
+   "peak_zt": 7.06669,
+   "partial_r2": 0.882424
+  },
+  {
+   "gene": "NR1D2",
+   "a_ln": -0.90161,
+   "b_ln": 0.618547,
+   "amplitude_ln": 1.09339,
+   "peak_zt": 9.7032,
+   "partial_r2": 0.807528
+  },
+  {
+   "gene": "DBP",
+   "a_ln": -1.94659,
+   "b_ln": 1.0211,
+   "amplitude_ln": 2.19815,
+   "peak_zt": 10.1547,
+   "partial_r2": 0.877478
+  },
+  {
+   "gene": "NFIL3",
+   "a_ln": 0.587466,
+   "b_ln": -0.373211,
+   "amplitude_ln": 0.69599,
+   "peak_zt": 21.8382,
+   "partial_r2": 0.696536
+  }
+ ],
+ "cells": 4918,
+ "python": "3.12.16",
+ "numpy": "1.26.4",
+ "pandas": "2.2.3",
+ "scipy": "1.15.3"
+}

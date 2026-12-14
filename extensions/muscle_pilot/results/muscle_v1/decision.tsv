@@ -1,0 +1,8 @@
+rule	arm	reference	diff_6_times	ci_low	ci_high	passes_6_times	passes_both_3_time_designs
+A	chiral_crg	slides	0.4366	-0.3874	1.343	False	False
+B	chiral_panel	clock_panel	0.1939	0.03068	0.3883	False	False
+info	chiral_crg	clock_panel_crg	0.4569	-0.4426	1.325	False	False
+info	clock_panel_crg	clock_panel	0.3035	-0.4198	1.161	False	False
+info	slides_crg	slides	-0.1186	-0.7357	0.5369	False	False
+info	clock_seed	clock_panel	-0.1585	-0.5118	0.156	False	False
+info	slides	clock_panel	0.3239	-0.425	1.05	False	False

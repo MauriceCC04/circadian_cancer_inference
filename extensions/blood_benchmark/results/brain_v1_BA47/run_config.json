@@ -1,0 +1,72 @@
+{
+  "command": [
+    "extensions/blood_benchmark/brain.py",
+    "--source",
+    "geo",
+    "--region",
+    "BA47",
+    "--arms",
+    "supervised_ref",
+    "hybrid_datadriven",
+    "cyclops_seed",
+    "cyclops_supgenes",
+    "clock_pca",
+    "penn",
+    "--out",
+    "extensions/blood_benchmark/results/brain_v1_BA47"
+  ],
+  "git_commit": "fffafc5563ce02974d79ba0e71e87619938e68cc",
+  "args": {
+    "source": "geo",
+    "check": "False",
+    "data": "/Users/cameroncaputa/circadian_cancer_inference_publish/slides_reproduction/data/brain",
+    "region": "BA47",
+    "arms": "['supervised_ref', 'hybrid_datadriven', 'cyclops_seed', 'cyclops_supgenes', 'clock_pca', 'penn']",
+    "sizes": "[20, 40, 80, 0]",
+    "reps": "5",
+    "seeds": "[1, 2, 3]",
+    "folds": "5",
+    "permutations": "199",
+    "cyclops_epochs": "300",
+    "seed": "20261213",
+    "out": "extensions/blood_benchmark/results/brain_v1_BA47"
+  },
+  "config": {
+    "n_genes": 100,
+    "iterations": 5,
+    "shrink": 1.0,
+    "n_cyclers": 200,
+    "cyclops_epochs": 300,
+    "seed": 1,
+    "min_mean_quantile": 0.25
+  },
+  "python": "3.12.10",
+  "seconds": 1911.1,
+  "code_sha256": {
+    "brain.py": "a127d50c9dafc0b3c6333c98728430637c14db6d6c5636c164826723ae9dc167",
+    "single.py": "c07cd31d5a7f06c72208fbdff8909c5cb05f886ee82915abd6167103b7338ecb",
+    "methods.py": "709a9f30955d3ee8f5b68c6ba890257710557d0469c7f297adeb92d9b75f913e"
+  },
+  "data_sha256": {
+    "GSE71620_series_matrix.txt.gz": "d1b0daf2c4351eed6d0c66b091b8cc78368c40070efb79a369764e6b392f668b",
+    "GPL11532_family.soft.gz": "d68dc33319f98b3178725e586abaeee0db84df565b9104f1a02bd2651e4efb7b"
+  },
+  "donors": 146,
+  "note": {
+    "platform_symbol_column": "gene_assignment",
+    "probes_matched": "22148",
+    "samples_dropped": "0",
+    "genes": "20254",
+    "platform_file": "GPL11532_family.soft.gz",
+    "tod_key": "tod",
+    "region_key": "tissue",
+    "region": "BA47",
+    "region_samples": "210",
+    "untimed_dropped": "64"
+  },
+  "verdict": "STOP: B1 supervised_ref beats cyclops_seed by >= 0.5 h, CI < 0; B1 supervised_ref beats clock_pca by >= 0.5 h, CI < 0",
+  "info": [
+    "learning curve (error h by training donors):\narm         clock_pca  cyclops_seed  cyclops_supgenes  hybrid_datadriven  penn  supervised_ref\nsize_label                                                                                    \n20               4.24          5.00              5.45               5.71  4.89            5.34\n40               4.25          4.56              5.02               5.62  4.89            4.39\n80               3.92          4.23              4.53               5.70  4.66            3.61\nall              3.91          3.62              3.98               5.80  4.66            3.35",
+    "D1 data-driven screen at full size: supervised_ref - hybrid_datadriven = -2.44 h [-3.13, -1.76]; the screen 'catches up' if this CI includes values > -0.5"
+  ]
+}

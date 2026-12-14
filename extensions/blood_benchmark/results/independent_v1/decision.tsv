@@ -1,0 +1,9 @@
+endpoint	arm	mae_hours	structural_max_h	structural_pass	mae_le_3h	vs_schedule	vs_schedule_ci_high	beats_schedule	qualifies	adopted
+clock	slides	5.3024251238480336	0.0	True	False	-0.24869680977389974	0.19044077215442523	False	False	False
+clock	frozen_ref	3.985794304745903	0.0	True	False	-1.5653276288760316	-0.9543521785130278	True	False	False
+clock	harmonic_ridge	2.913659133057676	5.5067062021407764e-14	True	True	-2.6374628005642577	-2.248608010745517	True	True	True
+clock	timemachine	2.7446529568773355	0.0	True	True	-2.806468976744598	-2.2195858795716523	True	True	False
+dlmo	slides	5.1823436921009485	0.0	True	False	-0.7206554724771632	-0.1864975393451197	True	False	False
+dlmo	frozen_ref	3.8063781600918913	0.0	True	False	-2.0966210044862206	-1.3504865982109828	True	False	False
+dlmo	harmonic_ridge	2.783364760370406	2.6645352591003757e-14	True	True	-3.119634404207706	-2.5917156793429683	True	True	True
+dlmo	timemachine	2.8103953893217497	0.0	True	True	-3.0926037752563627	-2.431399228860153	True	True	False

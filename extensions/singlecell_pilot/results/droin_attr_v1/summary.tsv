@@ -1,0 +1,12 @@
+arm	mice	genes_median	mouse_mae_absolute	mouse_mae_registered	cell_mae	gap_zt6_minus_zt0	kappa_median	seconds_total
+slides	10	15		3.371	4.603	-10.59		1256
+nb_ref	10	100	0.7587	0.8924	2.456	6.739	1	54.7
+nb_clock	10	10	2.705	5.541	5.682	7.654	1	13.7
+nb_top10	10	10	1.527	1.733	3.927	9.066	1	7.5
+slides_ref	10	100		2.881	4.69	-11.94		1311
+nb_pseudobulk	10	100	0.832	0.893		6.486	1	0
+gauss_pseudobulk	10	100	5.137	8.794		-1.499	1	0
+nb_fitamp	10	100	0.7573	0.7323	2.196	7.223	0.5	105.1
+nb_cohortmean	10	100	0.7846	0.812	2.414	7.456	1	6.8
+nb_ref_s2	10	100	0.7627	0.9064	2.461	6.638	1	54.1
+nb_ref_s3	10	100	0.7709	0.8941	2.467	6.767	1	54.3

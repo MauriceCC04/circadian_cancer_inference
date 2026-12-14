@@ -1,0 +1,55 @@
+{
+ "command": [
+  "extensions/human_transfer/human_transfer.py",
+  "--source",
+  "synthetic",
+  "--permutations",
+  "199",
+  "--out",
+  "extensions/human_transfer/results/synthetic_smoke"
+ ],
+ "args": {
+  "source": "synthetic",
+  "data": "/home/claude/repo/slides_reproduction/data/human_timed",
+  "skip": "[]",
+  "min_r2": "0.3",
+  "min_expression_quantile": "0.25",
+  "permutations": "199",
+  "seed": "20261211",
+  "out": "extensions/human_transfer/results/synthetic_smoke"
+ },
+ "datasets": [
+  {
+   "tissue": "epidermis",
+   "samples": 80,
+   "subjects": 20,
+   "samples_per_subject": "4-4",
+   "genes": 400,
+   "hours": "0.0,6.0,12.0,18.0",
+   "source": "synthetic"
+  },
+  {
+   "tissue": "dermis",
+   "samples": 80,
+   "subjects": 20,
+   "samples_per_subject": "4-4",
+   "genes": 400,
+   "hours": "0.0,6.0,12.0,18.0",
+   "source": "synthetic"
+  },
+  {
+   "tissue": "muscle",
+   "samples": 60,
+   "subjects": 10,
+   "samples_per_subject": "6-6",
+   "genes": 400,
+   "hours": "0.0,4.0,8.0,12.0,16.0,20.0",
+   "source": "synthetic"
+  }
+ ],
+ "universe_genes": 169,
+ "load_warnings": [],
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5"
+}

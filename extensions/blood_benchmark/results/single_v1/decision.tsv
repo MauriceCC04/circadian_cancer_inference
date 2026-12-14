@@ -1,0 +1,5 @@
+check	passes	value
+S1 hybrid beats cyclops by >= 0.5 h, CI < 0	False	0.6270680209003473
+S1 hybrid beats slides by >= 0.5 h, CI < 0	False	0.9285084885191047
+S2 hybrid beats the time-permutation null, p <= 0.05	False	0.293
+S3 transfer error <= CV error + 0.5 h	True	-0.29097145345496767

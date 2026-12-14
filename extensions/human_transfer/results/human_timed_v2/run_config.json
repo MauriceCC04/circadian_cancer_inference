@@ -1,0 +1,48 @@
+{
+ "command": [
+  "extensions/human_transfer/human_transfer.py",
+  "--source",
+  "geo",
+  "--out",
+  "extensions/human_transfer/results/human_timed_v2"
+ ],
+ "args": {
+  "source": "geo",
+  "data": "/mnt/beegfsstudents/home/3202029/buffa_timed/slides_reproduction/data/human_timed",
+  "skip": "[]",
+  "min_r2": "0.3",
+  "min_expression_quantile": "0.25",
+  "permutations": "999",
+  "seed": "20261211",
+  "out": "extensions/human_transfer/results/human_timed_v2"
+ },
+ "datasets": [
+  {
+   "tissue": "epidermis",
+   "samples": 79,
+   "subjects": 20,
+   "samples_per_subject": "3-4",
+   "genes": 19041,
+   "hours": "0.0,6.0,12.0,18.0",
+   "source": "GSE112660_series_matrix.txt.gz + GPL13667_family.soft.gz"
+  },
+  {
+   "tissue": "dermis",
+   "samples": 79,
+   "subjects": 20,
+   "samples_per_subject": "3-4",
+   "genes": 19041,
+   "hours": "0.0,6.0,12.0,18.0",
+   "source": "GSE139300_series_matrix.txt.gz + GPL13667_family.soft.gz"
+  }
+ ],
+ "universe_genes": 10711,
+ "load_warnings": [
+  "muscle skipped: muscle counts are indexed by Ensembl ids; add a symbol map before use",
+  "dermis-epidermis subject match: one-to-one=False, agreement with id-900 rule=0.95, median best r=0.44, min margin=0.05; map={'1001': '101', '1002': '101', '1003': '103', '1004': '104', '1005': '105', '1006': '106', '1007': '107', '1008': '108', '1009': '109', '1010': '110', '1011': '111', '1012': '112', '1013': '113', '1014': '114', '1015': '115', '1016': '116', '1017': '117', '1018': '118', '1019': '119', '1020': '120'}",
+  "dermis subjects NOT matched to epidermis: pairs and leave-subject-out across skin are off"
+ ],
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2"
+}
