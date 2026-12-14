@@ -19,7 +19,7 @@ are and are not supported. Methodology audit: [extensions/audit/](extensions/aud
 Run records (each folder's README is the design; its results note is the run):
 
 - [Timed mouse liver](extensions/timed_objectives/README.md): uniformity loss vs cosine-fit vs distance-preserving objectives on hepatocytes with known collection times.
-- [Faithful DCPR and PENN](extensions/faithful_methods/README.md): the published methods run as released on the same splits.
+- [Faithful DCPR and PENN](extensions/faithful_methods/README.md): official DCPR code (pinned) and PENN reimplemented from the 2024 paper, on the timed liver splits.
 - [Human transfer](extensions/human_transfer/results/RESULTS.md): skin biopsies with timed reference.
 - [Blood](extensions/blood_benchmark/README.md), [muscle](extensions/muscle_pilot/README.md) and [brain](extensions/blood_benchmark/BRAIN.md) benchmarks.
 - [Single-cell pilot and attribution](extensions/singlecell_pilot/README.md).
