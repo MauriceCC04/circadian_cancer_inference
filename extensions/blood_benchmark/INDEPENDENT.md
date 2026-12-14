@@ -1,6 +1,7 @@
 # Timed training, independent single-sample blood prediction
 
-**Status (2026-12-13):** design, stop rule and code written and committed before any run on real data.
+**Status (2026-12-14):** run complete; verdict QUALIFIED (harmonic ridge kept), see "Result: independent_v1" at the end.
+Design, stop rule and code written and committed before any run on real data.
 Code: `independent.py`, `timemachine.R`, `fetch_timemachine.sh`; tests: `tests/test_independent.py`.
 This is proposal 1 of the outside review of 2026-12-13 (section B.1 and its shared evaluation rules).
 
@@ -211,3 +212,78 @@ Outputs, in `results/independent_v1/`:
 * `run_config.json` (command, git commit, config, seeds, code / data / TimeMachine hashes, R and glmnet
   versions, verdicts);
 * `null_draws/`, `null_summary.tsv`.
+
+## Result: independent_v1 (2026-12-13/14)
+
+**Verdict (pre-registered rule, GSE48113): QUALIFIED for both endpoints; `harmonic_ridge` kept,
+`timemachine` not adopted.** Design commit 37db157 (pushed before the run). Initial fit on the Mac (R 4.6.2,
+glmnet 5.2, 20 min); nulls on bocconi-hpc (R 4.5.3, glmnet 5.0). Outputs: `results/independent_v1/`
+(GSE113883 rows there are invalid, see below), `results/independent_v1_gse113883/`.
+
+GSE48113 controls, 22 donors, donor-averaged circular MAE in hours (each draw predicted alone):
+
+| Arm | Clock time | DLMO-relative | Time-shift null p (clock / DLMO), 199 refits |
+|---|---|---|---|
+| harmonic_ridge | **2.91** | **2.78** | 0.005 / 0.005 |
+| timemachine | 2.74 | 2.81 | 0.005 / 0.010 |
+| ridge_tm37z (information) | 2.67 | 2.63 | not run |
+| frozen_ref | 3.99 | 3.81 | 0.090 / 0.010 |
+| slides | 5.30 | 5.18 | 0.285 / 0.200 |
+| schedule_only | 5.55 | 5.90 | |
+
+* **Q1, structural check.** Every arm passed: a draw's prediction changed by < 3e-13 h between being scored
+  alone, with its cohort, or with daytime draws only. The `frozen_ref_cohort` positive control moved by up to
+  12 h.
+* **Q2/Q3.** harmonic_ridge and timemachine have MAE ≤ 3 h and beat schedule_only. frozen_ref (3.99 h) and
+  slides fail Q2.
+* **Adoption.** On clock time, timemachine − harmonic_ridge = −0.17 h [−0.69, +0.34]; on DLMO-relative time,
+  +0.03 h [−0.46, +0.50]. Neither meets the 0.5 h rule, so the simple model is kept.
+* **CV within GSE39445** (information): ridge 2.75 / 2.35 h, TimeMachine 2.63 / 2.44 h (clock / DLMO).
+* **Null p-values.** p = 0.005 is the smallest attainable with 199 refits; the observed error beat every refit.
+
+**Secondary set, GSE113883** (RNA-seq, 11 donors; information, not gated). In independent_v1 the loader did
+not split the deposited row names (`SYMBOL__ENSG…`), so no gene matched and every arm returned constant
+predictions; those rows are invalid. Fixed in f74a5b9 (found after the run) and rerun alone
+(`--only-target GSE113883`, same seeds):
+
+| Arm | Clock time | DLMO-relative |
+|---|---|---|
+| timemachine | **3.73** | **3.52** |
+| tm_ratio_paper | 3.92 | 3.00 |
+| ridge_tm37z | 4.28 | 3.97 |
+| harmonic_ridge | 5.28 | 6.24 |
+| schedule_only | 6.38 | 6.04 |
+| slides | 6.41 | 6.27 |
+| frozen_ref | 6.60 | 6.52 |
+
+* **TimeMachine vs harmonic_ridge:** −1.55 h [−1.98, −1.10] on clock time and −2.71 h [−3.14, −2.22] on DLMO.
+  TimeMachine was better for all 11 donors.
+* **The other arms:** harmonic_ridge does not beat schedule_only on DLMO (+0.20 h [−0.17, +0.57]), and
+  frozen_ref is worse than schedule_only (+0.22 h).
+* **Structural check:** passed for every arm.
+
+### What can be claimed
+
+* **Same platform.** With timed longitudinal training and strictly per-sample deployment, one independent
+  blood draw gives about 2.8–2.9 h donor-averaged error on a second Agilent study. This is clearly above the
+  time-shift null.
+* **What reverses single_v1.** single_v1's one-sample failure came from its design: it discarded the
+  longitudinal training draws and centred on the target cohort. The signal was there.
+* **Same-platform choice.** TimeMachine's elastic net on 37 within-sample ratios adds nothing over a ridge on
+  all genes.
+* **Matched features.** On the same platform, ridge on TimeMachine's 37 z-scored genes is at least as good as
+  TimeMachine. On GSE113883 it is worse (+0.55 h [+0.35, +0.80] clock, +0.44 h [+0.24, +0.66] DLMO).
+* **Across platforms (array → RNA-seq).** Only the within-sample-normalised predictors (the TimeMachine
+  family) transfer. Arms that use training-scale expression collapse to the schedule-only level.
+* **Limits of that conclusion.** It comes from a secondary set of 11 donors that was also one of TimeMachine's
+  published validation sets. The bug fix was made after the first run.
+* **For tumours, which rarely share a training platform:** within-sample features should be the default.
+  Blood coefficients themselves are not transferable to tumours.
+
+### Next experiment
+
+* **A pre-registered cross-platform test.** Train on GSE39445 and test on RNA-seq or another platform not used
+  in TimeMachine's development. Gate the within-sample ridge (`ridge_tm37z`) and TimeMachine against
+  harmonic_ridge.
+* **A cancer-derived timed set with the same deployment rule.** The review's proposal 2 (pancreatic
+  organoids, GSE262627, leave one donor out) is the next candidate.
