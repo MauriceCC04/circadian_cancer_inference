@@ -1,0 +1,9 @@
+dataset	check	passes	value
+tcga	G normal breast follows the reference (adjusted F_normal vs shuffled, p <= 0.01)	True	0.000999000999000999
+tcga	C adjusted: split coupling p_pair <= 0.01 and above random gene sets p <= 0.05	True	0.0013 / 0.001998
+tcga	C unadjusted: split coupling p_pair <= 0.01 and above random gene sets p <= 0.05	False	0.0186 / 0.03696
+tcga	slides arm: Kuiper V tumour vs normal, label-swap p (information; positive in every synthetic truth)	True	0.001
+tcga	slides arm: coupling p_pair (information; positive in every synthetic truth)	True	0.0034
+tcga	B better than the slides model on this question	False	NOT BETTER (no controlled answer)
+tcga	VERDICT		UNRESOLVED
+tcga	SLIDES COMPARISON		NOT BETTER (no controlled answer)

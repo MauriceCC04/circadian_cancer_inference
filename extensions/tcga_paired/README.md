@@ -1,5 +1,9 @@
 # Final experiment: does the breast tumour clock follow the patient's time? (TCGA-BRCA pairs)
 
+**Result (run `tcga_v1`, 2026-12-14): UNRESOLVED under the pre-set rule; criterion B (better than the slides) not
+met.** The adjusted coupling passed and the unadjusted one missed the 0.01 bar (p 0.019). See
+[results/RESULTS.md](results/RESULTS.md). The rule below is unchanged since the run.
+
 **Status (2026-12-14): design, stop rule and code written and committed before any expression value of these
 pairs was read for this test. The coupling test and the slides comparison were amended after the synthetic
 check and before the real run; see [Amendments](#amendments-after-the-synthetic-check-before-the-real-run).** This is the one final experiment allowed by the project stop rule agreed on
