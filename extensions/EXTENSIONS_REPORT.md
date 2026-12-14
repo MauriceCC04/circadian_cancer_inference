@@ -164,6 +164,15 @@ re-read its numbers.
   the TCGA test used human epidermis.
 * **Timing endpoints.** Collection or draw time, or time of death, not internal phase. TCGA has none.
 * **Purity.** The TCGA purity split used a marker-gene proxy.
+* **PENN fidelity was not checked against its own reported gain.** PENN 2024 has no public code and was
+  reimplemented; it was never run on a dataset where its paper reports beating CYCLOPS, so an implementation
+  shortfall cannot be ruled out. The independent 2026 benchmark also places PENN near chance.
+* **Compute and tuning were not matched exactly, but the imbalance favours the newer methods.** The slides model
+  trained 200 epochs × 3 restarts (median 400 s per 10-fold arm, `timed_objectives/results/droin_v1`); 1,000
+  epochs moved its liver results by a median 0.12 h. DCPR trained 20,000 epochs (24 h job limit, one seed) and
+  PENN 2024 used layer-wise pre-training plus 300 epochs (five seeds). The simplified loss arms shared the
+  slides encoder and budget. No method had a hyperparameter search; the only tuning was the slides model's
+  uniformity weight, fitted to slides 22–23 for the reproduction and not used in the benchmarks.
 * **Several rules were adapted between runs.** Each stop rule was fixed before its run, but later tests were
   designed after seeing earlier ones. The liver clock_seed arm and the TCGA amendments are the clearest cases.
 
