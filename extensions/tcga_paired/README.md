@@ -1,7 +1,8 @@
 # Final experiment: does the breast tumour clock follow the patient's time? (TCGA-BRCA pairs)
 
 **Status (2026-12-14): design, stop rule and code written and committed before any expression value of these
-pairs was read for this test.** This is the one final experiment allowed by the project stop rule agreed on
+pairs was read for this test. The coupling test and the slides comparison were amended after the synthetic
+check and before the real run; see [Amendments](#amendments-after-the-synthetic-check-before-the-real-run).** This is the one final experiment allowed by the project stop rule agreed on
 2026-12-14 (thread "Decide whether to continue or stop"): method development is closed, this test runs once,
 and the write-up follows whatever it shows. Do not edit the rule after the first run. Only crash fixes are
 allowed; no second reference, rerun or new dataset because a result disappoints.
@@ -57,13 +58,17 @@ clock phase. It needs no collection time and no absolute phase, so it does not b
 the daytime (mechanism 4 of the extensions report breaks absolute phase under bunched times, not this). The
 per-sample intercept c_s absorbs shifts common to all clock genes (depth, composition).
 
-**Coupling.** Across patients i,
+**Coupling (amended).** For two readouts z_T and z_N across patients i, the complex correlation is
 
-    r = Σ_i z_Ti conj(z_Ni) / sqrt(Σ_i |z_Ti|² Σ_i |z_Ni|²),
+    r = Σ_i z_Ti conj(z_Ni) / sqrt(Σ_i |z_Ti|² Σ_i |z_Ni|²).
 
-the complex correlation of tumour and normal projections. |r| (0 to 1) measures how strongly the tumour's clock
-phase moves with the adjacent normal's. arg(r) in hours (× 12/π) is the tumour-minus-normal phase shift. If the
-tumour clock is disrupted or flat, |r| is at the noise level.
+The primary statistic is the **split-gene coupling** r_split: the genes are halved at random (50 fixed splits,
+seed 20261214); the tumour is read from one half and the normal from the other, in both directions; r_split is
+the mean of the 100 complex correlations and |r_split| (0 to 1) measures how strongly the tumour's clock phase
+moves with the adjacent normal's. No gene enters both readouts, so a per-gene offset shared by a patient's two
+samples (germline eQTL, field effect) cannot create it; a shared clock time can. The shift
+−arg(r_split) × 12/π is the tumour-minus-normal shift in hours (positive: tumour clock genes peak later). The
+same-gene |r| (both tissues read from all genes) is reported as information only.
 
 Because absolute phase is not identifiable here, per-patient phase differences are not read, and the 2.6 h
 tissue-to-tissue scatter from skin (named in the stop-rule doc) is not used as a threshold. The shift is reported
@@ -95,10 +100,15 @@ stromal, adipose, immune and endothelial scores: a proxy for low purity, not a p
 
 ## Nulls and uncertainty (seed 20261214)
 
-* **Pairing permutation** (9,999): tumour z's are reassigned to random patients; |r| recomputed. p_pair.
-* **Shuffled reference** (1,000): each reference gene keeps its amplitude and gets a uniform random phase. The
-  whole readout (projection, centring, adjustment, coupling, fit) is recomputed. p_ref = (1 + #null ≥ obs)/1001.
-  This asks whether a result needs the clock's phase pattern or would come from any 16 genes that co-vary.
+* **Pairing permutation** (9,999): tumour readouts are reassigned to random patients and |r_split| is
+  recomputed with the same splits. p_pair.
+* **Random gene sets (amended; specificity of the coupling)** (1,000): sets of 16 non-clock protein-coding
+  genes expressed like the clock genes (mean count ≥ 10 in both tissues, mean ln expression inside the clock
+  genes' range) are given the reference (a, b) in a random gene order and put through the same readout,
+  adjustment and splits. p_genes = (1 + #sets with |r_split| ≥ observed)/1001. This asks whether the clock
+  genes are coupled between a patient's two samples more than arbitrary genes are (shared patient factors).
+* **Shuffled reference** (1,000; gate and fit only): each reference gene keeps its amplitude and gets a uniform
+  random phase; projection, centring, adjustment and fit are recomputed. p_ref = (1 + #null ≥ obs)/1001.
 * **Patient bootstrap** (9,999): 95% CIs for |r|, arg(r), F_T/F_N and E_T/E_N.
 * **Within-patient label swap** (999): tumour and normal labels are swapped in a random subset of patients; used
   for tumour–normal contrasts (F_T − F_N, log E_T/E_N, and the slides arm's concentration contrast).
@@ -111,8 +121,14 @@ fitted once on all 226 samples jointly, as the slides fitted all populations tog
 
 * the slides-style contrast: phase concentration R_T − R_N and the Kuiper V between tumour and normal phases,
   each against the within-patient label-swap null;
-* its coupling: |Σ e^{iθ_Ti} e^{−iθ_Ni}| / n against the pairing permutation, the same question asked of the
-  slides model.
+* its coupling (amended): the centred complex correlation of e^{iθ_T} and e^{iθ_N}, the larger of the direct
+  and the reflected pairing, against the pairing permutation. The raw paired resultant first named here gave
+  p = 1.0 in the coupled synthetic truth.
+
+In the synthetic check, the slides arm reports a tumour–normal difference (Kuiper V, p = 0.001) and a coupling
+(p = 0.0001) in every truth, including the disrupted one: its joint fit separates the two tissues, and its
+same-gene readout picks up shared per-gene offsets. Its TCGA output is reported, but it cannot discriminate on
+this question.
 
 ## Stop rule (fixed before the run)
 
@@ -121,24 +137,26 @@ Primary analysis: epidermis reference, **adjusted**.
 * **G, readable.** Normal breast follows the reference: F_N above the shuffled-reference null, p_ref ≤ 0.01.
   If G fails, the verdict is **UNREADABLE**: no clock can be read in normal breast with the available human
   reference. Stop and write up.
-* **C, coupled.** |r| beats the pairing permutation (p_pair ≤ 0.01) and the shuffled reference (p_ref ≤ 0.05),
-  in both the adjusted and unadjusted analyses.
+* **C, coupled (amended).** |r_split| beats the pairing permutation (p_pair ≤ 0.01) and the random gene sets
+  (p_genes ≤ 0.05), in both the adjusted and unadjusted analyses.
   * C holds → **COUPLED**: the tumour clock moves with the patient's time as read in adjacent normal tissue,
     so it is not disrupted at the level bulk RNA can see. The purity split below says whether the coupling could
     come from non-malignant cells alone.
   * C fails with adjusted p_pair > 0.05 → **NOT COUPLED**: no detectable coupling. This cannot by itself
-    separate a disrupted tumour clock from too little time spread between operations; the write-up says so.
+    separate a disrupted or damped tumour clock (κ_T = 0.3 κ_N was NOT COUPLED in the synthetic check) from
+    too little time spread between operations; the write-up says so.
   * Anything else → **UNRESOLVED**.
-* **B, better than the slides model.** The readout is COUPLED and the slides model's coupling is not
-  (slides p_pair > 0.01). If both are coupled, the two methods agree. If the readout is not COUPLED, it is not
-  better on this question.
+* **B, better than the slides model (amended).** The slides arm cannot discriminate on this question (synthetic
+  check above), so the readout is better on it only if it gives a controlled positive answer: **COUPLED**.
+  NOT COUPLED is a partial answer (controlled, but not separable from too little time spread). UNREADABLE and
+  UNRESOLVED are no answer.
 
 Reported, not gating:
 
-* **Purity split.** |r| among tumours above and below the median non-malignant score, each with its own pairing
-  permutation; difference with bootstrap CI. Coupling present only in the low-purity half would point to
+* **Purity split.** |r_split| among tumours above and below the median non-malignant score, each with its own
+  pairing permutation; difference with bootstrap CI. Coupling present only in the low-purity half would point to
   non-malignant cells as its source.
-* F_T, F_T/F_N, E_T/E_N with CIs and label-swap p values; arg(r) in hours.
+* F_T, F_T/F_N, E_T/E_N with CIs and label-swap p values; the shift in hours; same-gene |r|.
 * The dermis-reference sensitivity run.
 * The slides arm's concentration contrast and Kuiper V.
 
@@ -148,8 +166,31 @@ Whatever the verdict, the project stops after this run and the write-up begins.
 
 `--source synthetic` simulates 113 pairs with surgery times uniform on 08:00–17:00 and the epidermis reference
 rhythms, under three truths: coupled (κ_T = κ_N), damped (κ_T = 0.3 κ_N) and disrupted (tumour phase random).
-It must run end to end; the coupled case should pass C and the disrupted case should not. The numbers say nothing
-about breast.
+Every gene also carries a per-patient offset shared by both tissues (SD 0.3, like a germline eQTL) and a shared
+generic patient factor. It must run end to end; the coupled case should pass C and the disrupted case should not.
+The numbers say nothing about breast.
+
+Result (`--quick`, 2026-12-14): coupled → COUPLED (|r_split| 0.22, p_pair 0.001, p_genes 0.010; random sets
+median 0.04); damped → NOT COUPLED (0.06, p_pair 0.16); disrupted → NOT COUPLED (0.04, p_pair 0.59). Same-gene
+|r| was 0.70 / 0.56 / 0.26, so it would have called the disrupted truth coupled. The gate passed in all three
+(p_ref 0.005, the minimum with 200 quick draws).
+
+## Amendments after the synthetic check (before the real run)
+
+The first synthetic run, on the rule as first committed (2081bb9), exposed two flaws. Both were fixed before any
+TCGA expression was analysed:
+
+1. **The shuffled-reference control cannot test the coupling.** |r| is scale-free, so a shared rhythmic signal
+   gives nearly the same |r| in any 2-D projection: in the coupled truth, p_ref was 0.37. The specificity
+   control for the coupling is now random non-clock gene sets; shuffled references stay for the gate and fit.
+2. **Same-gene coupling is confounded by shared per-gene offsets.** After adding eQTL-like offsets to the
+   simulation, same-gene |r| was 0.26 in the disrupted truth. The primary statistic is now the split-gene
+   coupling.
+
+A cross-covariance share tried in between (the share of tumour–normal cross-covariance in the reference plane)
+also failed the disrupted truth (p_ref ≤ 0.01), because noise cross-covariance inherits each tissue's own
+reference-shaped variance. It was dropped. The slides arm's coupling statistic and criterion B were changed for
+the reasons given under [Slides arm](#slides-arm).
 
 ## Running
 
